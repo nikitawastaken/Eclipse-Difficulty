@@ -594,7 +594,7 @@ function CharacterTweakData:_presets(tweak_data, ...)
 	local slow_speed_presets = {
 		["very_slow"] = 0.9,
 		["extremely_slow"] = 0.8,
-	}	
+	}
 	for speed_preset, speed_mul in pairs(slow_speed_presets) do
 		presets.move_speed[speed_preset] = deep_clone(presets.move_speed.slow)
 		for _, pose in pairs(presets.move_speed[speed_preset]) do
@@ -615,7 +615,7 @@ function CharacterTweakData:_presets(tweak_data, ...)
 			stance[dir] = math.lerp(speed, walk_speed or speed, 0.65)
 		end
 	end
-	
+
 	-- Escort speed stuff
 	presets.move_speed.escort_normal = deep_clone(presets.move_speed.normal)
 	presets.move_speed.escort_slow = deep_clone(presets.move_speed.slow)
