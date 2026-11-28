@@ -446,9 +446,9 @@ function CharacterTweakData:_presets(tweak_data, ...)
 
 			local distance_max = math.max(unpack(distance_tbl))
 
-			usage_data.range.close = distance_max * 0.6
-			usage_data.range.optimal = distance_max * 0.8
-			usage_data.range.far = distance_max * 1.2
+			usage_data.range.close = distance_max * 0.5
+			usage_data.range.optimal = distance_max * 0.75
+			usage_data.range.far = distance_max * 1
 		end
 	end
 
@@ -555,20 +555,6 @@ function CharacterTweakData:_presets(tweak_data, ...)
 	presets.weapon.gang_member.is_lmg.no_autofire_stop = true
 	presets.weapon.gang_member.mini.no_autofire_stop = true
 
-	presets.move_speed.extremely_slow = deep_clone(presets.move_speed.normal)
-	presets.move_speed.very_slow = deep_clone(presets.move_speed.normal)
-	presets.move_speed.slow = deep_clone(presets.move_speed.normal)
-	presets.move_speed.fast = deep_clone(presets.move_speed.normal)
-	presets.move_speed.very_fast = deep_clone(presets.move_speed.normal)
-	presets.move_speed.lightning = deep_clone(presets.move_speed.normal)
-
-	speed_multiplier(presets.move_speed.extremely_slow, 0.5)
-	speed_multiplier(presets.move_speed.very_slow, 0.6)
-	speed_multiplier(presets.move_speed.slow, 0.8)
-	speed_multiplier(presets.move_speed.fast, 1.2)
-	speed_multiplier(presets.move_speed.very_fast, 1.3)
-	speed_multiplier(presets.move_speed.lightning, 1.4)
-
 	for speed_preset_name, poses in pairs(presets.move_speed) do
 		for pose, hastes in pairs(poses) do
 			hastes.run.ntl = hastes.run.hos
@@ -604,7 +590,33 @@ function CharacterTweakData:_presets(tweak_data, ...)
 		},
 	}
 
-	-- escort speed stuff
+	-- Tweak move speed presets
+	local slow_speed_presets = {
+		["very_slow"] = 0.9,
+		["extremely_slow"] = 0.8,
+	}	
+	for speed_preset, speed_mul in pairs(slow_speed_presets) do
+		presets.move_speed[speed_preset] = deep_clone(presets.move_speed.slow)
+		for _, pose in pairs(presets.move_speed[speed_preset]) do
+			for _, haste in pairs(pose) do
+				for _, stance in pairs(haste) do
+					for dir, speed in pairs(stance) do
+						stance[dir] = speed * speed_mul
+					end
+				end
+			end
+		end
+	end
+
+	local extremely_slow_pose = presets.move_speed.extremely_slow.stand
+	for stance_name, stance in pairs(extremely_slow_pose.run) do
+		for dir, speed in pairs(stance) do
+			local walk_speed = extremely_slow_pose.walk[stance_name] and extremely_slow_pose.walk[stance_name][dir]
+			stance[dir] = math.lerp(speed, walk_speed or speed, 0.65)
+		end
+	end
+	
+	-- Escort speed stuff
 	presets.move_speed.escort_normal = deep_clone(presets.move_speed.normal)
 	presets.move_speed.escort_slow = deep_clone(presets.move_speed.slow)
 
@@ -633,6 +645,7 @@ function CharacterTweakData:_presets(tweak_data, ...)
 		end
 	end
 
+	-- Tweak hurt severities
 	for _, preset in pairs(presets.hurt_severities) do
 		for _, damage_type in pairs(preset) do
 			if type(damage_type) == "table" then
@@ -2294,8 +2307,8 @@ CharacterTweakData.tweak_table_move_speed = {
 	city_tank = "extremely_slow",
 }
 CharacterTweakData.access_move_speed = {
-	spooc = "lightning",
-	teamAI1 = "very_fast",
+	spooc = "very_fast",
+	teamAI1 = "fast",
 	swat = "fast",
 	fbi = "fast",
 	gangster = "fast",
@@ -2342,14 +2355,6 @@ CharacterTweakData.access_surrender = {
 }
 
 function CharacterTweakData:_set_presets()
-	local health_mul = get_difficulty_specific_value({
-		0.75,
-		1,
-		1.25,
-		1.5,
-		1.75,
-	})
-
 	-- Used to be at the end of this function but _multiply_all_speeds didn't affect Dozers
 	if is_overkill then
 		self:_multiply_all_speeds(1.05, 1.05)
@@ -2434,23 +2439,6 @@ function CharacterTweakData:_set_presets()
 			char_preset.shield_explosion_dmg_mul = char_preset.wall_fwd_offset and (is_city_shield and 0.25 or 0.5) or nil
 		elseif tag_map.tank then
 			char_preset.min_obj_interrupt_dis = 600
-			char_preset.ignore_melee_headshot = true
-			char_preset.move_speed = deep_clone(char_preset.move_speed)
-			char_preset.move_speed.stand.run = char_preset.move_speed.stand.walk
-			char_preset.tank_run_speed_mul = { fwd = is_city_tank and 1.75 or 2.5, strafe = 1, bwd = 1 }
-
-			local speed_preset = deep_clone(char_preset.move_speed)
-			for _, pose in pairs(speed_preset) do
-				for haste_name, haste in pairs(pose) do
-					for stance_name, stance in pairs(haste) do
-						for move_dir in pairs(stance) do
-							stance[move_dir] = stance[move_dir] * (haste_name == "run" and char_preset.tank_run_speed_mul and char_preset.tank_run_speed_mul[move_dir] or 1)
-						end
-					end
-				end
-			end
-
-			char_preset.move_speed = speed_preset
 			char_preset.damage.armor_health = get_difficulty_specific_value({
 				16,
 				16,
@@ -2462,6 +2450,7 @@ function CharacterTweakData:_set_presets()
 			char_preset.medic_healing = tag_map.medic and { cooldown = 3, radius = 600 } or nil
 			char_preset.target_priority = tag_map.medic and 10 or nil
 			char_preset.can_be_healed = not tag_map.medic and true or false
+			char_preset.ignore_melee_headshot = true
 		elseif is_shadow_spooc or tag_map.spooc then
 			char_preset.min_obj_interrupt_dis = 800
 			char_preset.spooc_attack_use_smoke_chance = 0
@@ -2517,8 +2506,9 @@ function CharacterTweakData:_set_presets()
 		end
 
 		-- Boss related stuff
+		local boss_health_mul = get_difficulty_specific_value({ 0.75, 1, 1.25, 1.5, 1.75 })
 		if is_event_tank or is_boss then
-			char_preset.HEALTH_INIT = char_preset.HEALTH_INIT * health_mul
+			char_preset.HEALTH_INIT = char_preset.HEALTH_INIT * boss_health_mul
 			char_preset.player_health_scaling_mul = 1.25
 			char_preset.damage.explosion_damage_mul = 0.5
 			char_preset.no_headshot_add_mul = true
