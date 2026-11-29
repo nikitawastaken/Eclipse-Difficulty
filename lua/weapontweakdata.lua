@@ -937,7 +937,7 @@ function WeaponTweakData:_init_weapons(overrides)
 					weap_data.stats.suppression = self:_add_stat(single_weapon_id, "suppression", -2)
 
 					-- Significantly increase ammo bag consumption
-					weap_data.ammo_bag_consumption_mul = 1.75
+					weap_data.ammo_bag_consumption_mul = 1.5
 
 					-- Make sure the akimbo weapon's reload time is not shorter than the single counterpart's
 					weap_data.reload_speed_multiplier = (weap_data.timers.reload_empty / single_weapon_data.timers.reload_empty) * 0.75
@@ -1039,7 +1039,7 @@ function WeaponTweakData:_init_weapons(overrides)
 					-- Disable the 'start_out_ammo_multiplier' upgrade.
 					weap_data.forbid_start_out_ammo = true
 					-- Increase Ammo Bag ammo consumption
-					weap_data.ammo_bag_consumption_mul = math.max(weap_data.ammo_bag_consumption_mul or 1, 2)
+					weap_data.ammo_bag_consumption_mul = math.max(weap_data.ammo_bag_consumption_mul or 1, 1.75)
 				end
 			end
 		end
