@@ -17,6 +17,7 @@ local nyc_security_heists = table.list_to_set({
 	"red2",
 	"glace",
 	"dinner",
+	"fish",
 	"nmh",
 })
 local is_nyc_security_heist = nyc_security_heists[level_id]

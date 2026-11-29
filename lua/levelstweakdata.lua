@@ -814,6 +814,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	add_package(self.glace, nyc_security_package)
 	add_package(self.nmh, nyc_security_package)
 	add_package(self.dinner, nyc_security_package)
+	add_package(self.fish, nyc_security_package)
 
 	local ranc_rangers_package = "packages/custom/ranc_rangers"
 	add_package(self.dinner, ranc_rangers_package)
