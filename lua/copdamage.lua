@@ -23,6 +23,17 @@ Hooks:PostHook(CopDamage, "init", "eclipse_init", function(self)
 	end
 end)
 
+-- Make converted enemies more resistant to staggers
+Hooks:PostHook(CopDamage, "convert_to_criminal", "eclipse_convert_to_criminal", function(self)
+	self._char_tweak = deep_clone(self._char_tweak)
+
+	local zone = self._char_tweak.damage.hurt_severity.bullet.zones[1]
+	zone.light = (zone.light or 0) + (zone.moderate or 0) * 0.75
+	zone.moderate = (zone.moderate or 0) * 0.25 + (zone.heavy or 0)
+	zone.heavy = nil
+	self._char_tweak.damage.hurt_severity.bullet.zones = { zone }
+end)
+
 -- Add enemy movement accuracy multipliers
 Hooks:PostHook(CopDamage, "accuracy_multiplier", "eclipse_accuracy_multiplier", function(self)
 	local multiplier = 1
