@@ -623,7 +623,7 @@ function CharacterTweakData:_presets(tweak_data, ...)
 	for dir, speed in pairs(normal_speeds) do
 		normal_speeds[dir] = math.lerp(speed, fast_speeds[dir], 0.5)
 	end
-	
+
 	-- Escort speed stuff
 	presets.move_speed.escort_normal = deep_clone(presets.move_speed.normal)
 	presets.move_speed.escort_slow = deep_clone(presets.move_speed.slow)
