@@ -608,6 +608,7 @@ function CharacterTweakData:_presets(tweak_data, ...)
 		end
 	end
 
+	-- Reduce 'extremely_slow' preset running speeds
 	local extremely_slow_pose = presets.move_speed.extremely_slow.stand
 	for stance_name, stance in pairs(extremely_slow_pose.run) do
 		for dir, speed in pairs(stance) do
@@ -616,6 +617,13 @@ function CharacterTweakData:_presets(tweak_data, ...)
 		end
 	end
 
+	-- Increase 'normal' preset running speeds in the 'hos' stance
+	local normal_speeds = presets.move_speed.normal.stand.run.hos
+	local fast_speeds = presets.move_speed.fast.stand.run.hos
+	for dir, speed in pairs(normal_speeds) do
+		normal_speeds[dir] = math.lerp(speed, fast_speeds[dir], 0.5)
+	end
+	
 	-- Escort speed stuff
 	presets.move_speed.escort_normal = deep_clone(presets.move_speed.normal)
 	presets.move_speed.escort_slow = deep_clone(presets.move_speed.slow)
