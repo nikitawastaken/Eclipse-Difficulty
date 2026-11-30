@@ -105,18 +105,18 @@ return {
 		reinforce = {
 			{
 				name = "edge",
-				force = 2,
+				force = 3,
 				position = Vector3(0, 400, 0),
 			},
 			{
 				name = "grit",
 				force = 2,
-				position = Vector3(1600, 300, 0),
+				position = Vector3(-2000, 200, 0),
 			},
 			{
 				name = "rush",
 				force = 2,
-				position = Vector3(-1600, 300, 0),
+				position = Vector3(2000, 200, 0),
 			},
 			{
 				name = "mioyes",
@@ -229,10 +229,23 @@ return {
 			},
 		},
 	},
-	-- disable heat speech
+	-- Additional flee points
+	[100352] = {
+		flee_point = {
+			{ name = "flee_point01", position = Vector3(-1050, -7800, 0) },
+			{ name = "flee_point02", position = Vector3(2800, 6450, 0) },
+		},
+	},
+	-- Add a new loot drop point
+	[100353] = {
+		loot_drop = {
+			{ name = "loot_drop", position = Vector3(-2250, -5500, 0) },
+		},
+	},
+	[100356] = disabled,
+	-- disable Heat speech
 	[102803] = disabled,
-	-- Disable vanilla reinforce points
-	[101834] = disabled, -- drill, Eclipse automates those
+	-- Disable a pointless Vanilla reinforce point
 	[101835] = disabled, -- server room, only 1, for some reason
 	-- begin the cloaker hunt at the start of the first assault
 	[100842] = {
@@ -254,7 +267,7 @@ return {
 	[100121] = { -- 1
 		on_executed = {
 			{ id = 400078, delay = 0 },
-			{ id = 400070, delay = 0 }, -- Activate an Overkill+ 'roof group' after the second assault
+			{ id = 400070, delay = 10, delay_rand = 20 }, -- Activate an Overkill+ 'roof group' after the second assault
 			{ id = 102541, delay = 0 }, -- link_activate_navlinks_roof
 		},
 	},
@@ -318,6 +331,18 @@ return {
 			dialogue = "Play_loc_bex_109",
 		},
 	},
+	-- Allow cops to start opening gates earlier
+	[101003] = { -- door_opened
+		on_executed = {
+			{ id = 103007, delay = 0 },
+		},
+	},
+	-- Scripted difficulty scaling
+	[101003] = { -- open_door (IT guy hack complete)
+		on_executed = {
+			{ id = 400079, delay = 0 },
+		},
+	},
 	-- Fix/disable the broken navlinks
 	-- this one has the wrong position
 	[102544] = {
@@ -349,18 +374,6 @@ return {
 	[102536] = disabled,
 	[102537] = disabled,
 	[102538] = disabled,
-	-- Allow cops to start opening gates earlier
-	[101003] = { -- door_opened
-		on_executed = {
-			{ id = 103007, delay = 0 },
-		},
-	},
-	-- Scripted difficulty scaling
-	[101003] = { -- open_door (IT guy hack complete)
-		on_executed = {
-			{ id = 400079, delay = 0 },
-		},
-	},
 	-- Spawn group intervals
 	[100019] = side_spawn,
 	[100128] = side_spawn,

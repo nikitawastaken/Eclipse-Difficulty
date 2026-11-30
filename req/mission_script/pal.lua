@@ -39,7 +39,7 @@ local snipers_amount = {
 }
 local van_spawn = {
 	values = {
-		interval = 30,
+		interval = 20,
 	},
 	groups = preferred.no_cops_agents,
 }
