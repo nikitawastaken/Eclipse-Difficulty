@@ -3866,7 +3866,7 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 	self.besiege.recon.groups.us_group1 = empty_tbl
 	self.besiege.recon.groups.us_scripted_group1 = empty_tbl
 
-	-- 'PONR' (Full Force Onslaught) State 
+	-- 'PONR' (Full Force Onslaught) State
 	self.ponr = deep_clone(self.besiege)
 	self.ponr.drama_gain_mul = { 0.5, 0.5, 0.5 }
 
