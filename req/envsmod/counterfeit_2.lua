@@ -5,7 +5,6 @@ return {
 		"color_xgen",
 		"color_payday_classic",
 		"color_nice_classic",
-		"color_heat_classic",
 		"color_bhd_classic",
 		"color_xxxgen",
 	},

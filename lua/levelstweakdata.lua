@@ -914,6 +914,8 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["rats1_02"] = 1,
 		["rats1_03"] = 1,
 		["rats1_04"] = 1,
+		["rats1_05"] = 1,
+		["rats1_06"] = 1,
 		["default"] = 1,
 		["rats1_dwpj"] = additive_weight_value,
 		["rats1_dwpj_2"] = additive_weight_value,
@@ -1079,13 +1081,13 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.crojob2.random_environments = {
 		["croatian_dockyard_1"] = 3,
 		["croatian_dockyard_2"] = 2,
-		["croatian_dockyard_3"] = 2,
 		["croatian_dockyard_4"] = 2,
 		["default"] = 1,
 	}
 	self.arm_cro.random_environments = {
 		["arm_cro_1"] = 3,
 		["arm_cro_2"] = 3,
+		["arm_cro_3"] = 2,
 		["default"] = 2,
 		["arm_cro_1_night"] = 1,
 		["arm_cro_2_night"] = 1,
@@ -1093,6 +1095,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.arm_par.random_environments = {
 		["arm_par_1"] = 3,
 		["arm_par_2"] = 3,
+		["arm_par_night"] = 1,
 		["default"] = 1,
 	}
 	self.arm_fac.random_environments = {
@@ -1268,12 +1271,6 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["shadowraid_04"] = 3,
 		["shadowraid_05"] = 2,
 	}
-	self.welcome_to_the_jungle_1.random_environments = {
-		["big_oil_1_2"] = 3,
-		["big_oil_1_3"] = 2,
-		["big_oil_1_4"] = 2,
-		["big_oil_1_5"] = 1,
-	}
 	self.welcome_to_the_jungle_1_night.random_environments = {
 		["big_oil_1_1"] = 3,
 		["big_oil_1_6"] = 2,
@@ -1285,6 +1282,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["big_oil_2_plus"] = 4,
 		["big_oil_2_sunset"] = 3,
 		["big_oil_2_night"] = 2,
+		["big_oil_2_cold_evening"] = 1,
 	}
 	self.shoutout_raid.random_environments = {
 		["meltdown_01"] = 3,

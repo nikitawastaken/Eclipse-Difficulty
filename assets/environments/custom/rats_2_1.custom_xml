@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="core/environments/skies/sky_1313_cloudy_dark/sky_1313_cloudy_darker_df"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_1313_cloudy_dark/sky_1313_cloudy_dark"/>
-			<param key="sun_ray_color_scale" value="0"/>
+			<param key="sun_ray_color_scale" value="0.1367896348238"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="0.53333336114883 0.54117649793625 0.61176472902298"/>
 			<param key="global_texture" value="environments/cubemaps/cubemap_night_lcm"/>
@@ -24,12 +24,12 @@
 						<param key="effect_light_scale" value="1"/>
 						<param key="fog_far_low_color" value="0.05882353335619 0.066666670143604 0.078431375324726"/>
 						<param key="ambient_falloff_scale" value="0.32300001382828"/>
-						<param key="sky_bottom_color_scale" value="0.15800000727177"/>
-						<param key="ambient_color_scale" value="0.53500002622604"/>
+						<param key="sky_bottom_color_scale" value="0.20000000298023"/>
+						<param key="ambient_color_scale" value="0.80000001192093"/>
 						<param key="ambient_color" value="0.13333334028721 0.13333334028721 0.16470588743687"/>
 						<param key="fog_max_range" value="66291"/>
 						<param key="bloom_threshold" value="0.55000001192093"/>
-						<param key="sky_top_color_scale" value="0.1870000064373"/>
+						<param key="sky_top_color_scale" value="0.30000001192093"/>
 						<param key="sky_top_color" value="0.19607844948769 0.23137256503105 0.29803922772408"/>
 						<param key="fog_min_range" value="275"/>
 						<param key="fog_max_density" value="0.49835449457169"/>
@@ -60,10 +60,10 @@
 		</post_effect>
 		<underlay_effect>
 			<sky>
-				<param key="color0" value="0 0.035294119268656 0.070588238537312"/>
+				<param key="color0" value="0.30588236451149 0.30588236451149 0.30588236451149"/>
 				<param key="color2" value="0.58823531866074 0.4078431725502 0.27843138575554"/>
 				<param key="color2_scale" value="0.41400000452995"/>
-				<param key="color0_scale" value="0.7522332072258"/>
+				<param key="color0_scale" value="0.20502446591854"/>
 			</sky>
 		</underlay_effect>
 		<environment_effects>

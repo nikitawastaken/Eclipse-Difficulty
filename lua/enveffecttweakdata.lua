@@ -12,9 +12,9 @@ Hooks:PostHook(EnvEffectTweakData, "init", "enveffect_init", function(self, twea
 	self.rain_no_ripples = {}
 	self.rain_no_ripples.effect_name = Idstring("effects/particles/rain/rain_01_a")
 	self.rain_no_ripples.ripples = false
-	self.foggy = {}
-	self.foggy.effect_name = Idstring("effects/envsmod/night_time/fog_very_faint_bright_white")
-	self.foggy.ripples = false
+	self.rain_heavy = {}
+	self.rain_heavy.effect_name = Idstring("effects/particles/rain/rain_01_heavy")
+	self.rain_heavy.ripples = true
 end)
 
 function EnvEffectTweakData:molotov_fire()

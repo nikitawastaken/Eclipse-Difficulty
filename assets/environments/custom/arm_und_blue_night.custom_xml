@@ -6,7 +6,7 @@
 			<param key="rotation" value="0" />
 		</sky_orientation>
 		<others>
-			<param key="sky_texture" value=""/>
+			<param key="sky_texture" value="core/environments/skies/default/default"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_0200_night_moon_stars/sky_0200_night_moon_stars"/>
 			<param key="sun_ray_color_scale" value="1.1603136062622"/>
@@ -25,7 +25,7 @@
 						<param key="fog_far_low_color" value="0 0.21960785984993 0.49803924560547"/>
 						<param key="ambient_falloff_scale" value="0.16599999368191"/>
 						<param key="sky_bottom_color_scale" value="1.0251222848892"/>
-						<param key="ambient_color_scale" value="0.025000000372529"/>
+						<param key="ambient_color_scale" value="0.20000000298023"/>
 						<param key="ambient_color" value="0 0.29803922772408 0.49803924560547"/>
 						<param key="fog_max_range" value="174015.046875"/>
 						<param key="bloom_threshold" value="0"/>
@@ -48,10 +48,6 @@
 					</shadow_modifier>
 				</shadow_rendering>
 			</shadow_processor>
-			<fog_processor>
-			</fog_processor>
-			<hdr_post_processor>
-			</hdr_post_processor>
 			<bloom_combine_post_processor>
 				<bloom_combine>
 					<bloom_lense>

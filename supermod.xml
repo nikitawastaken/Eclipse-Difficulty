@@ -15,6 +15,7 @@
 	<hooks script_path="mod.lua">
 
 		<group hook_id="core/lib/">
+			<post :hook_id="managers/viewport/environment/coreenvironmentfeeder"/>
 			<post :hook_id="managers/coreenvironmentcontrollermanager"/>
 			<post :hook_id="managers/coresequencemanager"/>
 			<post :hook_id="managers/coreworldinstancemanager"/>
@@ -452,6 +453,9 @@
 		<file name="guis/textures/loading/hints/keith.texture"/>
 		<file name="guis/textures/loading/hints/humvee.texture"/>
 
+		<!-- Better rain ripples -->
+		<file name="core/textures/rain_ripples_nm.dds"/>
+
 		<!-- Custom effects -->
 		<group name="effects/">
 			<group :name="textures/">
@@ -539,6 +543,8 @@
 					<file :name="rain_01_a.effect"/>
 					<file :name="raindrop_screen.effect"/>
 					<file :name="rain_01_b.dds"/>
+					<file :name="rain_01_heavy.effect"/>
+					<file :name="rain_01_heavy.dds"/>
 					<file :name="raindrop_screen_df.dds"/>
 					<file :name="raindrop_screen_nm.dds"/>
 					<file :name="raindrop_screen_edge_df.dds"/>

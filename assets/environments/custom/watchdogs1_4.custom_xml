@@ -28,7 +28,7 @@
 						<param key="ambient_color_scale" value="3"/>
 						<param key="ambient_color" value="0 0.031372550874949 0.031372550874949"/>
 						<param key="fog_max_range" value="211565.59375"/>
-						<param key="bloom_threshold" value="0.43673568964005"/>
+						<param key="bloom_threshold" value="0.75"/>
 						<param key="sky_top_color_scale" value="1"/>
 						<param key="sky_top_color" value="0.67058825492859 0.80784320831299 1"/>
 						<param key="fog_min_range" value="645"/>

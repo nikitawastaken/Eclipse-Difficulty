@@ -25,8 +25,8 @@
 						<param key="fog_far_low_color" value="0.15686275064945 0.15294118225574 0.15294118225574"/>
 						<param key="ambient_falloff_scale" value="0.179000005126"/>
 						<param key="sky_bottom_color_scale" value="0.19400000572205"/>
-						<param key="ambient_color_scale" value="0.10800000280142"/>
-						<param key="ambient_color" value="0.1294117718935 0.2549019753933 0.40000003576279"/>
+						<param key="ambient_color_scale" value="0.32499998807907"/>
+						<param key="ambient_color" value="0.1294117718935 0.19607844948769 0.31764706969261"/>
 						<param key="fog_max_range" value="241935"/>
 						<param key="bloom_threshold" value="0.55000001192093"/>
 						<param key="sky_top_color_scale" value="0.2339999973774"/>
@@ -48,10 +48,6 @@
 					</shadow_modifier>
 				</shadow_rendering>
 			</shadow_processor>
-			<fog_processor>
-			</fog_processor>
-			<hdr_post_processor>
-			</hdr_post_processor>
 			<bloom_combine_post_processor>
 				<bloom_combine>
 					<bloom_lense>

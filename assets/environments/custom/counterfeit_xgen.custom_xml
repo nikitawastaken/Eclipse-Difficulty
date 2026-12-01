@@ -25,10 +25,10 @@
 						<param key="fog_far_low_color" value="0.15294118225574 0.34901961684227 0.41960787773132"/>
 						<param key="ambient_falloff_scale" value="0.11100000143051"/>
 						<param key="sky_bottom_color_scale" value="1.7074707746506"/>
-						<param key="ambient_color_scale" value="0.75"/>
+						<param key="ambient_color_scale" value="1"/>
 						<param key="ambient_color" value="0.26274511218071 0.22352942824364 0.1803921610117"/>
 						<param key="fog_max_range" value="75074.4609375"/>
-						<param key="bloom_threshold" value="0.70285183191299"/>
+						<param key="bloom_threshold" value="0.80000001192093"/>
 						<param key="sky_top_color_scale" value="1.7074707746506"/>
 						<param key="sky_top_color" value="0.26274511218071 0.22352942824364 0.1803921610117"/>
 						<param key="fog_min_range" value="1124.111328125"/>
@@ -51,9 +51,9 @@
 			<bloom_combine_post_processor>
 				<bloom_combine>
 					<bloom_lense>
-						<param key="lense_intensity" value="0.36167719960213"/>
+						<param key="lense_intensity" value="0.25250118970871"/>
 						<param key="bloom_blur_size" value="4"/>
-						<param key="bloom_intensity" value="0.64999997615814"/>
+						<param key="bloom_intensity" value="0.44999998807907"/>
 					</bloom_lense>
 				</bloom_combine>
 			</bloom_combine_post_processor>
@@ -62,7 +62,7 @@
 			<sky>
 				<param key="color0" value="0 0.42352944612503 0.41960787773132"/>
 				<param key="color2" value="1 0.95686280727386 0.68627452850342"/>
-				<param key="color2_scale" value="0.61443346738815"/>
+				<param key="color2_scale" value="0.61400002241135"/>
 				<param key="color0_scale" value="0.68266975879669"/>
 			</sky>
 		</underlay_effect>

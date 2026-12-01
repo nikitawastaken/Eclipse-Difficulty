@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="core/environments/skies/sky_1930_sunset_heavy_clouds/sky_1930_sunset_heavy_clouds"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_1931_low_sun/sky_1931_low_sun"/>
-			<param key="sun_ray_color_scale" value="0.25"/>
+			<param key="sun_ray_color_scale" value="0.75"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="0.80392163991928 0.65882354974747 0.50588238239288"/>
 			<param key="global_texture" value="environments/cubemaps/cubemap_street_01"/>
@@ -23,9 +23,9 @@
 						<param key="fog_start_color" value="0.41960787773132 0.54901963472366 0.79215693473816"/>
 						<param key="effect_light_scale" value="0.77999997138977"/>
 						<param key="fog_far_low_color" value="0.80392163991928 0.65882354974747 0.50588238239288"/>
-						<param key="ambient_falloff_scale" value="0.166"/>
+						<param key="ambient_falloff_scale" value="0.16599999368191"/>
 						<param key="sky_bottom_color_scale" value="0.22499999403954"/>
-						<param key="ambient_color_scale" value="0.10000000149012"/>
+						<param key="ambient_color_scale" value="1.25"/>
 						<param key="ambient_color" value="0.054901964962482 0.098039224743843 0.16470588743687"/>
 						<param key="fog_max_range" value="378719.90625"/>
 						<param key="bloom_threshold" value="0.5049706697464"/>

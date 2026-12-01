@@ -18,7 +18,7 @@
 			<deferred>
 				<deferred_lighting>
 					<apply_ambient>
-						<param key="ambient_scale" value="0.34803009033203"/>
+						<param key="ambient_scale" value="0.27979525923729"/>
 						<param key="sky_bottom_color" value="0.47450983524323 0.63529413938522 0.74901962280273"/>
 						<param key="fog_start_color" value="0.72156864404678 0.77254909276962 0.85098046064377"/>
 						<param key="effect_light_scale" value="1"/>

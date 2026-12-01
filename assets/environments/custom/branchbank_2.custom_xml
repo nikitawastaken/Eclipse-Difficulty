@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="units/world/architecture/suburbia/textures/sky_df"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_1224_clear_sky/sky_1224_clear_sky"/>
-			<param key="sun_ray_color_scale" value="4"/>
+			<param key="sun_ray_color_scale" value="3"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="1 0.91764712333679 0.78039222955704"/>
 			<param key="global_texture" value="environments/cubemaps/cubemap_suburbia_01"/>
@@ -25,10 +25,10 @@
 						<param key="fog_far_low_color" value="0.23137256503105 0.258823543787 0.29019609093666"/>
 						<param key="ambient_falloff_scale" value="0.16599999368191"/>
 						<param key="sky_bottom_color_scale" value="0.46599999070168"/>
-						<param key="ambient_color_scale" value="1.5"/>
+						<param key="ambient_color_scale" value="3"/>
 						<param key="ambient_color" value="0.031372550874949 0.031372550874949 0.031372550874949"/>
 						<param key="fog_max_range" value="500000"/>
-						<param key="bloom_threshold" value="0.25250118970871"/>
+						<param key="bloom_threshold" value="0.64999997615814"/>
 						<param key="sky_top_color_scale" value="0.60000002384186"/>
 						<param key="sky_top_color" value="0.67058825492859 0.80784320831299 1"/>
 						<param key="fog_min_range" value="645"/>
@@ -49,9 +49,9 @@
 				</shadow_rendering>
 			</shadow_processor>
 			<fog_processor>
-				<fog>
-				</fog>
 			</fog_processor>
+			<hdr_post_processor>
+			</hdr_post_processor>
 			<bloom_combine_post_processor>
 				<bloom_combine>
 					<bloom_lense>
@@ -61,10 +61,6 @@
 					</bloom_lense>
 				</bloom_combine>
 			</bloom_combine_post_processor>
-			<hdr_post_processor>
-				<default>
-				</default>
-			</hdr_post_processor>
 		</post_effect>
 		<underlay_effect>
 			<sky>

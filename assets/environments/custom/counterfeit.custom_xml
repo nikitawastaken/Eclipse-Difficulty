@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="units/pd2_dlc_rvd/environments/sky_rvd_la_afternoon/sky_rvd_la_afternoon_df"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="units/pd2_dlc_rvd/environments/sky_rvd_la_afternoon/sky_rvd_la_afternoon"/>
-			<param key="sun_ray_color_scale" value="4"/>
+			<param key="sun_ray_color_scale" value="2"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="1 0.82352948188782 0.55294120311737"/>
 			<param key="global_texture" value="environments/cubemaps/cubemap_suburbia_01"/>
@@ -25,7 +25,7 @@
 						<param key="fog_far_low_color" value="1 1 0.85098046064377"/>
 						<param key="ambient_falloff_scale" value="0.16599999368191"/>
 						<param key="sky_bottom_color_scale" value="1.2000000476837"/>
-						<param key="ambient_color_scale" value="0.75"/>
+						<param key="ambient_color_scale" value="2"/>
 						<param key="ambient_color" value="0.27843138575554 0.27843138575554 0.27843138575554"/>
 						<param key="fog_max_range" value="32910.203125"/>
 						<param key="bloom_threshold" value="1"/>

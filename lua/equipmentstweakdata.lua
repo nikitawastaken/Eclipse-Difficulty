@@ -21,5 +21,11 @@ Hooks:PostHook(EquipmentsTweakData, "init", "eclipse_init", function(self)
 	self.max_amount.grenade_case = 2
 	self.class_name_to_deployable_id.GrenadeCrateBase = "grenade_case"
 
+	self.armor_kit.action_timer = 5
+	self.armor_kit.deploy_time = 5
+	self.armor_kit.sound_done = "bar_armor_finished"
+	self.armor_kit.sound_interupt = "bar_armor_cancel"
+	self.armor_kit.sound_start = "Play_suit_up_mono_01"
+
 	self.max_amount.ecm_jammer = 4
 end)

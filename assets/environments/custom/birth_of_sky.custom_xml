@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="core/environments/skies/sky_1313_cloudy/sky_1313_cloudy"/>
 			<param key="global_world_overlay_mask_texture" value="units/pd2_dlc_jerry/terrain/jry_terrain_weight_df"/>
 			<param key="underlay" value="core/environments/skies/sky_1008_cloudy/sky_1008_cloudy"/>
-			<param key="sun_ray_color_scale" value="0.84626233577728"/>
+			<param key="sun_ray_color_scale" value="0.20000000298023"/>
 			<param key="global_world_overlay_texture" value="units/pd2_dlc_jerry/terrain/jry_terrain_df"/>
 			<param key="sun_ray_color" value="0.44705885648727 0.44705885648727 0.44705885648727"/>
 			<param key="global_texture" value="units/payday2/cubemaps/cubemap_window_weak_df"/>
@@ -25,7 +25,7 @@
 						<param key="fog_far_low_color" value="0.35294118523598 0.39215689897537 0.45490199327469"/>
 						<param key="ambient_falloff_scale" value="1"/>
 						<param key="sky_bottom_color_scale" value="0.10000000149012"/>
-						<param key="ambient_color_scale" value="0.125"/>
+						<param key="ambient_color_scale" value="0.26499998569489"/>
 						<param key="ambient_color" value="0.80000007152557 0.80000007152557 0.80000007152557"/>
 						<param key="fog_max_range" value="50000"/>
 						<param key="bloom_threshold" value="0.55000001192093"/>
@@ -62,8 +62,8 @@
 			<sky>
 				<param key="color0" value="0.21960785984993 0.21960785984993 0.21960785984993"/>
 				<param key="color2" value="0.66274511814117 0.73333334922791 0.84705889225006"/>
-				<param key="color2_scale" value="0.47014576196671"/>
-				<param key="color0_scale" value="1.6379588842392"/>
+				<param key="color2_scale" value="0.23499999940395"/>
+				<param key="color0_scale" value="0"/>
 			</sky>
 		</underlay_effect>
 		<environment_effects>

@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="core/environments/skies/sky_1931_low_sun/sky_1931_low_sun"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_1931_low_sun/sky_1931_low_sun"/>
-			<param key="sun_ray_color_scale" value="4"/>
+			<param key="sun_ray_color_scale" value="2"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="1 0.94509810209274 0.8117647767067"/>
 			<param key="global_texture" value="environments/cubemaps/cubemap_evening_hcm"/>
@@ -48,10 +48,6 @@
 					</shadow_modifier>
 				</shadow_rendering>
 			</shadow_processor>
-			<fog_processor>
-			</fog_processor>
-			<hdr_post_processor>
-			</hdr_post_processor>
 			<bloom_combine_post_processor>
 				<bloom_combine>
 					<bloom_lense>

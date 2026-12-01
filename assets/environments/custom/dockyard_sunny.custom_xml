@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="core/environments/skies/sky_2003_dusk_blue/sky_2003_dusk_blue"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_2003_dusk_blue/sky_2003_dusk_blue"/>
-			<param key="sun_ray_color_scale" value="3.6671369075775"/>
+			<param key="sun_ray_color_scale" value="3"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="1 0.85882359743118 0.6235294342041"/>
 			<param key="global_texture" value="units/payday2/cubemaps/cubemap_window_weak_df"/>
@@ -25,7 +25,7 @@
 						<param key="fog_far_low_color" value="1 0.85882359743118 0.6235294342041"/>
 						<param key="ambient_falloff_scale" value="1"/>
 						<param key="sky_bottom_color_scale" value="1.5190000534058"/>
-						<param key="ambient_color_scale" value="0.25999999046326"/>
+						<param key="ambient_color_scale" value="0.60000002384186"/>
 						<param key="ambient_color" value="0.59607845544815 0.75686281919479 0.92549026012421"/>
 						<param key="fog_max_range" value="150446.640625"/>
 						<param key="bloom_threshold" value="0.79838091135025"/>
@@ -49,9 +49,9 @@
 				</shadow_rendering>
 			</shadow_processor>
 			<fog_processor>
-				<fog>
-				</fog>
 			</fog_processor>
+			<hdr_post_processor>
+			</hdr_post_processor>
 			<bloom_combine_post_processor>
 				<bloom_combine>
 					<bloom_lense>
@@ -61,10 +61,6 @@
 					</bloom_lense>
 				</bloom_combine>
 			</bloom_combine_post_processor>
-			<hdr_post_processor>
-				<default>
-				</default>
-			</hdr_post_processor>
 		</post_effect>
 		<underlay_effect>
 			<sky>

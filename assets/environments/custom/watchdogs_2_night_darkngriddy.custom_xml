@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="core/environments/skies/sky_0200_night_moon_stars/sky_0200_night_moon_stars"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_0200_night_moon_stars/sky_0200_night_moon_stars"/>
-			<param key="sun_ray_color_scale" value="0.75090318918228"/>
+			<param key="sun_ray_color_scale" value="0.5"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="0.21568629145622 0.45490199327469 0.78823536634445"/>
 			<param key="global_texture" value="environments/cubemaps/cubemap_night_lcm"/>
@@ -25,7 +25,7 @@
 						<param key="fog_far_low_color" value="0.054901964962482 0.062745101749897 0.086274512112141"/>
 						<param key="ambient_falloff_scale" value="0.30000001192093"/>
 						<param key="sky_bottom_color_scale" value="0.30000001192093"/>
-						<param key="ambient_color_scale" value="0.30000001192093"/>
+						<param key="ambient_color_scale" value="2"/>
 						<param key="ambient_color" value="0.082352943718433 0.10588236153126 0.17254902422428"/>
 						<param key="fog_max_range" value="27310.00390625"/>
 						<param key="bloom_threshold" value="0.31391280889511"/>
@@ -63,7 +63,7 @@
 				<param key="color0" value="0.19607844948769 0.30196079611778 0.43921571969986"/>
 				<param key="color2" value="0.19607844948769 0.30196079611778 0.43921571969986"/>
 				<param key="color2_scale" value="0.1367896348238"/>
-				<param key="color0_scale" value="0.30000001192093"/>
+				<param key="color0_scale" value="0.64999997615814"/>
 			</sky>
 		</underlay_effect>
 		<environment_effects>

@@ -6,9 +6,9 @@
 			<param key="rotation" value="0" />
 		</sky_orientation>
 		<others>
-			<param key="sky_texture" value="core/environments/skies/sky_2003_dusk_blue/sky_2003_dusk_blue"/>
+			<param key="sky_texture" value="core/environments/skies/sky_1945_sunset/sky_1945_sunset"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
-			<param key="underlay" value="core/environments/skies/sky_1945_sunset_clouds/sky_1945_sunset_clouds"/>
+			<param key="underlay" value="core/environments/skies/sky_v2_030_sun_low/sky_v2_030_sun_low"/>
 			<param key="sun_ray_color_scale" value="3.6167721748352"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="1 0.32549020648003 0.40392160415649"/>
@@ -40,18 +40,18 @@
 				<shadow_rendering>
 					<shadow_modifier>
 						<param key="slice3" value="39999 50000 0"/>
-						<param key="shadow_slice_depths" value="4034 6367 40000"/>
-						<param key="slice0" value="0 4034 0"/>
-						<param key="slice1" value="3933 6367 0"/>
+						<param key="shadow_slice_depths" value="1034 6367 40000"/>
+						<param key="slice0" value="0 1034 0"/>
+						<param key="slice1" value="933 6367 0"/>
 						<param key="slice2" value="5566 40000 0"/>
 						<param key="shadow_slice_overlap" value="101 801 1"/>
 					</shadow_modifier>
 				</shadow_rendering>
 			</shadow_processor>
 			<fog_processor>
+				<fog>
+				</fog>
 			</fog_processor>
-			<hdr_post_processor>
-			</hdr_post_processor>
 			<bloom_combine_post_processor>
 				<bloom_combine>
 					<bloom_lense>
@@ -61,6 +61,10 @@
 					</bloom_lense>
 				</bloom_combine>
 			</bloom_combine_post_processor>
+			<hdr_post_processor>
+				<default>
+				</default>
+			</hdr_post_processor>
 		</post_effect>
 		<underlay_effect>
 			<sky>

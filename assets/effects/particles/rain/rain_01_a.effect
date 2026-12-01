@@ -29,33 +29,6 @@
             </billboard>
         </visualizerstack>
     </atom>
-    <atom name="rain_01_b" min_size="10" max_size="10" lifetime="-1" random_start_time="false" start_time="0" preroll="0" fade_out_start="-1" spawn_cull_policy="initialize" cull_policy="update" cull_gracetime="0" max_particle_radius="-1" soundbank="" cue="" ambient="false" grab_relative="effect" grab_pos="0 0 0" grab_radius="200" grab_backfacing="false" timeline="">
-        <initializerstack>
-            <localboxrandomposition min="0 0 0" max="0 0 0"/>
-            <boxrandomvelocity relative="effect" min="0 0 0" max="0 0 0"/>
-            <boxrandomrotation relative="effect" min="0 0 1" max="0 0 1" min_rot="0" max_rot="0"/>
-            <constantage age="99999"/>
-            <boxrandomangle min="-0.1" max="0.1"/>
-        </initializerstack>
-        <simulatorstack>
-            <velocityintegrator channel="local"/>
-            <ager/>
-            <teleporter name="rain_01_b" lifetime_input="constant" particle_lifetime="2.5" channel="local" normal_variation="0.14000000059605" teleport_event="false" positioner="box">
-                <box min="-250 -250 700" max="250 250 1200" min_normal="0 0 1" max_normal="0 0 1"/>
-                <normal min_velocity="-1300" max_velocity="-1600"/>
-            </teleporter>
-            <worldtransform transform_rotations="false"/>
-        </simulatorstack>
-        <visualizerstack>
-            <billboard texture="effects/particles/rain/rain_01_b" intensity="identity" billboard_type="normal_locked" rotation_channel="world_rotation" blend_mode="normal" render_template="effect_op_add" origo="0.5 0.5" per_particle_age="true" size_input="constant" size="150 450" color_input="constant" color="69 99.000007629395 239.00001525879" opacity_input="keys" rotation_input="channel" rotation_axis="0 0 1" uv_size="1 1" uv_offset_input="constant" uv_offset="0 0">
-                <opacity_keys loop="false">
-                    <key t="0" v="0"/>
-                    <key t="0.75" v="140"/>
-                    <key t="2.5" v="0"/>
-                </opacity_keys>
-            </billboard>
-        </visualizerstack>
-    </atom>
     <atom name="rain_02_a" min_size="10" max_size="10" lifetime="-1" random_start_time="false" start_time="0" preroll="0" inherit_velocity_multiplier="1" fade_in_start="-1" fade_in_length="0" fade_out_start="-1" spawn_cull_policy="initialize" cull_policy="update" cull_gracetime="0" max_particle_radius="-1" soundbank="" cue="" ambient="false" grab_relative="effect" grab_pos="0 0 0" grab_radius="200" grab_backfacing="false" timeline="">
         <initializerstack>
             <localboxrandomposition min="0 0 0" max="0 0 0"/>

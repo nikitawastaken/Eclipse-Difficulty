@@ -6,9 +6,9 @@
 			<param key="rotation" value="0" />
 		</sky_orientation>
 		<others>
-			<param key="sky_texture" value="core/environments/skies/sky_2003_dusk_blue/sky_2003_dusk_blue"/>
+			<param key="sky_texture" value="core/environments/skies/sky_v2_030_sun_low/sky_v2_030_sun_low_df"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
-			<param key="underlay" value="core/environments/skies/sky_1945_sunset/sky_1945_sunset"/>
+			<param key="underlay" value="core/environments/skies/sky_v2_030_sun_low/sky_v2_030_sun_low"/>
 			<param key="sun_ray_color_scale" value="3.3438313007355"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="0.85098046064377 0.2039215862751 0.15294118225574"/>
@@ -25,8 +25,8 @@
 						<param key="fog_far_low_color" value="0.12156863510609 0.15686275064945 0.20000001788139"/>
 						<param key="ambient_falloff_scale" value="0.25"/>
 						<param key="sky_bottom_color_scale" value="0"/>
-						<param key="ambient_color_scale" value="1"/>
-						<param key="ambient_color" value="0.2039215862751 0.258823543787 0.32941177487373"/>
+						<param key="ambient_color_scale" value="2"/>
+						<param key="ambient_color" value="0.34117648005486 0.258823543787 0.32941177487373"/>
 						<param key="fog_max_range" value="32910.203125"/>
 						<param key="bloom_threshold" value="0.55000001192093"/>
 						<param key="sky_top_color_scale" value="0"/>
@@ -49,24 +49,28 @@
 				</shadow_rendering>
 			</shadow_processor>
 			<fog_processor>
+				<fog>
+				</fog>
 			</fog_processor>
-			<hdr_post_processor>
-			</hdr_post_processor>
 			<bloom_combine_post_processor>
 				<bloom_combine>
 					<bloom_lense>
-						<param key="lense_intensity" value="0.5"/>
-						<param key="bloom_blur_size" value="2"/>
+						<param key="lense_intensity" value="0.69602847099304"/>
+						<param key="bloom_blur_size" value="4"/>
 						<param key="bloom_intensity" value="0.5"/>
 					</bloom_lense>
 				</bloom_combine>
 			</bloom_combine_post_processor>
+			<hdr_post_processor>
+				<default>
+				</default>
+			</hdr_post_processor>
 		</post_effect>
 		<underlay_effect>
 			<sky>
 				<param key="color0" value="0.85882359743118 0.80392163991928 1"/>
 				<param key="color2" value="0.60000002384186 0.30588236451149 0.1803921610117"/>
-				<param key="color2_scale" value="3.1029620170593"/>
+				<param key="color2_scale" value="0.5"/>
 				<param key="color0_scale" value="0.20000000298023"/>
 			</sky>
 		</underlay_effect>
