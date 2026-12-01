@@ -25,8 +25,8 @@
 						<param key="fog_far_low_color" value="0.086274512112141 0 0.14117647707462"/>
 						<param key="ambient_falloff_scale" value="0.30000001192093"/>
 						<param key="sky_bottom_color_scale" value="1"/>
-						<param key="ambient_color_scale" value="1.1499999761581"/>
-						<param key="ambient_color" value="0.12549020349979 0.078431375324726 0.094117656350136"/>
+						<param key="ambient_color_scale" value="2"/>
+						<param key="ambient_color" value="0.05882353335619 0 0.094117656350136"/>
 						<param key="fog_max_range" value="9402.9150390625"/>
 						<param key="bloom_threshold" value="0.62097001075745"/>
 						<param key="sky_top_color_scale" value="1"/>

@@ -1008,7 +1008,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	}
 	self.mia_2.random_environments = {
 		["commissar"] = 2,
-		["commissar_2"] = 1,
+		["commissar_2"] = 2,
 		["commissar_2_alt"] = 1,
 		["commissar_3"] = 2,
 		["commissar_4"] = 3,

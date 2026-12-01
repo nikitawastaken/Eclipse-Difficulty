@@ -2,6 +2,7 @@ return {
 	flashlights_on = true, -- Flashlights
 	saturation_value = -0.24,
 	color_grading = { -- Randomized color gradings
+		"color_bhd",
 		"color_xgen",
 		"color_xxxgen",
 	},
