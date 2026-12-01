@@ -807,10 +807,6 @@ function CharacterTweakData:_presets(tweak_data, ...)
 		},
 	}
 
-	presets.hurt_severities.no_heavy_hurt_elite = deep_clone(presets.hurt_severities.no_heavy_hurt)
-	presets.hurt_severities.no_heavy_hurt_elite.bullet.zones = deep_clone(presets.hurt_severities.only_light_hurt.bullet.zones)
-	presets.hurt_severities.no_heavy_hurt_elite.melee.zones = deep_clone(presets.hurt_severities.only_light_hurt.bullet.zones)
-
 	presets.hurt_severities.spooc_attack = deep_clone(presets.hurt_severities.base)
 	presets.hurt_severities.spooc_attack.bullet.zones = {
 		{
@@ -1335,7 +1331,6 @@ Hooks:PostHook(CharacterTweakData, "init", "eclipse_init", function(self, tweak_
 	self.city_heavy_swat.headshot_dmg_mul = 2.5 -- 112 head health
 	self.city_heavy_swat.surrender = self.presets.surrender.no_assault
 	self.city_heavy_swat.suppression = self.presets.suppression.very_hard
-	self.city_heavy_swat.damage.hurt_severity = self.presets.hurt_severities.no_heavy_hurt_elite
 	table.insert(self._enemy_list, "city_heavy_swat")
 
 	self.zeal_swat = deep_clone(self.city_swat)
