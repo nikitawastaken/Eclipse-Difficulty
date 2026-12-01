@@ -93,7 +93,7 @@
 	"menu_blast_shield": "Blast Shield",
 	"menu_blast_shield_desc": "BASIC: ##$basic##\nYou receive ##$multibasic## less damage from explosives.\n\nACE: ##$pro##\nYour explosive projectile weapons and grenades deal ##$multipro## less damage to you and your crew.",
 	"menu_arms_cache": "Arms Cache",
-	"menu_arms_cache_desc": "BASIC: ##$basic##\nYour grenade case and ordnance bag now hold ##$multibasic## more grenades.\n\nACE: ##$pro##\nYou can now carry an additional grenade case and ordnance bag.",
+	"menu_arms_cache_desc": "BASIC: ##$basic##\nYour grenade case now holds ##$multibasic## more grenades.\n\nACE: ##$pro##\nYou can now carry an additional grenade case.",
 	"menu_hellwire": "Hellwire",
 	"menu_hellwire_desc": "BASIC: ##$basic##\nYou can now carry ##$multibasic## more shaped charges and ##$multibasic2## more trip mines.\n\nACE: ##$pro##\nYour trip mines now spread fire around the area of detonation for ##$multipro## seconds in a ##$multipro2## meter diameter.",
 	"menu_powder_keg": "Powder Keg",

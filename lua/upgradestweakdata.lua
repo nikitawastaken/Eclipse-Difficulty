@@ -1629,16 +1629,6 @@ function UpgradesTweakData:init(tweak_data)
 			value = 1,
 		},
 	}
-	self.values.grenade_crate.amount_increase = { 1.5 }
-	self.definitions.grenade_crate_amount_increase = {
-		category = "equipment_upgrade",
-		name_id = "debug_upgrade_grenade_crate_amount_increase",
-		upgrade = {
-			upgrade = "amount_increase",
-			category = "grenade_crate",
-			value = 1,
-		},
-	}
 	self.values.grenade_case.quantity = { 1 }
 	self.definitions.grenade_case_quantity = {
 		name_id = "menu_grenade_case_quantity",
@@ -1649,16 +1639,26 @@ function UpgradesTweakData:init(tweak_data)
 			category = "grenade_case",
 		},
 	}
-	self.values.grenade_crate.quantity = { 1 }
-	self.definitions.grenade_crate_quantity = {
-		name_id = "menu_grenade_crate_quantity",
-		category = "equipment_upgrade",
-		upgrade = {
-			value = 1,
-			upgrade = "quantity",
-			category = "grenade_crate",
-		},
-	}
+	-- self.values.grenade_crate.amount_increase = { 1.5 }
+	-- self.definitions.grenade_crate_amount_increase = {
+	-- 	category = "equipment_upgrade",
+	-- 	name_id = "debug_upgrade_grenade_crate_amount_increase",
+	-- 	upgrade = {
+	-- 		upgrade = "amount_increase",
+	-- 		category = "grenade_crate",
+	-- 		value = 1,
+	-- 	},
+	-- }
+	-- self.values.grenade_crate.quantity = { 1 }
+	-- self.definitions.grenade_crate_quantity = {
+	-- 	name_id = "menu_grenade_crate_quantity",
+	-- 	category = "equipment_upgrade",
+	-- 	upgrade = {
+	-- 		value = 1,
+	-- 		upgrade = "quantity",
+	-- 		category = "grenade_crate",
+	-- 	},
+	-- }
 	self.skill_descs.drill_expert.multibasic = "50%"
 	self.skill_descs.drill_expert.multipro = "2"
 
