@@ -130,7 +130,7 @@ local spawn_random_birds = {
 	},
 }
 local optsPreferedCloakerAdd1 = {
-	spawn_groups = { 500044, 500045, 500046, 500047, 500048, 500049, 500050, 500051 },
+	spawn_groups = { 500009, 500010, 500011, 500012, 500013, 500014, 500015, 500016 },
 	on_executed = {
 		{ id = 100051, delay = 0 },
 		{ id = 100077, delay = 0 },
@@ -182,12 +182,12 @@ M.elements = {
 	-- New Cloakers and their hiding spots (actually there are enough hiding spots so we skip that)
 	-- cloakers
 	Eclipse.mission_elements.gen_dummy(500001, "cloaker_spawn_1", Vector3(707, -6752, 5.764), Rotation(0, 0, 0), optsBesiegeDummyCloaker_1),
-	Eclipse.mission_elements.gen_dummy(500002, "cloaker_spawn_2", Vector3(305, -3668, 5.764), Rotation(-90, 0, 0), optsBesiegeDummyCloaker_1),
+	Eclipse.mission_elements.gen_dummy(500002, "cloaker_spawn_2", Vector3(305, -3668, 40.764), Rotation(-90, 0, 0), optsBesiegeDummyCloaker_1),
 	Eclipse.mission_elements.gen_dummy(500003, "cloaker_spawn_3", Vector3(7559, -1524, 3.465), Rotation(-140, 0, 0), optsBesiegeDummyCloaker_2),
 	Eclipse.mission_elements.gen_dummy(500004, "cloaker_spawn_4", Vector3(8602, -5795, -0.201), Rotation(0, 0, 0), optsBesiegeDummyCloaker_3),
 	Eclipse.mission_elements.gen_dummy(500005, "cloaker_spawn_5", Vector3(-1259.059, -1588.383, 24.465), Rotation(-180, 0, 0), optsBesiegeDummyCloaker_2),
 	Eclipse.mission_elements.gen_dummy(500006, "cloaker_spawn_6", Vector3(4729, -10370, -11.961), Rotation(90, 0, 0), optsBesiegeDummyCloaker_3),
-	Eclipse.mission_elements.gen_dummy(500007, "cloaker_spawn_7", Vector3(6468, -8661, -1.659), Rotation(0, 0, 0), optsBesiegeDummyCloaker_1),
+	Eclipse.mission_elements.gen_dummy(500007, "cloaker_spawn_7", Vector3(6468, -8896, -1.659), Rotation(0, 0, 0), optsBesiegeDummyCloaker_1),
 	Eclipse.mission_elements.gen_dummy(500008, "cloaker_spawn_8", Vector3(9142, -3135, -0.13), Rotation(0, 0, 0), optsBesiegeDummyCloaker_3),
 	-- spawngroups
 	Eclipse.mission_elements.gen_spawngroup(500009, "wttj_cloaker_spawngroup_01", { 500001 }, 0),
