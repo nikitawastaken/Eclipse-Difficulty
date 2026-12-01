@@ -533,7 +533,7 @@ Hooks:OverrideFunction(CopDamage, "get_damage_type", function(self, damage_perce
 end)
 
 function CopDamage:damage_explosion(attack_data)
--- Disable impact sounds and blood effects for stuns
+	-- Disable impact sounds and blood effects for stuns
 	local no_blood = self._no_blood
 	self._no_blood = attack_data.variant == "stun"
 
@@ -598,13 +598,13 @@ function CopDamage:damage_explosion(attack_data)
 			attack_data.variant = "healed"
 			result = {
 				type = "healed",
-				variant = attack_data.variant
+				variant = attack_data.variant,
 			}
 		else
 			attack_data.damage = self._health
 			result = {
 				type = "death",
-				variant = attack_data.variant
+				variant = attack_data.variant,
 			}
 
 			self:die(attack_data)
@@ -616,7 +616,7 @@ function CopDamage:damage_explosion(attack_data)
 
 		result = {
 			type = result_type,
-			variant = attack_data.variant
+			variant = attack_data.variant,
 		}
 
 		self:_apply_damage_to_health(damage)
@@ -635,7 +635,7 @@ function CopDamage:damage_explosion(attack_data)
 		self:_spawn_head_gadget({
 			position = body:position(),
 			rotation = body:rotation(),
-			dir = -attack_data.col_ray.ray
+			dir = -attack_data.col_ray.ray,
 		})
 	end
 
@@ -652,7 +652,7 @@ function CopDamage:damage_explosion(attack_data)
 			owner = attack_data.owner,
 			weapon_unit = attack_data.weapon_unit,
 			variant = attack_data.variant,
-			head_shot = head
+			head_shot = head,
 		}
 
 		managers.statistics:killed_by_anyone(data)
@@ -664,7 +664,15 @@ function CopDamage:damage_explosion(attack_data)
 			data.weapon_unit = attack_data.attacker_unit
 		end
 
-		if not is_civilian and managers.player:has_category_upgrade("temporary", "overkill_damage_multiplier") and attacker_unit == managers.player:player_unit() and attack_data.weapon_unit and attack_data.weapon_unit:base().weapon_tweak_data and not attack_data.weapon_unit:base().thrower_unit and attack_data.weapon_unit:base():is_category("shotgun", "saw") then
+		if
+			not is_civilian
+			and managers.player:has_category_upgrade("temporary", "overkill_damage_multiplier")
+			and attacker_unit == managers.player:player_unit()
+			and attack_data.weapon_unit
+			and attack_data.weapon_unit:base().weapon_tweak_data
+			and not attack_data.weapon_unit:base().thrower_unit
+			and attack_data.weapon_unit:base():is_category("shotgun", "saw")
+		then
 			managers.player:activate_temporary_upgrade("temporary", "overkill_damage_multiplier")
 		end
 
