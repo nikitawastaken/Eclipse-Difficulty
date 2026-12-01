@@ -232,7 +232,6 @@ function TradeManager:update(t, dt)
 	local wrong_phase = assault_phase and assault_phase ~= "control" and assault_phase ~= "anticipation"
 	if wrong_phase and self._hostage_to_trade and alive(self._hostage_to_trade.unit) then
 		self:cancel_trade()
-		managers.dialog:queue_narrator_dialog("h50x", {})
 	end
 end
 
