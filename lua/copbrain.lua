@@ -12,8 +12,6 @@ CopBrain._logic_variants.fbi_shield = CopBrain._logic_variants.shield
 CopBrain._logic_variants.city_sniper = CopBrain._logic_variants.marshal_marksman
 CopBrain._logic_variants.city_shield = CopBrain._logic_variants.shield
 CopBrain._logic_variants.city_tank = CopBrain._logic_variants.tank
-CopBrain._logic_variants.medic = clone(CopBrain._logic_variants.security)
-CopBrain._logic_variants.medic.attack = MedicLogicAttack
 
 CopBrain._next_cover_grenade_chk_t = 0
 CopBrain._next_logic_upd_t = 0
