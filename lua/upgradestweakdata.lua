@@ -1683,7 +1683,7 @@ function UpgradesTweakData:init(tweak_data)
 			category = "weapon",
 		},
 	}
-	self.values.weapon.explosive_curve_multiplier = { 0.34 }
+	self.values.weapon.explosive_curve_multiplier = { 0.8 }
 	self.definitions.weapon_explosive_curve_multiplier = {
 		name_id = "menu_weapon_explosive_curve_multiplier",
 		category = "feature",
@@ -1694,8 +1694,19 @@ function UpgradesTweakData:init(tweak_data)
 			category = "weapon",
 		},
 	}
+	self.values.weapon.explosive_tank_shield_damage_multiplier = { 1.5 }
+	self.definitions.weapon_explosive_tank_shield_damage_multiplier = {
+		name_id = "menu_weapon_explosive_tank_shield_damage_multiplier",
+		category = "feature",
+		upgrade = {
+			value = 1,
+			upgrade = "explosive_tank_shield_damage_multiplier",
+			synced = true,
+			category = "weapon",
+		},
+	}
 	self.skill_descs.kick_starter.multibasic = "20%"
-	self.skill_descs.kick_starter.multipro = "66%"
+	self.skill_descs.kick_starter.multipro = "50%"
 
 	-- Carpet Bombing
 	self.cluster_grenade_damage_multiplier = 0.25

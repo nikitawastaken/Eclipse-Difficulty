@@ -310,8 +310,8 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 	self.skills.more_fire_power.icon_xy = { 9, 9 }
 
 	-- Powder Keg
-	self.skills.kick_starter[1].upgrades = { "weapon_explosive_range_multiplier" }
-	self.skills.kick_starter[2].upgrades = { "weapon_explosive_curve_multiplier" }
+	self.skills.kick_starter[1].upgrades = { "weapon_explosive_range_multiplier", "weapon_explosive_curve_multiplier" }
+	self.skills.kick_starter[2].upgrades = { "weapon_explosive_tank_shield_damage_multiplier" }
 	self.skills.kick_starter.name_id = "menu_powder_keg"
 	self.skills.kick_starter.desc_id = "menu_powder_keg_desc"
 	self.skills.kick_starter.icon_xy = { 9, 7 }
