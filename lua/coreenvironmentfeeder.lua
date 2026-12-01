@@ -678,5 +678,5 @@ UnderlayPathFeeder.AFFECTED_LIST = {
 	UnderlaySkyTopColorFeeder,
 	UnderlaySkyTopColorScaleFeeder,
 	UnderlaySkyBottomColorFeeder,
-	UnderlaySkyBottomColorScaleFeeder
+	UnderlaySkyBottomColorScaleFeeder,
 }
