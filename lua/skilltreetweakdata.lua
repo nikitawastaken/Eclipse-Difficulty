@@ -1224,6 +1224,8 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 	--	table.insert(self.default_upgrades, "saw_panic_when_kill_1") -- prev saw massacre
 	table.insert(self.default_upgrades, "ecm_jammer_affects_pagers")
 	table.insert(self.default_upgrades, "ecm_jammer_can_open_sec_doors")
+	table.insert(self.default_upgrades, "player_sec_camera_highlight_mask_off")
+	table.insert(self.default_upgrades, "player_special_enemy_highlight_mask_off")
 	table.insert(self.default_upgrades, "temporary_damage_reduction_from_crewmate") -- armorer iron curtain card
 	table.delete(self.default_upgrades, "player_fall_damage_multiplier")
 	table.delete(self.default_upgrades, "player_fall_health_damage_multiplier")
