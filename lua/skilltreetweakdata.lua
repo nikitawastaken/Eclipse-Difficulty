@@ -966,8 +966,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			cost = 300,
 			desc_id = "menu_deckall_2_desc",
 			name_id = "menu_deckall_2",
-			upgrades = {
-			},
+			upgrades = {},
 			icon_xy = {
 				0,
 				8,
@@ -990,8 +989,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			cost = 600,
 			desc_id = "menu_deckall_4_desc",
 			name_id = "menu_deckall_4",
-			upgrades = {
-			},
+			upgrades = {},
 			icon_xy = {
 				3,
 				0,
@@ -1014,8 +1012,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			cost = 1600,
 			desc_id = "menu_deckall_6_desc",
 			name_id = "menu_deckall_6",
-			upgrades = {
-			},
+			upgrades = {},
 			icon_xy = {
 				5,
 				0,
@@ -1038,8 +1035,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			cost = 3200,
 			desc_id = "menu_deckall_8_desc",
 			name_id = "menu_deckall_8",
-			upgrades = {
-			},
+			upgrades = {},
 			icon_xy = {
 				7,
 				0,
@@ -1074,7 +1070,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			short_id = "menu_deck_burglar_1_short",
 			name_id = "menu_deck_burglar_1",
 			upgrades = {
-				"player_corpse_dispose_speed_multiplier"
+				"player_corpse_dispose_speed_multiplier",
 			},
 			icon_xy = {
 				7,
@@ -1085,8 +1081,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			cost = 300,
 			desc_id = "menu_deckall_2_desc",
 			name_id = "menu_deckall_2",
-			upgrades = {
-			},
+			upgrades = {},
 			icon_xy = {
 				0,
 				8,
@@ -1098,7 +1093,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			short_id = "menu_deck_burglar_3_short",
 			name_id = "menu_deck_burglar_3",
 			upgrades = {
-				"player_alarm_pager_speed_multiplier"
+				"player_alarm_pager_speed_multiplier",
 			},
 			icon_xy = {
 				7,
@@ -1109,8 +1104,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			cost = 600,
 			desc_id = "menu_deckall_4_desc",
 			name_id = "menu_deckall_4",
-			upgrades = {
-			},
+			upgrades = {},
 			icon_xy = {
 				3,
 				0,
@@ -1123,7 +1117,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			name_id = "menu_deck_burglar_5",
 			upgrades = {
 				"player_corpse_dispose_amount_2",
-				"player_extra_corpse_dispose_amount"
+				"player_extra_corpse_dispose_amount",
 			},
 			icon_xy = {
 				7,
@@ -1134,8 +1128,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			cost = 1600,
 			desc_id = "menu_deckall_6_desc",
 			name_id = "menu_deckall_6",
-			upgrades = {
-			},
+			upgrades = {},
 			icon_xy = {
 				5,
 				0,
@@ -1147,7 +1140,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			short_id = "menu_deck_burglar_7_short",
 			name_id = "menu_deck_burglar_7",
 			upgrades = {
-				"player_free_camera_rotate"
+				"player_free_camera_rotate",
 			},
 			icon_xy = {
 				7,
@@ -1158,8 +1151,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			cost = 3200,
 			desc_id = "menu_deckall_8_desc",
 			name_id = "menu_deckall_8",
-			upgrades = {
-			},
+			upgrades = {},
 			icon_xy = {
 				7,
 				0,
@@ -1173,7 +1165,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			upgrades = {
 				"player_passive_loot_drop_multiplier",
 				"player_tape_loop_duration_1",
-				"player_tape_loop_duration_2"
+				"player_tape_loop_duration_2",
 			},
 			icon_xy = {
 				7,

@@ -2046,7 +2046,11 @@ function PlayerStandard:_check_action_interact(t, input)
 		end
 	end
 
-	if (self._start_intimidate or force_secondary_intimidate) and not self:_action_interact_forbidden() and (not keyboard and t > self._start_intimidate_t + secondary_delay or force_secondary_intimidate) then
+	if
+		(self._start_intimidate or force_secondary_intimidate)
+		and not self:_action_interact_forbidden()
+		and (not keyboard and t > self._start_intimidate_t + secondary_delay or force_secondary_intimidate)
+	then
 		self:_start_action_intimidate(t, true)
 
 		self._start_intimidate = false
