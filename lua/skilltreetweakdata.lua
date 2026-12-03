@@ -266,7 +266,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 
 	-- Ghost Wiring
 	self.skills.jack_of_all_trades[1].upgrades = { "player_drill_alert", "player_silent_drill" }
-	self.skills.jack_of_all_trades[2].upgrades = { "player_tape_loop_duration_1", "player_tape_loop_duration_2" }
+	self.skills.jack_of_all_trades[2].upgrades = { "player_drill_melee_hit_restart_chance_1" }
 	self.skills.jack_of_all_trades.icon_xy = { 1, 7 }
 	self.skills.jack_of_all_trades.name_id = "menu_ghost_wiring"
 	self.skills.jack_of_all_trades.desc_id = "menu_ghost_wiring_desc"
@@ -784,10 +784,10 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 	self.specializations[6][9].upgrades = { "player_bv_no_armor_suppression", "player_passive_loot_drop_multiplier" }
 	self.specializations[6][9].icon_xy = { 0, 9 }
 
-	-- tactician (ex-burglar)
+	-- tactician
 	self.specializations[7][1].upgrades = { "second_deployable_1" }
 	self.specializations[7][1].icon_xy = { 5, 8 }
-	self.specializations[7][3].upgrades = { "player_drill_speed_multiplier1", "player_drill_speed_multiplier2", "player_drill_melee_hit_restart_chance_1" }
+	self.specializations[7][3].upgrades = { "player_drill_speed_multiplier1", "player_drill_speed_multiplier2" }
 	self.specializations[7][3].icon_xy = { 3, 8 }
 	self.specializations[7][5].upgrades = { "player_near_teammate_damage_multiplier" }
 	self.specializations[7][5].icon_xy = { 2, 8 }
@@ -967,7 +967,6 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			desc_id = "menu_deckall_2_desc",
 			name_id = "menu_deckall_2",
 			upgrades = {
-				"player_regain_throwable_from_ammo_1",
 			},
 			icon_xy = {
 				0,
@@ -992,10 +991,6 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			desc_id = "menu_deckall_4_desc",
 			name_id = "menu_deckall_4",
 			upgrades = {
-				"player_passive_suspicion_bonus",
-				"player_buy_bodybags_asset",
-				"player_additional_assets",
-				"player_buy_spotter_asset",
 			},
 			icon_xy = {
 				3,
@@ -1020,7 +1015,6 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			desc_id = "menu_deckall_6_desc",
 			name_id = "menu_deckall_6",
 			upgrades = {
-				"armor_kit",
 			},
 			icon_xy = {
 				5,
@@ -1045,7 +1039,6 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			desc_id = "menu_deckall_8_desc",
 			name_id = "menu_deckall_8",
 			upgrades = {
-				"passive_doctor_bag_interaction_speed_multiplier",
 			},
 			icon_xy = {
 				7,
@@ -1073,6 +1066,127 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 	}
 
 	self.specializations[23] = wildcard_perkdeck
+
+	local burglar_perkdeck = {
+		{
+			cost = 200,
+			desc_id = "menu_deck_burglar_1_desc",
+			short_id = "menu_deck_burglar_1_short",
+			name_id = "menu_deck_burglar_1",
+			upgrades = {
+				"player_corpse_dispose_speed_multiplier"
+			},
+			icon_xy = {
+				7,
+				3,
+			},
+		},
+		{
+			cost = 300,
+			desc_id = "menu_deckall_2_desc",
+			name_id = "menu_deckall_2",
+			upgrades = {
+			},
+			icon_xy = {
+				0,
+				8,
+			},
+		},
+		{
+			cost = 400,
+			desc_id = "menu_deck_burglar_3_desc",
+			short_id = "menu_deck_burglar_3_short",
+			name_id = "menu_deck_burglar_3",
+			upgrades = {
+				"player_alarm_pager_speed_multiplier"
+			},
+			icon_xy = {
+				7,
+				3,
+			},
+		},
+		{
+			cost = 600,
+			desc_id = "menu_deckall_4_desc",
+			name_id = "menu_deckall_4",
+			upgrades = {
+			},
+			icon_xy = {
+				3,
+				0,
+			},
+		},
+		{
+			cost = 1000,
+			desc_id = "menu_deck_burglar_5_desc",
+			short_id = "menu_deck_burglar_5_short",
+			name_id = "menu_deck_burglar_5",
+			upgrades = {
+				"player_corpse_dispose_amount_2",
+				"player_extra_corpse_dispose_amount"
+			},
+			icon_xy = {
+				7,
+				3,
+			},
+		},
+		{
+			cost = 1600,
+			desc_id = "menu_deckall_6_desc",
+			name_id = "menu_deckall_6",
+			upgrades = {
+			},
+			icon_xy = {
+				5,
+				0,
+			},
+		},
+		{
+			cost = 2400,
+			desc_id = "menu_deck_burglar_7_desc",
+			short_id = "menu_deck_burglar_7_short",
+			name_id = "menu_deck_burglar_7",
+			upgrades = {
+				"player_free_camera_rotate"
+			},
+			icon_xy = {
+				7,
+				3,
+			},
+		},
+		{
+			cost = 3200,
+			desc_id = "menu_deckall_8_desc",
+			name_id = "menu_deckall_8",
+			upgrades = {
+			},
+			icon_xy = {
+				7,
+				0,
+			},
+		},
+		{
+			cost = 4000,
+			desc_id = "menu_deck_burglar_9_desc",
+			short_id = "menu_deck_burglar_9_short",
+			name_id = "menu_deck_burglar_9",
+			upgrades = {
+				"player_passive_loot_drop_multiplier",
+				"player_tape_loop_duration_1",
+				"player_tape_loop_duration_2"
+			},
+			icon_xy = {
+				7,
+				3,
+			},
+		},
+		name_id = "menu_st_spec_24",
+		desc_id = "menu_st_spec_24_desc",
+		dlc = "character_pack_clover",
+		category = "special",
+	}
+
+	table.insert(self.specializations, burglar_perkdeck)
 
 	-- Generic changes to all perk decks
 	for _, perkdeck in pairs(self.specializations) do
@@ -1116,8 +1230,6 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 	--	table.insert(self.default_upgrades, "saw_enemy_slicer") -- prev saw massacre
 	table.insert(self.default_upgrades, "saw_ignore_shields_1") -- prev saw massacre
 	--	table.insert(self.default_upgrades, "saw_panic_when_kill_1") -- prev saw massacre
-	table.insert(self.default_upgrades, "player_corpse_dispose_amount_2")
-	table.insert(self.default_upgrades, "player_extra_corpse_dispose_amount")
 	table.insert(self.default_upgrades, "ecm_jammer_affects_pagers")
 	table.insert(self.default_upgrades, "ecm_jammer_can_open_sec_doors")
 	table.insert(self.default_upgrades, "temporary_damage_reduction_from_crewmate") -- armorer iron curtain card

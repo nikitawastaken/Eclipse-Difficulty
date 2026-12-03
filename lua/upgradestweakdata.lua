@@ -1560,8 +1560,8 @@ function UpgradesTweakData:init(tweak_data)
 	-- Ghost Wiring
 	self.silent_drill_min_force_delay = { 45, 45 }
 	self.skill_descs.jack_of_all_trades.multibasic = tostring(self.silent_drill_min_force_delay[2])
-	self.skill_descs.jack_of_all_trades.multipro = "1"
-	self.skill_descs.jack_of_all_trades.multipro2 = "25"
+	self.drill_hits_to_restart = 3
+	self.skill_descs.jack_of_all_trades.multipro = "3"
 
 	-- Portable Saw
 	self.values.saw.lock_damage_multiplier[2] = 1.6
@@ -3076,14 +3076,13 @@ function UpgradesTweakData:init(tweak_data)
 	self.specialization_descs[6][3].multiperk = "25%"
 	self.specialization_descs[6][7].multiperk = "25%"
 
-	-- Tactician (ex-Burglar)
+	-- Tactician
 	self.values.player.near_teammate_damage_multiplier = {
 		{
 			mul = 0.8,
 			range = 700,
 		},
 	}
-	self.drill_hits_to_restart = 3
 	self.definitions.player_near_teammate_damage_multiplier = {
 		name_id = "menu_player_near_teammate_damage_multiplier",
 		category = "feature",
@@ -3765,6 +3764,43 @@ function UpgradesTweakData:init(tweak_data)
 	self.specialization_descs[23][5].multiperk = "15%"
 	self.specialization_descs[23][7].multiperk = "15%"
 	self.specialization_descs[23][9].multiperk = "20%"
+
+	-- Burglar perk deck
+	self.values.player.corpse_dispose_speed_multiplier[1] = 0.5
+	self.values.player.alarm_pager_speed_multiplier[1] = 0.75
+	self.values.player.free_camera_rotate = { true }
+	self.definitions.player_free_camera_rotate = {
+		name_id = "menu_player_free_camera_rotate",
+		category = "feature",
+		upgrade = {
+			value = 1,
+			upgrade = "free_camera_rotate",
+			category = "player",
+		},
+	}
+	self.specialization_descs[24] = {
+		[1] = {
+			multiperk = "50%",
+		},
+		[3] = {
+			multiperk = "25%",
+		},
+		[5] = {
+			multiperk = "1",
+			multiperk2 = "3",
+		},
+		[7] = {},
+		[9] = {
+			multiperk = "1",
+			multiperk2 = "25",
+		},
+	}
+	self.specialization_descs[24][1].multiperk = "50%"
+	self.specialization_descs[24][3].multiperk = "25%"
+	self.specialization_descs[24][5].multiperk = "1"
+	self.specialization_descs[24][5].multiperk2 = "3"
+	self.specialization_descs[24][9].multiperk = "1"
+	self.specialization_descs[24][9].multiperk2 = "25"
 
 	-- Grenade Case
 	self.grenade_crate_base = 3
