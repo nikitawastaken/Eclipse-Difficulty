@@ -6,6 +6,7 @@ return {
 		"color_nice_classic",
 		"color_xgen",
 		"color_xxxgen",
+		"color_plus",
 	},
 	environment_override = { -- File override
 		["units/pd2_dlc_rvd/environments/pd2_env_rvd/pd2_env_rvd_day1_exterior"] = tostring(Eclipse.mod_path) .. "assets/environments/custom/rvd1_orange.custom_xml",

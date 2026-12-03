@@ -6,7 +6,7 @@
 			<param key="rotation" value="0" />
 		</sky_orientation>
 		<others>
-			<param key="sky_texture" value=""/>
+			<param key="sky_texture" value="core/environments/skies/sky_1313_cloudy_dark/sky_1313_cloudy_darker_df"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_0902_overcast/sky_0902_overcast"/>
 			<param key="sun_ray_color_scale" value="0"/>
@@ -62,12 +62,12 @@
 			<sky>
 				<param key="color0" value="0.38431376218796 0.43921571969986 0.59607845544815"/>
 				<param key="color2" value="0.38823533058167 0.49411767721176 0.66666668653488"/>
-				<param key="color2_scale" value="0.75300002098083"/>
+				<param key="color2_scale" value="0.61443346738815"/>
 				<param key="color0_scale" value="0.56417489051819"/>
 			</sky>
 		</underlay_effect>
 		<environment_effects>
-			<param key="effects" value="snow"/>
+			<param key="effects" value="snow;snowdrop_screen"/>
 		</environment_effects>
 	</data>
 </environment>

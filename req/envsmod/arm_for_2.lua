@@ -3,6 +3,12 @@ return {
 	saturation_value = 0.2,
 	color_grading = { -- Randomized color gradings
 		"color_payday",
+		"color_nice",
+		"color_xgen",
+		"color_nice_classic",
+		"color_xgen_classic",
+		"color_plus",
+		"color_force",
 		"color_xxxgen",
 		"color_payday_classic",
 	},

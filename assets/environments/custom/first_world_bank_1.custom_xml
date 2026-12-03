@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="units/world/architecture/suburbia/textures/sky_df"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_1224_clear_sky/sky_1224_clear_sky"/>
-			<param key="sun_ray_color_scale" value="7.2402443885803"/>
+			<param key="sun_ray_color_scale" value="3"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="1 0.82745105028152 0.42352944612503"/>
 			<param key="global_texture" value="environments/cubemaps/cube_red_01"/>
@@ -25,7 +25,7 @@
 						<param key="fog_far_low_color" value="0.80392163991928 0.89411771297455 1"/>
 						<param key="ambient_falloff_scale" value="1.25"/>
 						<param key="sky_bottom_color_scale" value="0.40000000596046"/>
-						<param key="ambient_color_scale" value="0.33300000429153"/>
+						<param key="ambient_color_scale" value="0.64999997615814"/>
 						<param key="ambient_color" value="0.24313727021217 0.33725491166115 0.44313728809357"/>
 						<param key="fog_max_range" value="393544.34375"/>
 						<param key="bloom_threshold" value="0.75"/>

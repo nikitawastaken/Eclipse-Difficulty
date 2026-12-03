@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="core/environments/skies/sky_1313_cloudy_dark/sky_1313_cloudy_darker_df"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_1224_clear_sky/sky_1224_clear_sky"/>
-			<param key="sun_ray_color_scale" value="0.34099999070168"/>
+			<param key="sun_ray_color_scale" value="0.40000000596046"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="0.16470588743687 0.3137255012989 0.41960787773132"/>
 			<param key="global_texture" value="environments/cubemaps/cubemap_electionday_df"/>
@@ -25,7 +25,7 @@
 						<param key="fog_far_low_color" value="0 0 0"/>
 						<param key="ambient_falloff_scale" value="0.25900000333786"/>
 						<param key="sky_bottom_color_scale" value="0"/>
-						<param key="ambient_color_scale" value="0.60000002384186"/>
+						<param key="ambient_color_scale" value="1"/>
 						<param key="ambient_color" value="0.039215687662363 0.14901961386204 0.25098040699959"/>
 						<param key="fog_max_range" value="21307"/>
 						<param key="bloom_threshold" value="0.32755979895592"/>
@@ -60,10 +60,10 @@
 		</post_effect>
 		<underlay_effect>
 			<sky>
-				<param key="color0" value="0.04313725605607 0.10196079313755 0.20000001788139"/>
+				<param key="color0" value="0.04313725605607 0.2039215862751 0.20000001788139"/>
 				<param key="color2" value="1 1 1"/>
 				<param key="color2_scale" value="0"/>
-				<param key="color0_scale" value="0.27325931191444"/>
+				<param key="color0_scale" value="0.47796380519867"/>
 			</sky>
 		</underlay_effect>
 		<environment_effects>

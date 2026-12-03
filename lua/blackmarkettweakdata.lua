@@ -28,11 +28,12 @@ function BlackMarketTweakData:_init_deployables(tweak_data)
 	self.deployables.bodybags_bag = {
 		name_id = "bm_equipment_bodybags_bag",
 	}
-	self.deployables.grenade_crate = {
-		name_id = "bm_equipment_grenade_crate",
-		dlc = "mxm",
-		texture_bundle_folder = "mxm",
-	}
+	-- Remove ordnance bag in favor of the grenade case deployable
+	-- self.deployables.grenade_crate = {
+	-- 	name_id = "bm_equipment_grenade_crate",
+	-- 	dlc = "mxm",
+	-- 	texture_bundle_folder = "mxm",
+	-- }
 
 	-- The grenade case as a deployable
 	self.deployables.grenade_case = {

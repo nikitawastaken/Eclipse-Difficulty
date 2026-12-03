@@ -462,12 +462,12 @@ function GroupAIStateBase:_post_megaphone_event(event)
 	sound_source:set_position(pos)
 	sound_source:post_event(mga_voice_line)
 
-	if self._is_server then
-		local event_id = self:get_sync_event_id(mga_voice_line)
-		if event_id then
-			managers.network:session():send_to_peers_synched("group_ai_event", event_id, 0)
-		end
-	end
+	--	if Network:is_server() then
+	--		local event_id = self:get_sync_event_id(mga_voice_line)
+	--		if event_id then
+	--			managers.network:session():send_to_peers_synched("group_ai_event", event_id, 0)
+	--		end
+	--	end
 end
 
 local sync_event_orig = GroupAIStateBase.sync_event
@@ -931,6 +931,13 @@ end
 -- Disable AI trades when all players are in custody, if you fucked up - you fucked up.
 function GroupAIStateBase:is_ai_trade_possible()
 	return false
+end
+
+local upd_team_AI_distance_original = GroupAIStateBase.upd_team_AI_distance
+function GroupAIStateBase:upd_team_AI_distance(...)
+	if not Eclipse.settings.hold_position and Network:is_server() then
+		return upd_team_AI_distance_original(self, ...)
+	end
 end
 
 -- Overhaul hiding Cloaker task
@@ -1591,7 +1598,25 @@ Hooks:PreHook(GroupAIStateBase, "add_special_objective", "add_special_objective_
 end)
 
 Hooks:PreHook(GroupAIStateBase, "unregister_criminal", "unregister_criminal_ub", function(self, unit)
-	Eclipse.utils.team_ai_unregister_unit(unit)
+	Eclipse.utils.ub_unregister_unit(unit)
+end)
+
+---TODO: Remove after this gets fixed in vanilla
+---important_enemies is still checked by clients in _radio_chatter_clbk
+Hooks:PostHook(GroupAIStateBase, "register_criminal", "eclipse_register_criminal", function(self, unit)
+	if unit:base().sentry_gun then
+		return
+	end
+	-- not AI
+	if not unit:base()._tweak_table then
+		local u_key = unit:key()
+		local u_sighting = self._criminals[u_key]
+		u_sighting.important_enemies = {}
+
+		self._criminals[u_key] = u_sighting
+		self._player_criminals[u_key] = u_sighting
+		self._char_criminals[u_key] = u_sighting
+	end
 end)
 
 -- Make bots return to their previous objective

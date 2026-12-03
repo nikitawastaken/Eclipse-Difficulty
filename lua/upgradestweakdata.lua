@@ -40,6 +40,9 @@ function UpgradesTweakData:_init_pd2_values(tweak_data)
 		interval = 0.5,
 	}
 
+	-- Ammo Bag base ammo ammount
+	self.ammo_bag_base = 3
+
 	-- Bullet damage Shield stagger effect (only used for the Team AI ability)
 	self.values.player.shield_knock_bullet.max_damage = 80
 	self.values.player.shield_knock_bullet.chance = 0.8
@@ -1478,6 +1481,7 @@ function UpgradesTweakData:init(tweak_data)
 	self.skill_descs.portable_saw.multipro = "20%"
 
 	-- Extra Lead
+	self.values.ammo_bag.ammo_increase[1] = 1.5
 	self.skill_descs.ammo_2x.multibasic = "50%"
 	self.skill_descs.ammo_2x.multipro = "2"
 
@@ -1556,8 +1560,8 @@ function UpgradesTweakData:init(tweak_data)
 	-- Ghost Wiring
 	self.silent_drill_min_force_delay = { 45, 45 }
 	self.skill_descs.jack_of_all_trades.multibasic = tostring(self.silent_drill_min_force_delay[2])
-	self.skill_descs.jack_of_all_trades.multipro = "1"
-	self.skill_descs.jack_of_all_trades.multipro2 = "25"
+	self.drill_hits_to_restart = 3
+	self.skill_descs.jack_of_all_trades.multipro = "3"
 
 	-- Portable Saw
 	self.values.saw.lock_damage_multiplier[2] = 1.6
@@ -1611,27 +1615,17 @@ function UpgradesTweakData:init(tweak_data)
 	self.skill_descs.hardware_expert.multipro = "30%"
 
 	-- Combat Engineering
-	self.values.trip_mine.explosion_size_multiplier_1 = { 1.5 }
-	self.skill_descs.combat_engineering.multibasic = "50%"
+	self.values.trip_mine.explosion_size_multiplier_1 = { 1.4 }
+	self.skill_descs.combat_engineering.multibasic = "40%"
 
 	-- Arms Cache
-	self.values.grenade_case.amount_increase = { 2 }
+	self.values.grenade_case.amount_increase = { 1.5 }
 	self.definitions.grenade_case_amount_increase = {
 		category = "equipment_upgrade",
 		name_id = "debug_upgrade_grenade_case_amount_increase",
 		upgrade = {
 			upgrade = "amount_increase",
 			category = "grenade_case",
-			value = 1,
-		},
-	}
-	self.values.grenade_crate.amount_increase = { 2 }
-	self.definitions.grenade_crate_amount_increase = {
-		category = "equipment_upgrade",
-		name_id = "debug_upgrade_grenade_crate_amount_increase",
-		upgrade = {
-			upgrade = "amount_increase",
-			category = "grenade_crate",
 			value = 1,
 		},
 	}
@@ -1645,16 +1639,26 @@ function UpgradesTweakData:init(tweak_data)
 			category = "grenade_case",
 		},
 	}
-	self.values.grenade_crate.quantity = { 1 }
-	self.definitions.grenade_crate_quantity = {
-		name_id = "menu_grenade_crate_quantity",
-		category = "equipment_upgrade",
-		upgrade = {
-			value = 1,
-			upgrade = "quantity",
-			category = "grenade_crate",
-		},
-	}
+	-- self.values.grenade_crate.amount_increase = { 1.5 }
+	-- self.definitions.grenade_crate_amount_increase = {
+	-- 	category = "equipment_upgrade",
+	-- 	name_id = "debug_upgrade_grenade_crate_amount_increase",
+	-- 	upgrade = {
+	-- 		upgrade = "amount_increase",
+	-- 		category = "grenade_crate",
+	-- 		value = 1,
+	-- 	},
+	-- }
+	-- self.values.grenade_crate.quantity = { 1 }
+	-- self.definitions.grenade_crate_quantity = {
+	-- 	name_id = "menu_grenade_crate_quantity",
+	-- 	category = "equipment_upgrade",
+	-- 	upgrade = {
+	-- 		value = 1,
+	-- 		upgrade = "quantity",
+	-- 		category = "grenade_crate",
+	-- 	},
+	-- }
 	self.skill_descs.drill_expert.multibasic = "50%"
 	self.skill_descs.drill_expert.multipro = "2"
 
@@ -1679,7 +1683,7 @@ function UpgradesTweakData:init(tweak_data)
 			category = "weapon",
 		},
 	}
-	self.values.weapon.explosive_curve_multiplier = { 0.34 }
+	self.values.weapon.explosive_curve_multiplier = { 0.8 }
 	self.definitions.weapon_explosive_curve_multiplier = {
 		name_id = "menu_weapon_explosive_curve_multiplier",
 		category = "feature",
@@ -1690,8 +1694,19 @@ function UpgradesTweakData:init(tweak_data)
 			category = "weapon",
 		},
 	}
+	self.values.weapon.explosive_tank_shield_damage_multiplier = { 1.5 }
+	self.definitions.weapon_explosive_tank_shield_damage_multiplier = {
+		name_id = "menu_weapon_explosive_tank_shield_damage_multiplier",
+		category = "feature",
+		upgrade = {
+			value = 1,
+			upgrade = "explosive_tank_shield_damage_multiplier",
+			synced = true,
+			category = "weapon",
+		},
+	}
 	self.skill_descs.kick_starter.multibasic = "20%"
-	self.skill_descs.kick_starter.multipro = "66%"
+	self.skill_descs.kick_starter.multipro = "50%"
 
 	-- Carpet Bombing
 	self.cluster_grenade_damage_multiplier = 0.25
@@ -2520,13 +2535,14 @@ function UpgradesTweakData:init(tweak_data)
 			category = "temporary",
 		},
 	}
+	self.values.player.uppers_cooldown = 30
 	self.values.first_aid_kit.first_aid_kit_hot_regen = { true }
 	self.values.temporary.first_aid_health_regen = { { 0.8, 60.1 } }
 	self.skill_descs.feign_death.multibasic = "8"
 	self.skill_descs.feign_death.multibasic2 = "5"
 	self.skill_descs.feign_death.multibasic3 = "60"
 	self.skill_descs.feign_death.multipro = "5"
-	self.skill_descs.feign_death.multipro2 = "120"
+	self.skill_descs.feign_death.multipro2 = "30"
 
 	-- Swan Song
 	self.values.player.bleedout_timer_multiplier = { 1.33 }
@@ -2602,7 +2618,7 @@ function UpgradesTweakData:init(tweak_data)
 	}
 	self.skill_descs.steroids.multibasic = "50%"
 
-	-- Counterstrike
+	-- Shock and Awe
 	self.values.cooldown.melee_dozer_knock = { { 1, 30 } }
 	self.definitions.cooldown_melee_dozer_knock = {
 		name_id = "menu_cooldown_melee_dozer_knock",
@@ -3060,14 +3076,13 @@ function UpgradesTweakData:init(tweak_data)
 	self.specialization_descs[6][3].multiperk = "25%"
 	self.specialization_descs[6][7].multiperk = "25%"
 
-	-- Tactician (ex-Burglar)
+	-- Tactician
 	self.values.player.near_teammate_damage_multiplier = {
 		{
 			mul = 0.8,
 			range = 700,
 		},
 	}
-	self.drill_hits_to_restart = 3
 	self.definitions.player_near_teammate_damage_multiplier = {
 		name_id = "menu_player_near_teammate_damage_multiplier",
 		category = "feature",
@@ -3750,8 +3765,45 @@ function UpgradesTweakData:init(tweak_data)
 	self.specialization_descs[23][7].multiperk = "15%"
 	self.specialization_descs[23][9].multiperk = "20%"
 
+	-- Burglar perk deck
+	self.values.player.corpse_dispose_speed_multiplier[1] = 0.5
+	self.values.player.alarm_pager_speed_multiplier[1] = 0.75
+	self.values.player.free_camera_rotate = { true }
+	self.definitions.player_free_camera_rotate = {
+		name_id = "menu_player_free_camera_rotate",
+		category = "feature",
+		upgrade = {
+			value = 1,
+			upgrade = "free_camera_rotate",
+			category = "player",
+		},
+	}
+	self.specialization_descs[24] = {
+		[1] = {
+			multiperk = "50%",
+		},
+		[3] = {
+			multiperk = "25%",
+		},
+		[5] = {
+			multiperk = "1",
+			multiperk2 = "3",
+		},
+		[7] = {},
+		[9] = {
+			multiperk = "1",
+			multiperk2 = "25",
+		},
+	}
+	self.specialization_descs[24][1].multiperk = "50%"
+	self.specialization_descs[24][3].multiperk = "25%"
+	self.specialization_descs[24][5].multiperk = "1"
+	self.specialization_descs[24][5].multiperk2 = "3"
+	self.specialization_descs[24][9].multiperk = "1"
+	self.specialization_descs[24][9].multiperk2 = "25"
+
 	-- Grenade Case
-	self.grenade_crate_base = 4
+	self.grenade_crate_base = 3
 	self.definitions.grenade_case = {
 		equipment_id = "grenade_case",
 		slot = 1,
@@ -3792,7 +3844,27 @@ function UpgradesTweakData:init(tweak_data)
 	self.values.player.run_speed_multiplier[1] = 1.1
 	self.values.player.regain_throwable_from_ammo = {
 		{
-			required_pickups = 50,
+			required_pickups = 33,
+		},
+	}
+	self.values.temporary.alarm_movement_speed_multiplier = { { 1.25, 30 } }
+	self.definitions.temporary_alarm_movement_speed_multiplier = {
+		name_id = "menu_temporary_alarm_movement_speed_multiplier",
+		category = "temporary",
+		upgrade = {
+			value = 1,
+			upgrade = "alarm_movement_speed_multiplier",
+			category = "temporary",
+		},
+	}
+	self.values.temporary.alarm_interaction_speed_multiplier = { { 1.25, 30 } }
+	self.definitions.temporary_alarm_interaction_speed_multiplier = {
+		name_id = "menu_temporary_alarm_interaction_speed_multiplier",
+		category = "temporary",
+		upgrade = {
+			value = 1,
+			upgrade = "alarm_interaction_speed_multiplier",
+			category = "temporary",
 		},
 	}
 	self.values.saw.enemy_slicer[1] = 2

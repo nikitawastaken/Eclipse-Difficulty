@@ -10,6 +10,7 @@ return {
 		"color_bhd_classic",
 		"color_heat_classic",
 		"color_payday_classic",
+		"color_force_plus",
 	},
 	environment_override = { -- sunset
 		["environments/pd2_env_foggy_bright/pd2_env_foggy_bright"] = tostring(Eclipse.mod_path) .. "assets/environments/custom/arm_und_blue_night.custom_xml",

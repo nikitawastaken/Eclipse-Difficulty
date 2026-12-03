@@ -6,14 +6,16 @@
 	<tweak definition="tweak/effect.xml"/>
 	<tweak definition="tweak/units.xml"/>
 	<tweak definition="tweak/tweak.xml"/>
+	<tweak definition="tweak/packages.xml"/>
 	<tweak definition="tweak/colorgradings.xml"/>
 	<tweak definition="tweak/fps_animation_states.xml" />
 	<tweak definition="tweak/fps_animation_subset.xml" />
 	<tweak definition="tweak/fps_animation_state_machine.xml" />
-	
+
 	<hooks script_path="mod.lua">
 
 		<group hook_id="core/lib/">
+			<post :hook_id="managers/viewport/environment/coreenvironmentfeeder"/>
 			<post :hook_id="managers/coreenvironmentcontrollermanager"/>
 			<post :hook_id="managers/coresequencemanager"/>
 			<post :hook_id="managers/coreworldinstancemanager"/>
@@ -28,6 +30,7 @@
 			<post :hook_id="utils/lightloadingscreenguiscript"/>
 			<post :hook_id="utils/version"/>
 			<post :hook_id="mutators/basemutator"/>
+			<post :hook_id="setups/gamesetup"/>
 
 			<group :hook_id="states/">
 				<post :hook_id="missionendstate"/>
@@ -68,7 +71,7 @@
 					<post :hook_id="hudhitconfirm"/>
 					<post :hook_id="hudblackscreen"/>
 					<post :hook_id="hudteammate"/>
-					<post :hook_id="newhudstatsscreen"/>					
+					<post :hook_id="newhudstatsscreen"/>
 				</group>
 
 				<group :hook_id="menu/">
@@ -78,7 +81,7 @@
 					<post :hook_id="blackmarketgui"/>
 					<post :hook_id="playerinventorygui"/>
 					<post :hook_id="skilltreeguinew"/>
-					<post :hook_id="missionbriefinggui"/>		
+					<post :hook_id="missionbriefinggui"/>
 					<post :hook_id="crewmanagementgui"/>
 					<post :hook_id="menucomponentmanager"/>
 					<post :hook_id="contractboxgui"/>
@@ -93,6 +96,7 @@
 				<post :hook_id="menu/items/contractbrokerheistitem"/>
 				<post :hook_id="menu/renderers/menunodecrimenetgui"/>
 
+				<post :hook_id="environmenteffectsmanager"/>
 				<post :hook_id="customsafehousemanager"/>
 				<post :hook_id="missionmanager"/>
 				<post :hook_id="moneymanager"/>
@@ -107,7 +111,6 @@
 				<post :hook_id="tangomanager"/>
 				<post :hook_id="sidejobeventmanager"/>
 				<post :hook_id="blackmarketmanager"/>
-				<post :hook_id="dynamicresourcemanager"/>
 				<post :hook_id="gameplaycentralmanager"/>
 				<post :hook_id="sidejobgenericdlcmanager"/>
 				<post :hook_id="criminalsmanager"/>
@@ -128,6 +131,7 @@
 				<post :hook_id="crimespreemanager"/>
 				<post :hook_id="navigationmanager"/>
 				<post :hook_id="weaponfactorymanager"/>
+				<post :hook_id="perpetualeventmanager"/>
 			</group>
 
 			<group :hook_id="player_actions/skills/">
@@ -213,7 +217,6 @@
 				<post :hook_id="characters/characterattentionobject"/>
 				<post :hook_id="pickups/ammoclip"/>
 				<post :hook_id="contourext"/>
-				<post :hook_id="props/managespawnedunits"/>
 
 				<group :hook_id="civilians/">
 					<group :hook_id="logics/">
@@ -284,7 +287,7 @@
 						<post :hook_id="actions/upper_body/medicactionheal"/>
 						<post :hook_id="medicdamage"/>
 					</group>
-	
+
 					<post :hook_id="shield/logics/shieldlogicattack"/>
 					<post :hook_id="taser/logics/taserlogicattack"/>
 				</group>
@@ -294,6 +297,7 @@
 					<post :hook_id="sentry_gun/sentrygunbase"/>
 					<post :hook_id="doctor_bag/doctorbagbase"/>
 					<post :hook_id="ecm_jammer/ecmjammerbase"/>
+					<post :hook_id="trip_mine/tripminebase"/>
 					<post :hook_id="first_aid_kit/firstaidkitbase"/>
 					<post :hook_id="grenade_crate/grenadecratebase"/>
 					<post :hook_id="bodybags_bag/bodybagsbagbase"/>
@@ -307,7 +311,7 @@
 					<post :hook_id="animatedvehiclebase"/>
 					<post :hook_id="vehicledrivingext"/>
 				</group>
-				
+
 				<group :hook_id="player_team/">
 					<post :hook_id="logics/teamailogicassault"/>
 					<post :hook_id="logics/teamailogicidle"/>
@@ -376,10 +380,10 @@
 
 		<!-- Replace vanilla "Pagers left" icon -->
 		<file name="guis/textures/pd2/pagers_used.texture"/>
-		
+
 		<!-- Civilian subdued icon from HopHUD -->
 		<file name="guis/textures/pd2/wp_checkmark.texture"/>
-		
+
 		<!-- Crew AI icons -->
 		<file name="guis/dlcs/mom/textures/pd2/ai_abilities.texture"/>
 		<!-- Vignette texture. Currently used for Taser screen effect -->
@@ -428,7 +432,7 @@
 		<file name="guis/textures/pd2/mission_briefing/assets/assets_risklevel_2_federales.texture"/>
 		<file name="guis/textures/pd2/mission_briefing/assets/assets_risklevel_3_federales.texture"/>
 		<file name="guis/textures/pd2/mission_briefing/assets/assets_risklevel_4_federales.texture"/>
-		
+
 		<!-- Misc level assets -->
 		<file name="guis/textures/pd2/mission_briefing/assets/army.texture"/>
 
@@ -449,6 +453,9 @@
 		<file name="guis/textures/loading/hints/badass.texture"/>
 		<file name="guis/textures/loading/hints/keith.texture"/>
 		<file name="guis/textures/loading/hints/humvee.texture"/>
+
+		<!-- Better rain ripples -->
+		<file name="core/textures/rain_ripples_nm.dds"/>
 
 		<!-- Custom effects -->
 		<group name="effects/">
@@ -523,7 +530,28 @@
 					<file :name="smoke_grenade_smoke.effect"/>
 					<file :name="smoke_screen.effect"/>
 				</group>
-				
+
+				<group :name="snow/">
+					<file :name="snow_01_w_screen.effect"/>
+					<file :name="snow_slow_w_screen.effect"/>
+					<file :name="snowflake_screen.effect"/>
+					<file :name="ice_screen_df.dds"/>
+					<file :name="ice_screen_nm.dds"/>
+					<file :name="snowflakes_screen_df.dds"/>
+				</group>
+
+				<group :name="rain/">
+					<file :name="rain_01_a.effect"/>
+					<file :name="raindrop_screen.effect"/>
+					<file :name="rain_01_b.dds"/>
+					<file :name="rain_01_heavy.effect"/>
+					<file :name="rain_01_heavy.dds"/>
+					<file :name="raindrop_screen_df.dds"/>
+					<file :name="raindrop_screen_nm.dds"/>
+					<file :name="raindrop_screen_edge_df.dds"/>
+					<file :name="raindrop_screen_edge_nm.dds"/>
+				</group>
+
 				<group :name="bullet_hit/">
 					<file :name="flesh/bullet_hit_blood.effect"/>
 					<file :name="flesh/bullet_impact_flesh_00.effect"/>
@@ -558,14 +586,97 @@
 				<file :name="environment/cs_gas_damage_area.effect"/>
 				<file :name="environment/cs_gas_sealing_vent.effect"/>
 				<file :name="environment/gas_damage_area.effect"/>
-				
+
 				<file :name="particles/impacts/blood/blood_collection_a.effect"/>
 				<file :name="particles/impacts/blood/blood_impact_a.effect"/>
 				<file :name="particles/impacts/blood/blood_tendrils.effect"/>
 
 				<group :name="particles/">
 					<file :name="explosions/cluster_incendiary_explosion.effect"/>
+					<file :name="explosions/grenade_incendiary_explosion.effect"/>
 					<file :name="character/taser_thread.effect"/>
+
+					<file :name="flares/alesso_stage_flare_1.effect"/>
+					<file :name="flares/blue_flare_blinking.effect"/>
+					<file :name="flares/blue_flare_static.effect"/>
+					<file :name="flares/candle_light_flare.effect"/>
+					<file :name="flares/ceiling_lamp_flare.effect"/>
+					<file :name="flares/corp_lamp_flare_big_01.effect"/>
+					<file :name="flares/corp_lamp_flare_straight_01.effect"/>
+					<file :name="flares/corp_spot_flare_01.effect"/>
+					<file :name="flares/curator_lamp_soda_small.effect"/>
+					<file :name="flares/deep_flare_far_blue.effect"/>
+					<file :name="flares/deep_flare_far_blue_big.effect"/>
+					<file :name="flares/deep_flare_far_green.effect"/>
+					<file :name="flares/deep_flare_far_orange.effect"/>
+					<file :name="flares/deep_flare_far_orange_big.effect"/>
+					<file :name="flares/deep_flare_far_square.effect"/>
+					<file :name="flares/disco_flare_big_01.effect"/>
+					<file :name="flares/disco_flare_big_02.effect"/>
+					<file :name="flares/disco_flare_big_03.effect"/>
+					<file :name="flares/drone_flare_blue.effect"/>
+					<file :name="flares/drone_flare_red.effect"/>
+					<file :name="flares/drone_flare_white.effect"/>
+					<file :name="flares/flare_blue_small_blinking.effect"/>
+					<file :name="flares/godrays_dust.effect"/>
+					<file :name="flares/godrays_dust_smaller.effect"/>
+					<file :name="flares/indoor_floor_lamp_small.effect"/>
+					<file :name="flares/indoor_lamp.effect"/>
+					<file :name="flares/indoor_lamp_blue.effect"/>
+					<file :name="flares/indoor_lamp_small.effect"/>
+					<file :name="flares/indoor_lamp_v2.effect"/>
+					<file :name="flares/indoor_lamp_v3.effect"/>
+					<file :name="flares/indoor_lamp_v4.effect"/>
+					<file :name="flares/indoor_lamp_v5.effect"/>
+					<file :name="flares/indoor_lamp_v6.effect"/>
+					<file :name="flares/indoor_lamp_v7.effect"/>
+					<file :name="flares/indoor_lamp_v8.effect"/>
+					<file :name="flares/indoor_lamp_v9.effect"/>
+					<file :name="flares/indoor_lamp_v10.effect"/>
+					<file :name="flares/indoor_lamp_v11.effect"/>
+					<file :name="flares/indoor_lamp_v12.effect"/>
+					<file :name="flares/indoor_sign.effect"/>
+					<file :name="flares/ir_strobe_flare_blinking.effect"/>
+					<file :name="flares/nails_ceiling_lamp.effect"/>
+					<file :name="flares/nails_table_lamp.effect"/>
+					<file :name="flares/red_emergency_light.effect"/>
+					<file :name="flares/red_flare_blinking.effect"/>
+					<file :name="flares/red_flare_static.effect"/>
+					<file :name="flares/scene_flare_small_01.effect"/>
+					<file :name="flares/sea_flare_big_01.effect"/>
+					<file :name="flares/small_lamp_flare.effect"/>
+					<file :name="flares/small_lamp_flare_blue.effect"/>
+					<file :name="flares/small_lamp_flare_blue_long.effect"/>
+					<file :name="flares/small_lamp_flare_blue_round.effect"/>
+					<file :name="flares/small_lamp_flare_fluorescent.effect"/>
+					<file :name="flares/small_lamp_orange_v2.effect"/>
+					<file :name="flares/spotlight.effect"/>
+					<file :name="flares/spotlight_flare.effect"/>
+					<file :name="flares/spotlight_flare_strong.effect"/>
+					<file :name="flares/street_light_flare.effect"/>
+					<file :name="flares/street_light_flare_big.effect"/>
+					<file :name="flares/street_light_flare_big_long_range.effect"/>
+					<file :name="flares/street_light_flare_big_round.effect"/>
+					<file :name="flares/street_light_flare_big_round_blue.effect"/>
+					<file :name="flares/street_light_flare_blueish.effect"/>
+					<file :name="flares/street_light_flare_blueish_big.effect"/>
+					<file :name="flares/street_light_flare_blueish_small.effect"/>
+					<file :name="flares/street_light_flare_green_small.effect"/>
+					<file :name="flares/street_light_flare_orange_round.effect"/>
+					<file :name="flares/street_light_flare_small.effect"/>
+					<file :name="flares/street_light_flare_small_orange.effect"/>
+					<file :name="flares/street_light_flare_small_round.effect"/>
+					<file :name="flares/street_light_flare_window_01.effect"/>
+					<file :name="flares/street_light_flare_window_01_v2.effect"/>
+					<file :name="flares/street_light_flare_window_01_v3.effect"/>
+					<file :name="flares/street_light_flare_window_02.effect"/>
+					<file :name="flares/street_light_flare_window_02_less.effect"/>
+					<file :name="flares/street_light_flare_window_03.effect"/>
+					<file :name="flares/street_light_flare_window_04.effect"/>
+					<file :name="flares/street_light_flare_window_05.effect"/>
+					<file :name="flares/street_light_flare_yellow.effect"/>
+					<file :name="flares/window_flare_01.effect"/>
+					<file :name="flares/window_flare_02.effect"/>
 
 					<group :name="weapons/">
 						<file :name="9mm_pistol_fps.effect"/>
@@ -691,7 +802,7 @@
 			<file :name="hlm_random_right002/world/world.continent"/>
 			<file :name="hlm_random_right002/world/world.mission"/>
 		</group>
-		
+
 		<!-- Watchdogs day 2 pre-beta lamp posts and also generally just being accurate to the baked lighting -->
 		<file name="levels/narratives/h_watchdogs/stage_2/night_only/night_only.continent"/>
 
@@ -992,7 +1103,7 @@
 				<file :name="wpn_fps_ass_g3_m_mag_psg.model"/>
 			</group>
 		</group>
-		
+
 		<group name="units/pd2_halloween/weapons/">
 			<group :name="wpn_mel_titan_sword/">
 				<file :name="wpn_mel_titan_sword.cooked_physics"/>
@@ -1008,7 +1119,7 @@
 			<file :name="police_ny_noinstance.material_config" />
 			<file :name="police_ny_suburbia.material_config" />
 		</group>
-		
+
 		<group name="units/payday2/vehicles/" dyn_package="false">
 			<file :name="anim_vehicle_car_police/anim_vehicle_car_police.material_config" />
 			<file :name="bnk_vehicle_car_police_anim_1/bnk_vehicle_car_police_anim_1.material_config" />
@@ -1050,7 +1161,7 @@
 				<file :name="biker_heads_atlas_var1_nm.texture" />
 				<file :name="biker_heads_atlas_var2_df.texture" />
 				<file :name="biker_heads_atlas_var2_nm.texture" />
-				
+
 				<file :name="gang_black_heads_atlas_var1_df.texture" />
 				<file :name="gang_black_heads_atlas_var1_nm.texture" />
 				<file :name="gang_black_heads_atlas_var2_df.texture" />
@@ -1060,7 +1171,7 @@
 				<file :name="gang_mexican_heads_atlas_var1_nm.texture" />
 				<file :name="gang_mexican_heads_atlas_var2_df.texture" />
 				<file :name="gang_mexican_heads_atlas_var2_nm.texture" />
-				
+
 				<file :name="gang_russian_heads_atlas_var1_df.texture" />
 				<file :name="gang_russian_heads_atlas_var1_nm.texture" />
 				<file :name="gang_russian_heads_atlas_var2_df.texture" />
@@ -1068,14 +1179,14 @@
 
 				<file :name="gang_skin_df.texture" />
 				<file :name="gang_skin_nm.texture" />
-	
+
 				<file :name="gensec_tacteam_df.texture" />
 				<file :name="gensec_tacteam_nm.texture" />
-				
+
 				<file :name="nyc_police_df.texture" />
 				<file :name="nyc_police_nm.texture" />
 				<file :name="nyc_security_df.texture" />
-				
+
 				<file :name="bo_df.texture" />
 				<file :name="bo_nm.texture" />
 
@@ -1083,7 +1194,7 @@
 
 				<file :name="bulldozer_glass_df.texture" />
 				<file :name="bulldozer_glass_op.texture" />
-				
+
 				<file :name="visor_glass_df.texture" />
 				<file :name="visor_glass_op.texture" />
 				<file :name="visor_glass_cyan_df.texture" />
@@ -1103,7 +1214,7 @@
 			<group :name="ene_acc_security_cap_2/">
 				<file :name="ene_acc_security_cap_2.model" />
 			</group>
-						
+
 			<group :name="ene_acc_swat_helmet/">
 				<file :name="ene_acc_swat_helmet.model" />
 				<file :name="ene_acc_swat_helmet.object" />
@@ -1181,7 +1292,7 @@
 				<file :name="ene_acc_nyc_cop_hat.object" />
 				<file :name="ene_acc_nyc_cop_hat.unit" />
 			</group>
-			
+
 			<group :name="ene_acc_shield_city/">
 				<xml 	:name="ene_acc_shield_city.sequence_manager" />
 				<file 	:name="ene_acc_shield_city.cooked_physics" />
@@ -1256,7 +1367,7 @@
 					<file :name="ene_acc_gang_mexican_head_var2_contour.material_config" />
 				</group>
 			</group>
-			
+
 			<group :name="ene_acc_gang_russian_head/">
 				<xml  :name="ene_acc_gang_russian_head.sequence_manager" />
 				<file :name="ene_acc_gang_russian_head.cooked_physics" />
@@ -1288,9 +1399,9 @@
 					<file :name="ene_acc_biker_head_var2_contour.material_config" />
 				</group>
 			</group>
-			
+
 			<group :name="ene_cop_1/">
-				<xml  :name="ene_cop_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_cop_1.sequence_manager" />
 				<file :name="ene_cop_1.material_config" />
 				<file :name="ene_cop_1_contour.material_config" />
 				<file :name="ene_cop_1.model" />
@@ -1354,12 +1465,12 @@
 				<file :name="ene_security_3.unit" />
 				<file :name="ene_security_3_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_security_4/">
 				<file :name="ene_security_4.unit" />
 				<file :name="ene_security_4_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_security_5/">
 				<file :name="ene_security_5.unit" />
 				<file :name="ene_security_5_husk.unit" />
@@ -1379,7 +1490,7 @@
 				<file :name="ene_security_8.unit" />
 				<file :name="ene_security_8_husk.unit" />
 			</group>
-	
+
 			<group :name="ene_nyc_security_1/">
 				<file :name="ene_nyc_security_1.unit" />
 				<file :name="ene_nyc_security_1_husk.unit" />
@@ -1409,7 +1520,7 @@
 				<file :name="ene_nyc_security_fat_3.unit" />
 				<file :name="ene_nyc_security_fat_3_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_cop_2/">
 				<file :name="ene_cop_2.unit" />
 				<file :name="ene_cop_2_husk.unit" />
@@ -1464,7 +1575,7 @@
 				<file :name="ene_nyc_cop_fat_4.unit" />
 				<file :name="ene_nyc_cop_fat_4_husk.unit" />
 			</group>
-						
+
 			<group :name="ene_fbi_1/">
 				<file :name="ene_fbi_1.unit" />
 				<file :name="ene_fbi_1_husk.unit" />
@@ -1486,7 +1597,7 @@
 			</group>
 
 			<group :name="ene_cop_fat_1/">
-				<xml  :name="ene_cop_fat_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_cop_fat_1.sequence_manager" />
 				<file :name="ene_cop_fat_1.cooked_physics" />
 				<file :name="ene_cop_fat_1.model" />
 				<file :name="ene_cop_fat_1.object" />
@@ -1508,7 +1619,7 @@
 				<file :name="ene_cop_fat_4.unit" />
 				<file :name="ene_cop_fat_4_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_security_fat_1/">
 				<file :name="ene_security_fat_1.unit" />
 				<file :name="ene_security_fat_1_husk.unit" />
@@ -1548,9 +1659,9 @@
 				<file :name="ene_security_fat_8.unit" />
 				<file :name="ene_security_fat_8_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_cop_female_1/">
-				<xml  :name="ene_cop_female_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_cop_female_1.sequence_manager" />
 				<file :name="ene_cop_female_1.cooked_physics" />
 				<file :name="ene_cop_female_1.model" />
 				<file :name="ene_cop_female_1.object" />
@@ -1572,7 +1683,7 @@
 				<file :name="ene_nyc_cop_female_2.unit" />
 				<file :name="ene_nyc_cop_female_2_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_security_female_1/">
 				<file :name="ene_security_female_1.unit" />
 				<file :name="ene_security_female_1_husk.unit" />
@@ -1587,12 +1698,12 @@
 				<file :name="ene_security_female_3.unit" />
 				<file :name="ene_security_female_3_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_security_female_4/">
 				<file :name="ene_security_female_4.unit" />
 				<file :name="ene_security_female_4_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_prisonguard_female_1/">
 				<file :name="ene_prisonguard_female_1.unit" />
 				<file :name="ene_prisonguard_female_1_husk.unit" />
@@ -1607,9 +1718,9 @@
 				<file :name="ene_nyc_security_female_2.unit" />
 				<file :name="ene_nyc_security_female_2_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_secret_service_1/">
-				<xml  :name="ene_secret_service_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_secret_service_1.sequence_manager" />
 				<file :name="ene_secret_service_1.material_config" />
 				<file :name="ene_secret_service_1_contour.material_config" />
 				<file :name="ene_secret_service_1.model" />
@@ -1632,7 +1743,7 @@
 			</group>
 
 			<group :name="ene_murkywater_1/">
-				<xml  :name="ene_murkywater_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_murkywater_1.sequence_manager" />
 				<file :name="ene_murkywater_1.material_config" />
 				<file :name="ene_murkywater_1_contour.material_config" />
 				<file :name="ene_murkywater_1.model" />
@@ -1652,7 +1763,7 @@
 			</group>
 
 			<group :name="ene_fbi_office_1/">
-				<xml  :name="ene_fbi_office_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_fbi_office_1.sequence_manager" />
 				<file :name="ene_fbi_office_1.material_config" />
 				<file :name="ene_fbi_office_1_contour.material_config" />
 				<file :name="ene_fbi_office_1.model" />
@@ -1682,7 +1793,7 @@
 			</group>
 
 			<group :name="ene_fbi_female_1/">
-				<xml  :name="ene_fbi_female_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_fbi_female_1.sequence_manager" />
 				<file :name="ene_fbi_female_1.material_config" />
 				<file :name="ene_fbi_female_1_contour.material_config" />
 				<file :name="ene_fbi_female_1.model" />
@@ -1715,9 +1826,9 @@
 				<file :name="ene_fbi_boss_female_1.unit" />
 				<file :name="ene_fbi_boss_female_1_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_gang_black_1/">
-				<xml  :name="ene_gang_black_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_gang_black_1.sequence_manager" />
 				<file :name="ene_gang_black_1.material_config" />
 				<file :name="ene_gang_black_1_contour.material_config" />
 				<file :name="ene_gang_black_1.model" />
@@ -1742,7 +1853,7 @@
 			</group>
 
 			<group :name="ene_gang_mexican_1/">
-				<xml  :name="ene_gang_mexican_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_gang_mexican_1.sequence_manager" />
 				<file :name="ene_gang_mexican_1.material_config" />
 				<file :name="ene_gang_mexican_1_contour.material_config" />
 				<file :name="ene_gang_mexican_1.model" />
@@ -1765,9 +1876,9 @@
 				<file :name="ene_gang_mexican_4.unit" />
 				<file :name="ene_gang_mexican_4_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_gang_russian_1/">
-				<xml  :name="ene_gang_russian_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_gang_russian_1.sequence_manager" />
 				<file :name="ene_gang_russian_1.material_config" />
 				<file :name="ene_gang_russian_1_contour.material_config" />
 				<file :name="ene_gang_russian_1.model" />
@@ -1797,7 +1908,7 @@
 			</group>
 
 			<group :name="ene_biker_1/">
-				<xml  :name="ene_biker_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_biker_1.sequence_manager"/>
 				<file :name="ene_biker_1.material_config" />
 				<file :name="ene_biker_1_contour.material_config" />
 				<file :name="ene_biker_1.model" />
@@ -1822,7 +1933,7 @@
 			</group>
 
 			<group :name="ene_gang_mobster_1/">
-				<xml  :name="ene_gang_mobster_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_gang_mobster_1.sequence_manager" />
 				<file :name="ene_gang_mobster_1.material_config" />
 				<file :name="ene_gang_mobster_1_contour.material_config" />
 				<file :name="ene_gang_mobster_1.model" />
@@ -1850,7 +1961,7 @@
 				<file :name="ene_gang_mobster_4.unit" />
 				<file :name="ene_gang_mobster_4_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_swat_1/">
 				<xml  :name="ene_swat_1.sequence_manager" />
 				<file :name="ene_swat_1.material_config" />
@@ -2167,7 +2278,7 @@
 			</group>
 
 			<group :name="ene_soldier_1/">
-				<xml  :name="ene_soldier_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_soldier_1.sequence_manager" />
 				<file :name="ene_soldier_1.cooked_physics" />
 				<file :name="ene_soldier_1.material_config" />
 				<file :name="ene_soldier_1_contour.material_config" />
@@ -2203,7 +2314,7 @@
 			</group>
 
 			<group :name="ene_security_gensec_1/">
-				<xml  :name="ene_security_gensec_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_security_gensec_1.sequence_manager" />
 				<file :name="ene_security_gensec_1.material_config" />
 				<file :name="ene_security_gensec_1_contour.material_config" />
 				<file :name="ene_security_gensec_1.model" />
@@ -2218,7 +2329,7 @@
 			</group>
 
 			<group :name="ene_gensec_operator_1/">
-				<xml  :name="ene_gensec_operator_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_gensec_operator_1.sequence_manager" />
 				<file :name="ene_gensec_operator_1.material_config" />
 				<file :name="ene_gensec_operator_1_contour.material_config" />
 				<file :name="ene_gensec_operator_1.model" />
@@ -2375,7 +2486,7 @@
 				<file :name="wpn_npc_fort500_bulldozer.model" />
 				<file :name="wpn_npc_fort500_bulldozer.unit"/>
 			</group>
-			
+
 			<group :name="wpn_npc_svd_dmr/">
 				<file :name="wpn_npc_svd_dmr.cooked_physics" />
 				<file :name="wpn_npc_svd_dmr.model" />
@@ -2395,6 +2506,9 @@
 				<file :name="shield_df.texture" />
 
 				<file :name="ene_acc_shield_city_df.texture" />
+
+				<file :name="mad_equipment_atlas_df.texture" />
+				<file :name="mad_equipment_atlas_nm.texture" />
 
 				<file :name="mad_police_df.texture" />
 				<file :name="mad_police_nm.texture" />
@@ -2601,7 +2715,7 @@
 			</group>
 
 			<group :name="ene_akan_cs_cop_c45/">
-				<xml  :name="ene_akan_cs_cop_c45.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_akan_cs_cop_c45.sequence_manager" />
 				<file :name="ene_akan_cs_cop_c45.material_config" />
 				<file :name="ene_akan_cs_cop_c45_contour.material_config" />
 				<file :name="ene_akan_cs_cop_c45.model" />
@@ -2656,7 +2770,7 @@
 			</group>
 
 			<group :name="ene_akan_cs_swat_ak47_ass/">
-				<xml  :name="ene_akan_cs_swat_ak47_ass.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_akan_cs_swat_ak47_ass.sequence_manager" />
 				<file :name="ene_akan_cs_swat_ak47_ass.material_config" />
 				<file :name="ene_akan_cs_swat_ak47_ass_contour.material_config" />
 				<file :name="ene_akan_cs_swat_ak47_ass.model" />
@@ -2754,7 +2868,7 @@
 			</group>
 
 			<group :name="ene_akan_fbi_heavy_g36/">
-				<xml  :name="ene_akan_fbi_heavy_g36.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_akan_fbi_heavy_g36.sequence_manager" />
 				<file :name="ene_akan_fbi_heavy_g36.material_config" />
 				<file :name="ene_akan_fbi_heavy_g36_contour.material_config" />
 				<file :name="ene_akan_fbi_heavy_g36.model" />
@@ -2794,7 +2908,7 @@
 			</group>
 
 			<group :name="ene_akan_medic_ak47_ass/">
-				<xml  :name="ene_akan_medic_ak47_ass.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_akan_medic_ak47_ass.sequence_manager" />
 				<file :name="ene_akan_medic_ak47_ass.material_config" />
 				<file :name="ene_akan_medic_ak47_ass_contour.material_config" />
 				<file :name="ene_akan_medic_ak47_ass.model" />
@@ -2809,7 +2923,7 @@
 			</group>
 
 			<group :name="ene_akan_cs_tazer_ak47_ass/">
-				<xml  :name="ene_akan_cs_tazer_ak47_ass.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_akan_cs_tazer_ak47_ass.sequence_manager" />
 				<file :name="ene_akan_cs_tazer_ak47_ass.material_config" />
 				<file :name="ene_akan_cs_tazer_ak47_ass_contour.material_config" />
 				<file :name="ene_akan_cs_tazer_ak47_ass.model" />
@@ -2824,7 +2938,7 @@
 			</group>
 
 			<group :name="ene_akan_fbi_tank_r870/">
-				<xml  :name="ene_akan_fbi_tank_r870.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_akan_fbi_tank_r870.sequence_manager" />
 				<file :name="ene_akan_fbi_tank_r870.material_config" />
 				<file :name="ene_akan_fbi_tank_r870_contour.material_config" />
 				<file :name="ene_akan_fbi_tank_r870.model" />
@@ -2885,7 +2999,7 @@
 			</group>
 
 			<group :name="ene_bolivian_thug_outdoor_01/">
-				<xml  :name="ene_bolivian_thug_outdoor_01.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_bolivian_thug_outdoor_01.sequence_manager" />
 				<file :name="ene_bolivian_thug_outdoor_01.material_config" />
 				<file :name="ene_bolivian_thug_outdoor_01_contour.material_config" />
 				<file :name="ene_bolivian_thug_outdoor_01.model" />
@@ -2914,9 +3028,9 @@
 				<file :name="ene_security_manager.unit" />
 				<file :name="ene_security_manager_husk.unit" />
 			</group>
-		
+
 			<group :name="ene_thug_indoor_01/">
-				<xml  :name="ene_thug_indoor_01.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_thug_indoor_01.sequence_manager" />
 				<file :name="ene_thug_indoor_01.material_config" />
 				<file :name="ene_thug_indoor_01_contour.material_config" />
 				<file :name="ene_thug_indoor_01.model" />
@@ -2933,7 +3047,7 @@
 
 					<file :name="ene_mex_security_guard_2.material_config" />
 					<file :name="ene_mex_security_guard_2_contour.material_config" />
-					
+
 					<file :name="ene_mex_security_guard_3.material_config" />
 					<file :name="ene_mex_security_guard_3_contour.material_config" />
 				</group>
@@ -2953,7 +3067,7 @@
 				<file :name="ene_thug_indoor_04.unit" />
 				<file :name="ene_thug_indoor_04_husk.unit" />
 			</group>
-			
+
 			<!-- sosa hitboxes and footsteps -->
 			<group :name="ene_drug_lord_boss/">
 				<file :name="ene_drug_lord_boss.object"/>
@@ -2961,7 +3075,7 @@
 				<file :name="ene_drug_lord_boss_husk.unit"/>
 			</group>
 		</group>
-			
+
 		<group name="units/pd2_dlc_spa/vehicles/str_vehicle_car_police_new_york/" dyn_package="false">
 			<file :name="str_vehicle_car_police_new_york.material_config" />
 		</group>
@@ -2970,7 +3084,7 @@
 			<group :name="ene_sniper_3/">
 				<file :name="ene_sniper_3_df.texture" />
 				<file :name="ene_sniper_3_nm.texture" />
-				<xml  :name="ene_sniper_3.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_sniper_3.sequence_manager" />
 				<file :name="ene_sniper_3.material_config" />
 				<file :name="ene_sniper_3_contour.material_config" />
 				<file :name="ene_sniper_3.model" />
@@ -2979,7 +3093,7 @@
 				<file :name="ene_sniper_3_husk.unit" />
 			</group>
 		</group>
-		
+
 		<group name="units/pd2_dlc_drm/characters/" dyn_package="false">
 			<group :name="ene_bulldozer_medic_classic/">
 				<file :name="ene_bulldozer_medic_classic.unit" />
@@ -3489,7 +3603,7 @@
 			</group>
 
 			<group :name="ene_murkywater_cop_1/">
-				<xml  :name="ene_murkywater_cop_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_murkywater_cop_1.sequence_manager" />
 				<file :name="ene_murkywater_cop_1.cooked_physics" />
 				<file :name="ene_murkywater_cop_1.material_config" />
 				<file :name="ene_murkywater_cop_1_contour.material_config" />
@@ -3553,7 +3667,7 @@
 			</group>
 
 			<group :name="ene_murkywater_light/">
-				<xml  :name="ene_murkywater_light.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_murkywater_light.sequence_manager" />
 				<file :name="ene_murkywater_light.material_config" />
 				<file :name="ene_murkywater_light_contour.material_config" />
 				<file :name="ene_murkywater_light.model" />
@@ -3651,7 +3765,7 @@
 			</group>
 
 			<group :name="ene_murkywater_heavy_fbi/">
-				<xml  :name="ene_murkywater_heavy_fbi.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_murkywater_heavy_fbi.sequence_manager" />
 				<file :name="ene_murkywater_heavy_fbi.cooked_physics" />
 				<file :name="ene_murkywater_heavy_fbi.material_config" />
 				<file :name="ene_murkywater_heavy_fbi_contour.material_config" />
@@ -3692,7 +3806,7 @@
 			</group>
 
 			<group :name="ene_murkywater_medic/">
-				<xml  :name="ene_murkywater_medic.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_murkywater_medic.sequence_manager" />
 				<file :name="ene_murkywater_medic.material_config" />
 				<file :name="ene_murkywater_medic_contour.material_config" />
 				<file :name="ene_murkywater_medic.model" />
@@ -3707,7 +3821,7 @@
 			</group>
 
 			<group :name="ene_murkywater_tazer/">
-				<xml  :name="ene_murkywater_tazer.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_murkywater_tazer.sequence_manager" />
 				<file :name="ene_murkywater_tazer.material_config" />
 				<file :name="ene_murkywater_tazer_contour.material_config" />
 				<file :name="ene_murkywater_tazer.model" />
@@ -3722,7 +3836,7 @@
 			</group>
 
 			<group :name="ene_murkywater_bulldozer_1/">
-				<xml  :name="ene_murkywater_bulldozer_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_murkywater_bulldozer_1.sequence_manager" />
 				<file :name="ene_murkywater_bulldozer_1.material_config" />
 				<file :name="ene_murkywater_bulldozer_1_contour.material_config" />
 				<file :name="ene_murkywater_bulldozer_1.model" />
@@ -3768,7 +3882,7 @@
 
 		<group name="units/pd2_dlc_vit/characters/" dyn_package="false" from_type="custom_xml" to_type="binary">
 			<group :name="ene_murkywater_secret_service/">
-				<xml  :name="ene_murkywater_secret_service.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_murkywater_secret_service.sequence_manager" />
 				<file :name="ene_murkywater_secret_service.material_config" />
 				<file :name="ene_murkywater_secret_service_contour.material_config" />
 				<file :name="ene_murkywater_secret_service.model" />
@@ -3789,7 +3903,7 @@
 				<file :name="ene_mex_thug_outdoor_02_husk.unit" />
 			</group>
 		</group>
-		
+
 		<group name="units/pd2_dlc_bex/vehicles/" dyn_package="false">
 			<file :name="bex_vehicles_car_police_mexico/bex_vehicle_car_police_mexico.material_config" />
 		</group>
@@ -3805,7 +3919,7 @@
 				<file :name="wpn_npc_amcar.unit"/>
 			</group>
 		</group>
-		
+
 		<group name="units/pd2_dlc_bex/characters/" dyn_package="false" from_type="custom_xml" to_type="binary">
 			<group :name="shared_textures/">
 				<file :name="mexican_heads_atlas_var1_df.texture" />
@@ -4080,7 +4194,7 @@
 			</group>
 
 			<group :name="ene_swat_policia_federale/">
-				<xml  :name="ene_swat_policia_federale.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_swat_policia_federale.sequence_manager"  />
 				<file :name="ene_swat_policia_federale.material_config" />
 				<file :name="ene_swat_policia_federale_contour.material_config" />
 				<file :name="ene_swat_policia_federale.model" />
@@ -4178,7 +4292,7 @@
 			</group>
 
 			<group :name="ene_swat_heavy_policia_federale_fbi/">
-				<xml  :name="ene_swat_heavy_policia_federale_fbi.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_swat_heavy_policia_federale_fbi.sequence_manager" />
 				<file :name="ene_swat_heavy_policia_federale_fbi.material_config" />
 				<file :name="ene_swat_heavy_policia_federale_fbi_contour.material_config" />
 				<file :name="ene_swat_heavy_policia_federale_fbi.model" />
@@ -4218,7 +4332,7 @@
 			</group>
 
 			<group :name="ene_swat_medic_policia_federale/">
-				<xml  :name="ene_swat_medic_policia_federale.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_swat_medic_policia_federale.sequence_manager" />
 				<file :name="ene_swat_medic_policia_federale.material_config" />
 				<file :name="ene_swat_medic_policia_federale_contour.material_config" />
 				<file :name="ene_swat_medic_policia_federale.model" />
@@ -4233,7 +4347,7 @@
 			</group>
 
 			<group :name="ene_swat_tazer_policia_federale/">
-				<xml  :name="ene_swat_tazer_policia_federale.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_swat_tazer_policia_federale.sequence_manager" />
 				<file :name="ene_swat_tazer_policia_federale.material_config" />
 				<file :name="ene_swat_tazer_policia_federale_contour.material_config" />
 				<file :name="ene_swat_tazer_policia_federale.model" />
@@ -4323,7 +4437,7 @@
 				<file :name="ene_secret_service_fex.unit" />
 				<file :name="ene_secret_service_fex_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_thug_outdoor_fex/">
 				<file :name="ene_thug_outdoor_fex.unit" />
 				<file :name="ene_thug_outdoor_fex_husk.unit" />
@@ -4364,7 +4478,7 @@
 			</group>
 
 			<group :name="ene_male_triad_gang_1/">
-				<xml  :name="ene_male_triad_gang_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_male_triad_gang_1.sequence_manager" />
 				<file :name="ene_male_triad_gang_1.material_config" />
 				<file :name="ene_male_triad_gang_1_contour.material_config" />
 				<file :name="ene_male_triad_gang_1.model" />
@@ -4394,7 +4508,7 @@
 			</group>
 
 			<group :name="ene_male_chas_police_01/">
-				<xml  :name="ene_male_chas_police_01.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_male_chas_police_01.sequence_manager" />
 				<file :name="ene_male_chas_police_01.material_config" />
 				<file :name="ene_male_chas_police_01_contour.material_config" />
 				<file :name="ene_male_chas_police_01.model" />
@@ -4424,7 +4538,7 @@
 			</group>
 
 			<group :name="ene_male_chas_police_fat_01/">
-				<xml  :name="ene_male_chas_police_fat_01.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_male_chas_police_fat_01.sequence_manager" />
 				<file :name="ene_male_chas_police_fat_01.cooked_physics" />
 				<file :name="ene_male_chas_police_fat_01.model" />
 				<file :name="ene_male_chas_police_fat_01.object" />
@@ -4448,7 +4562,7 @@
 			</group>
 
 			<group :name="ene_female_chas_police_01/">
-				<xml  :name="ene_female_chas_police_01.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_female_chas_police_01.sequence_manager" />
 				<file :name="ene_female_chas_police_01.cooked_physics" />
 				<file :name="ene_female_chas_police_01.model" />
 				<file :name="ene_female_chas_police_01.object" />
@@ -4462,7 +4576,7 @@
 			</group>
 		</group>
 
-		<group name="units/pd2_dlc_coast_guard/characters/" from_type="custom_xml" to_type="binary">
+		<group name="units/pd2_dlc_coast_guard/characters/" dyn_package="false" from_type="custom_xml" to_type="binary">
 			<group :name="shared_textures/">
 				<file :name="coast_guard_df.texture" />
 				<file :name="coast_guard_nm.texture" />
@@ -4502,10 +4616,10 @@
 				<file :name="ene_coast_guard_4_husk.unit" />
 			</group>
 		</group>
-			
+
 		<group name="units/pd2_dlc_chca/characters/" dyn_package="false" from_type="custom_xml" to_type="binary">
 			<group :name="ene_security_cruise_1/">
-				<xml  :name="ene_security_cruise_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_security_cruise_1.sequence_manager" />
 				<file :name="ene_security_cruise_1.material_config" />
 				<file :name="ene_security_cruise_1_contour.material_config" />
 				<file :name="ene_security_cruise_1.model" />
@@ -4530,7 +4644,7 @@
 			</group>
 
 			<group :name="ene_triad_cruise_1/">
-				<xml  :name="ene_triad_cruise_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_triad_cruise_1.sequence_manager" />
 				<file :name="ene_triad_cruise_1.material_config" />
 				<file :name="ene_triad_cruise_1_contour.material_config" />
 				<file :name="ene_triad_cruise_1.model" />
@@ -4589,7 +4703,7 @@
 				<file :name="ene_male_triad_penthouse_4.unit" />
 				<file :name="ene_male_triad_penthouse_4_husk.unit" />
 			</group>
-	
+
 			<group :name="npc_male_yufuwang_armored/">
 				<file :name="npc_male_yufuwang_armored.object"/>
 				<file :name="npc_male_yufuwang_armored.unit"/>
@@ -4609,7 +4723,7 @@
 				<file :name="ene_acc_ranc_security_hat.object" />
 				<file :name="ene_acc_ranc_security_hat.unit" />
 			</group>
-			
+
 			<group :name="ene_acc_ranc_ranger_hat/">
 				<file :name="ene_acc_ranc_ranger_hat.cooked_physics" />
 				<file :name="ene_acc_ranc_ranger_hat.material_config" />
@@ -4619,7 +4733,7 @@
 			</group>
 
 			<group :name="ene_male_ranc_security_1/">
-				<xml  :name="ene_male_ranc_security_1.sequence_manager" dyn_package="true" />
+				<xml  :name="ene_male_ranc_security_1.sequence_manager" />
 				<file :name="ene_male_ranc_security_1.material_config" />
 				<file :name="ene_male_ranc_security_1_contour.material_config" />
 				<file :name="ene_male_ranc_security_1.model" />
@@ -4632,7 +4746,7 @@
 				<file :name="ene_male_ranc_security_2.unit" />
 				<file :name="ene_male_ranc_security_2_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_male_ranc_ranger_01/">
 				<file :name="ene_male_ranc_ranger_01.unit" />
 				<file :name="ene_male_ranc_ranger_01_husk.unit" />
@@ -4774,7 +4888,7 @@
 				<file :name="ene_male_auc_security_1.unit" />
 				<file :name="ene_male_auc_security_1_husk.unit" />
 			</group>
-			
+
 			<group :name="ene_male_auc_security_2/">
 				<file :name="ene_male_auc_security_2.unit" />
 				<file :name="ene_male_auc_security_2_husk.unit" />
@@ -4789,7 +4903,7 @@
 				<file :name="ene_male_auc_security_4.unit" />
 				<file :name="ene_male_auc_security_4_husk.unit" />
 			</group>
-	
+
 			<group :name="ene_male_auc_security_5/">
 				<file :name="ene_male_auc_security_5.unit" />
 				<file :name="ene_male_auc_security_5_husk.unit" />
@@ -4800,7 +4914,7 @@
 				<file :name="ene_male_auc_security_6_husk.unit" />
 			</group>
 		</group>
-		
+
 		<group name="units/pd2_dlc_pda10/characters/" dyn_package="false">
 			<group :name="ene_dozer_piggy/">
 				<file :name="ene_dozer_piggy.unit" />
@@ -4830,5 +4944,31 @@
 		<!-- animations -->
 		<!-- Shield bash melee animation -->
 		<file name="anims/shared/boss/shield/cbt_crh_melee.animation"/>
+		
+		<!-- Create new packages -->
+		<group name="packages/custom/" >		
+			<file :name="faction_russia.package"/>
+			<file :name="faction_zombie.package"/>
+			<file :name="faction_murkywater.package"/>
+			<file :name="faction_federales.package"/>
+			
+			<file :name="bikers_female.package"/>
+			<file :name="chas_police.package"/>
+			<file :name="coast_guard.package"/>
+			<file :name="deep_security.package"/>
+			<file :name="fbi_security.package"/>
+			<file :name="gensec_security.package"/>
+			<file :name="headless_bulldozers.package"/>
+			<file :name="la_cops.package"/>
+			<file :name="murkywater.package"/>
+			<file :name="murkywater_bulldozers.package"/>
+			<file :name="nyc_cops.package"/>
+			<file :name="nyc_security.package"/>
+			<file :name="ranc_rangers.package"/>
+			<file :name="security.package"/>
+			<file :name="security_2.package"/>
+			<file :name="us_army.package"/>
+		</group>
+
 	</assets>
 </mod>

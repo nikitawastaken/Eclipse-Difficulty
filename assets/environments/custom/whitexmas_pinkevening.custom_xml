@@ -9,9 +9,9 @@
 			<param key="sky_texture" value="core/environments/skies/sky_2003_dusk_blue/sky_2003_dusk_blue"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_1313_cloudy/sky_1313_cloudy"/>
-			<param key="sun_ray_color_scale" value="0.46900001168251"/>
+			<param key="sun_ray_color_scale" value="0.20000000298023"/>
 			<param key="global_world_overlay_texture" value=""/>
-			<param key="sun_ray_color" value="0.50196081399918 0.47843140363693 0.41960787773132"/>
+			<param key="sun_ray_color" value="0.52941179275513 0.47843140363693 0.57254904508591"/>
 			<param key="global_texture" value="environments/cubemaps/cubemap_electionday_df"/>
 		</others>
 		<post_effect>
@@ -22,17 +22,17 @@
 						<param key="sky_bottom_color" value="0.34901961684227 0.47058826684952 1"/>
 						<param key="fog_start_color" value="0.8705883026123 0.82352948188782 0.8705883026123"/>
 						<param key="effect_light_scale" value="1"/>
-						<param key="fog_far_low_color" value="1 0.8705883026123 0.60392159223557"/>
+						<param key="fog_far_low_color" value="0.6745098233223 0.50196081399918 0.69019609689713"/>
 						<param key="ambient_falloff_scale" value="0.25900000333786"/>
 						<param key="sky_bottom_color_scale" value="4.3039999008179"/>
-						<param key="ambient_color_scale" value="0.31999999284744"/>
-						<param key="ambient_color" value="0.25098040699959 0.25098040699959 0.25098040699959"/>
+						<param key="ambient_color_scale" value="1.3999999761581"/>
+						<param key="ambient_color" value="0.31764706969261 0.25098040699959 0.3137255012989"/>
 						<param key="fog_max_range" value="42313.1171875"/>
 						<param key="bloom_threshold" value="0.55000001192093"/>
 						<param key="sky_top_color_scale" value="0"/>
 						<param key="sky_top_color" value="0.99607849121094 1 0.95294123888016"/>
 						<param key="fog_min_range" value="93.088943481445"/>
-						<param key="fog_max_density" value="1"/>
+						<param key="fog_max_density" value="0.16379588842392"/>
 					</apply_ambient>
 				</deferred_lighting>
 			</deferred>
@@ -63,7 +63,7 @@
 				<param key="color0" value="0.82352948188782 0.50196081399918 0.6235294342041"/>
 				<param key="color2" value="0.90980398654938 0.60784316062927 0.41568630933762"/>
 				<param key="color2_scale" value="1.4104372262955"/>
-				<param key="color0_scale" value="0.65820407867432"/>
+				<param key="color0_scale" value="0.68266975879669"/>
 			</sky>
 		</underlay_effect>
 		<environment_effects>

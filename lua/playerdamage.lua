@@ -1,5 +1,5 @@
 -- uppers cooldown
-PlayerDamage._UPPERS_COOLDOWN = 120
+PlayerDamage._UPPERS_COOLDOWN = tweak_data.upgrades.values.player.uppers_cooldown
 local is_pro_job = Eclipse.utils.is_pro_job()
 
 -- Pro-Jobs (one down modifier) don't reduce your downs anymore
@@ -120,10 +120,14 @@ function PlayerDamage:damage_bullet(attack_data)
 	end
 
 	local smoke_dodge = 0
+	local m_pos = self._unit:movement():m_pos()
+	local now = TimerManager:game():time()
 
-	for _, smoke_screen in ipairs(managers.player._smoke_screen_effects or {}) do
-		if smoke_screen:is_in_smoke(self._unit) then
-			smoke_dodge = tweak_data.projectiles.smoke_screen_grenade.dodge_chance
+	for _, smoke_screen in pairs(managers.player:smoke_screens()) do
+		local in_smoke, variant, tweak_entry = smoke_screen:is_in_smoke(m_pos)
+
+		if in_smoke or managers.player:is_lingering_shadow_active() then
+			smoke_dodge = tweak_entry.dodge_chance
 
 			break
 		end
@@ -236,6 +240,73 @@ function PlayerDamage:damage_bullet(attack_data)
 	self:_call_listeners(damage_info)
 end
 
+local mvec1 = Vector3()
+
+function PlayerDamage:damage_melee(attack_data)
+	if not self:_chk_can_take_dmg() then
+		return
+	end
+
+	local pm = managers.player
+	local can_counter_strike = pm:has_category_upgrade("player", "counter_strike_melee")
+	local attacker_unit_base = attack_data.attacker_unit and attack_data.attacker_unit:base()
+	local is_tank = attacker_unit_base and attacker_unit_base.has_tag and attacker_unit_base:has_tag("tank")
+	local is_shield = attacker_unit_base and attacker_unit_base.has_tag and attacker_unit_base:has_tag("shield")
+
+	-- Counterstrike doesn't work on dozers or shields
+	if can_counter_strike and self._unit:movement():current_state().in_melee and self._unit:movement():current_state():in_melee() and not (is_tank or is_shield) then
+		self._unit:movement():current_state():discharge_melee()
+
+		return "countered"
+	end
+
+	local blood_effect = attack_data.melee_weapon and attack_data.melee_weapon == "weapon"
+
+	blood_effect = blood_effect
+		or attack_data.melee_weapon and tweak_data.weapon.npc_melee[attack_data.melee_weapon] and tweak_data.weapon.npc_melee[attack_data.melee_weapon].player_blood_effect
+		or false
+
+	if blood_effect then
+		local pos = mvec1
+
+		mvector3.set(pos, self._unit:camera():forward())
+		mvector3.multiply(pos, 20)
+		mvector3.add(pos, self._unit:camera():position())
+
+		local rot = self._unit:camera():rotation():z()
+
+		World:effect_manager():spawn({
+			effect = Idstring("effects/payday2/particles/impacts/blood/blood_impact_a"),
+			position = pos,
+			normal = rot,
+		})
+	end
+
+	local dmg_mul = pm:damage_reduction_skill_multiplier("melee")
+
+	attack_data.damage = attack_data.damage * dmg_mul
+
+	self:copr_update_attack_data(attack_data)
+	self._unit:sound():play("melee_hit_body", nil, nil)
+
+	local result = self:damage_bullet(attack_data)
+	local vars = {
+		"melee_hit",
+		"melee_hit_var2",
+	}
+
+	self._unit:camera():play_shaker(vars[math.random(#vars)], 1)
+
+	if pm:current_state() == "bipod" then
+		self._unit:movement()._current_state:exit(nil, "standard")
+		pm:set_player_state("standard")
+	end
+
+	self._unit:movement():push(attack_data.push_vel)
+
+	return result
+end
+
 -- Grace piercing mechanics from Hoppip's Reduced I-Frame Damage mod (you only take the difference in damage if you would take damage during an i-frame)
 function PlayerDamage:_chk_dmg_too_soon(damage)
 	local next_allowed_dmg_t = type(self._next_allowed_dmg_t) == "number" and self._next_allowed_dmg_t or Application:digest_value(self._next_allowed_dmg_t, false)
@@ -328,7 +399,7 @@ function PlayerDamage:_calc_armor_damage(attack_data)
 				self._can_take_dmg_timer = self._dmg_interval + managers.player:body_armor_value("grace_period")
 			end
 
-			if has_armor_depleted_mark_culprit and attack_data and attack_data.attacker_unit then
+			if has_armor_depleted_mark_culprit and attack_data and attack_data.attacker_unit and attack_data.attacker_unit:in_slot(managers.slot:get_mask("enemies")) then
 				managers.game_play_central:auto_highlight_enemy(attack_data.attacker_unit, true)
 				managers.player:disable_cooldown_upgrade("cooldown", "armor_depleted_mark_culprit")
 			end
@@ -588,6 +659,11 @@ function PlayerDamage:revive(silent)
 
 	if MusicManager.set_volume_multiplier then
 		managers.music:set_volume_multiplier("downed", 1, 1)
+	end
+
+	-- Stop bots revive objective if someone else starts reviving
+	if Network:is_server() then
+		Eclipse.utils.ub_stop_assist_objective(self._unit)
 	end
 end
 
@@ -922,10 +998,16 @@ function PlayerDamage:armor_suppression_blocked()
 	end
 
 	-- Sicario's smoke screen blocks suppression
-	for _, smoke_screen in ipairs(managers.player:smoke_screens()) do
-		if smoke_screen:is_in_smoke(managers.player:player_unit()) and smoke_screen:armor_bonus() then
-			return true
-		end
+	local m_pos = self._unit:movement():m_pos()
+	local is_in_smoke = false
+	local current_smoke_screen = managers.player:get_current_smoke_screen()
+
+	for _, smoke_screen in pairs(managers.player:smoke_screens()) do
+		is_in_smoke = smoke_screen:is_in_smoke(m_pos)
+	end
+
+	if is_in_smoke and (current_smoke_screen and current_smoke_screen:armor_bonus()) or managers.player:is_lingering_shadow_active() then
+		return true
 	end
 end
 
@@ -1064,23 +1146,12 @@ Hooks:PostHook(PlayerDamage, "pause_downed_timer", "pause_downed_timer_ub", func
 		return
 	end
 
-	local reviving_bot = Eclipse.utils.team_ai_get_reviving_unit(self._unit)
-	if not reviving_bot then
-		return
+	local reviving_bot = Eclipse.utils.ub_get_reviving_bot(self._unit)
+	if reviving_bot then
+		Eclipse.utils.ub_stop_revive_objective(reviving_bot, self._unit)
 	end
+end)
 
-	local internal_data = reviving_bot:brain()._logic_data.internal_data
-	local revive_complete_clbk_id = internal_data and internal_data.revive_complete_clbk_id
-	local revive_complete_t = revive_complete_clbk_id and managers.enemy:get_delayed_clbk_exec_t(revive_complete_clbk_id)
-	if revive_complete_t and revive_complete_t - TimerManager:game():time() < 2 then
-		return
-	end
-
-	reviving_bot:brain():set_objective(nil)
-	reviving_bot:movement():action_request({
-		body_part = 4,
-		type = "stand",
-	})
-
-	reviving_bot:brain():set_objective(Eclipse.utils.team_ai_get_assist_objective(self._unit, reviving_bot))
+Hooks:PostHook(PlayerDamage, "pre_destroy", "pre_destroy_ub", function(self)
+	Eclipse.utils.ub_stop_assist_objective(self._unit)
 end)

@@ -1,8 +1,6 @@
 local short_ponr_heists = Eclipse:require("short_ponr_heists")
 local level_id = Eclipse.utils.clean_level_id()
 local diff_i = Eclipse.utils.difficulty_index()
-local is_overkill = Eclipse.utils.is_overkill()
-local is_eclipse = Eclipse.utils.is_eclipse()
 local is_pro_job = Eclipse.utils.is_pro_job()
 local group_ai_state_names = Eclipse.utils.get_group_ai_state_names()
 local table_multiply = Eclipse.utils.table_multiply
@@ -1687,12 +1685,6 @@ Hooks:PostHook(GroupAITweakData, "_init_unit_categories", "eclipse__init_unit_ca
 end)
 
 Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enemy_spawn_groups", function(self, difficulty_index)
-	--	local small_urban = self._mission_preset and self._mission_preset == "small_urban"
-	--	local heavy_response = self._mission_preset and self._mission_preset == "heavy_response"
-
-	local small_urban = false
-	local heavy_response = false
-
 	self._group_difficulty_scale = get_difficulty_specific_value({
 		8,
 		10,
@@ -1818,8 +1810,8 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			swat_snk = 1,
 		},
 		light_smg = {
-			swat_snk = 3,
-			swat_def = 2,
+			swat_snk = 2,
+			swat_def = 1,
 		},
 		heavy_rifle = {
 			swat_def = 3,
@@ -1832,7 +1824,7 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 		},
 		light_defend = {
 			swat_def = 5,
-			swat_snk = 2,
+			swat_snk = 3,
 			swat_agg = 1,
 		},
 		heavy_defend = {
@@ -1930,11 +1922,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					2 / self._group_difficulty_scale_lin,
 					1 / self._group_difficulty_scale_lin,
 					0,
-				}, heavy_response and 0 or 1),
+				},
 				amount_max = 1,
 				rank = 1,
 				unit = "cs_cop_2_3",
@@ -1964,11 +1956,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					4 / self._group_difficulty_scale_lin,
 					2 / self._group_difficulty_scale_lin,
 					0,
-				}, heavy_response and 0.25 or 1),
+				},
 				amount_max = 2,
 				rank = 1,
 				unit = "cs_swat_1_3",
@@ -2057,11 +2049,7 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 	}
 
 	self.enemy_spawn_groups.cs_assault_heavy = {
-		amount_weighted = {
-			[3] = 6,
-			[2] = get_difficulty_specific_value({ 4, 2 }),
-		},
-		amount = { 2, 3 },
+		amount = { 3, 3 },
 		spawn = {
 			{
 				freq = 0.5,
@@ -2081,11 +2069,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					4 / self._group_difficulty_scale_lin,
 					2 / self._group_difficulty_scale_lin,
 					0,
-				}, heavy_response and 0.25 or 1),
+				},
 				amount_max = 1,
 				rank = 1,
 				unit = "cs_swat_1_3",
@@ -2109,11 +2097,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					6 / self._group_difficulty_scale_lin,
 					4 / self._group_difficulty_scale_lin,
 					2 / self._group_difficulty_scale_lin,
-				}, heavy_response and 0.25 or 1),
+				},
 				amount_max = 3,
 				rank = 2,
 				unit = "cs_swat",
@@ -2128,11 +2116,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					4 / self._group_difficulty_scale_lin,
 					2 / self._group_difficulty_scale_lin,
 					0,
-				}, heavy_response and 0 or 1),
+				},
 				amount_max = 2,
 				rank = 1,
 				unit = "cs_cop_3",
@@ -2140,11 +2128,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					2 / self._group_difficulty_scale_lin,
 					0,
 					0,
-				}, heavy_response and 0 or 1),
+				},
 				amount_max = 1,
 				rank = 1,
 				unit = "cs_cop_2", -- For Sonic
@@ -2155,12 +2143,7 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 
 	self.enemy_spawn_groups.cs_assault_taser = {
 		drama_category = "taser",
-		amount_weighted = {
-			[3] = get_difficulty_specific_value({ 1, 3 }),
-			[2] = 5,
-			[1] = get_difficulty_specific_value({ 3, 1 }),
-		},
-		amount = { 1, 3 },
+		amount = { 3, 3 },
 		spawn = {
 			{
 				freq = 1,
@@ -2182,12 +2165,7 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 
 	self.enemy_spawn_groups.cs_assault_tank = {
 		drama_category = "tank",
-		amount_weighted = {
-			[3] = get_difficulty_specific_value({ 1, 3 }),
-			[2] = 5,
-			[1] = get_difficulty_specific_value({ 3, 1 }),
-		},
-		amount = { 1, 3 },
+		amount = { 3, 3 },
 		spawn = {
 			{
 				freq = 1,
@@ -2219,11 +2197,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					9 / self._group_difficulty_scale,
 					3 / self._group_difficulty_scale,
 					0,
-				}, heavy_response and 0 or small_urban and 1.5 or 1),
+				},
 				amount_max = 2,
 				rank = 1,
 				unit = "cs_cop_1_4",
@@ -2253,11 +2231,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					9 / self._group_difficulty_scale,
 					3 / self._group_difficulty_scale,
 					0,
-				}, heavy_response and 0 or 1),
+				},
 				amount_max = 1,
 				rank = 1,
 				unit = "fbi_agent_3",
@@ -2299,11 +2277,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					12 / self._group_difficulty_scale,
 					6 / self._group_difficulty_scale,
 					0,
-				}, heavy_response and 0.25 or 1),
+				},
 				amount_max = 2,
 				rank = 1,
 				unit = "fbi_swat_1_3",
@@ -2418,11 +2396,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 60,
 					self._group_difficulty_scale / 30,
-				}, heavy_response and 1.25 or small_urban and 0.75 or 1),
+				},
 				drama_category = "supporting_special",
 				amount_max = 1,
 				rank = 1,
@@ -2434,12 +2412,7 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 	}
 
 	self.enemy_spawn_groups.fbi_assault_heavy = {
-		amount_weighted = {
-			[4] = get_difficulty_specific_value({ 1, 1, 1, 2, 3 }),
-			[3] = 6,
-			[2] = get_difficulty_specific_value({ 3, 3, 3, 2, 1 }),
-		},
-		amount = { 2, 4 },
+		amount = { 3, 4 },
 		spawn = {
 			{
 				freq = 0.5,
@@ -2460,23 +2433,23 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					12 / self._group_difficulty_scale,
-					6 / self._group_difficulty_scale,
-					0,
-				}, heavy_response and 0.25 or 1),
-				amount_max = 1,
+					8 / self._group_difficulty_scale,
+					4 / self._group_difficulty_scale,
+				},
+				amount_max = 2,
 				rank = 1,
 				unit = "fbi_swat_1_3",
 				tactics = self._tactics.swat_spt,
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 60,
 					self._group_difficulty_scale / 30,
-				}, heavy_response and 1.25 or small_urban and 0.75 or 1),
+				},
 				drama_category = "supporting_special",
 				amount_max = 1,
 				rank = 1,
@@ -2493,45 +2466,45 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 		spawn = {
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
-					self._group_difficulty_scale / 120,
+				freq_by_diff = {
+					0,
 					self._group_difficulty_scale / 60,
 					self._group_difficulty_scale / 30,
-				}, heavy_response and 1.25 or small_urban and 0.5 or 1),
+				},
 				freq_balance_mul = { 0.4, 0.6, 0.8, 1 },
 				amount_min = 1,
 				amount_max = 2,
-				rank = 3,
+				rank = 2,
 				unit = "fbi_shield",
 				tactics = self._tactics.shield_def,
 				random_tactics = self._random_tactics.shield,
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					10 / self._group_difficulty_scale_lin,
 					6 / self._group_difficulty_scale_lin,
 					2 / self._group_difficulty_scale_lin,
-				}, heavy_response and 0.25 or 1),
-				amount_max = 3,
-				rank = 2,
+				},
+				amount_max = 2,
+				rank = 1,
 				unit = "fbi_swat",
 				tactics = self._tactics.shield_spt,
 			},
 			{
 				freq = 0.75,
-				amount_max = 3,
-				rank = 2,
+				amount_max = 2,
+				rank = 1,
 				unit = "fbi_heavy",
 				tactics = self._tactics.shield_spt,
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					6 / self._group_difficulty_scale_lin,
 					2 / self._group_difficulty_scale_lin,
 					0,
-				}, heavy_response and 0 or 1),
+				},
 				amount_max = 2,
 				rank = 1,
 				unit = "fbi_agent_3",
@@ -2539,11 +2512,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					4 / self._group_difficulty_scale_lin,
 					0,
 					0,
-				}, heavy_response and 0 or 1),
+				},
 				amount_max = 1,
 				rank = 1,
 				unit = "cs_cop_2", -- For Sonic
@@ -2551,11 +2524,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 90,
 					self._group_difficulty_scale / 45,
-				}, heavy_response and 1.25 or small_urban and 0.75 or 1),
+				},
 				freq_balance_mul = { 0.6, 0.8, 1, 1 },
 				drama_category = "supporting_special",
 				amount_max = 1,
@@ -2569,20 +2542,15 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 
 	self.enemy_spawn_groups.fbi_assault_taser = {
 		drama_category = "taser",
-		amount_weighted = {
-			[4] = get_difficulty_specific_value({ 2, 2, 2, 4, 6 }),
-			[3] = 4,
-			[2] = get_difficulty_specific_value({ 3, 3, 3, 2, 1 }),
-		},
-		amount = { 2, 4 },
+		amount = { 3, 4 },
 		spawn = {
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 150,
 					self._group_difficulty_scale / 75,
-				}, heavy_response and 1.25 or small_urban and 0.5 or 1),
+				},
 				freq_balance_mul = { 0.55, 0.7, 0.85, 1 },
 				amount_min = 1,
 				amount_max = 2,
@@ -2599,11 +2567,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 90,
 					self._group_difficulty_scale / 45,
-				}, heavy_response and 1.25 or small_urban and 0.75 or 1),
+				},
 				freq_balance_mul = { 0.6, 0.8, 1, 1 },
 				drama_category = "supporting_special",
 				amount_max = 1,
@@ -2617,20 +2585,15 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 
 	self.enemy_spawn_groups.fbi_assault_tank = {
 		drama_category = "tank",
-		amount_weighted = {
-			[4] = get_difficulty_specific_value({ 2, 2, 2, 4, 6 }),
-			[3] = 4,
-			[2] = get_difficulty_specific_value({ 3, 3, 3, 2, 1 }),
-		},
-		amount = { 2, 4 },
+		amount = { 3, 4 },
 		spawn = {
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					0,
 					self._group_difficulty_scale / 150,
-				}, heavy_response and 1.25 or small_urban and 0.5 or 1),
+				},
 				freq_balance_mul = { 0.1, 0.4, 0.7, 1 },
 				amount_min = 1,
 				amount_max = 2,
@@ -2647,11 +2610,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 90,
 					self._group_difficulty_scale / 45,
-				}, heavy_response and 1.25 or small_urban and 0.5 or 1),
+				},
 				freq_balance_mul = { 0.6, 0.8, 1, 1 },
 				drama_category = "supporting_special",
 				amount_max = 1,
@@ -2736,11 +2699,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					8 / self._group_difficulty_scale,
 					6 / self._group_difficulty_scale,
 					4 / self._group_difficulty_scale,
-				}, heavy_response and 0.25 or 1),
+				},
 				amount_max = 2,
 				rank = 1,
 				unit = "elite_swat_1_3",
@@ -2784,18 +2747,18 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 				freq = 1,
 				amount_min = 1,
 				amount_max = 3,
-				rank = 1,
+				rank = 2,
 				unit = "elite_swat_1",
 				tactics = self._tactics.swat_def,
 				random_tactics = self._random_tactics.light_rifle,
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 60,
 					self._group_difficulty_scale / 30,
-				}, heavy_response and 1.25 or small_urban and 0.75 or 1),
+				},
 				drama_category = "supporting_special",
 				amount_max = 1,
 				rank = 1,
@@ -2807,12 +2770,7 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 	}
 
 	self.enemy_spawn_groups.elite_assault_heavy = {
-		amount_weighted = {
-			[4] = get_difficulty_specific_value({ 1, 1, 1, 2, 3 }),
-			[3] = 6,
-			[2] = get_difficulty_specific_value({ 3, 3, 3, 2, 1 }),
-		},
-		amount = { 2, 4 },
+		amount = { 3, 4 },
 		spawn = {
 			{
 				freq = 0.5,
@@ -2833,23 +2791,23 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
+					12 / self._group_difficulty_scale,
 					8 / self._group_difficulty_scale,
-					6 / self._group_difficulty_scale,
 					4 / self._group_difficulty_scale,
-				}, heavy_response and 0.5 or 1),
-				amount_max = 1,
+				},
+				amount_max = 2,
 				rank = 1,
 				unit = "elite_swat_1_3",
 				tactics = self._tactics.swat_spt,
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 60,
 					self._group_difficulty_scale / 30,
-				}, heavy_response and 1.25 or small_urban and 0.75 or 1),
+				},
 				drama_category = "supporting_special",
 				amount_max = 1,
 				rank = 1,
@@ -2866,40 +2824,40 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 		spawn = {
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 240,
 					self._group_difficulty_scale / 120,
-				}, heavy_response and 1.25 or small_urban and 0.5 or 1),
+				},
 				freq_balance_mul = { 0.25, 0.5, 0.75, 1 },
 				amount_min = 1,
 				amount_max = 2,
-				rank = 3,
+				rank = 2,
 				unit = "elite_shield",
 				tactics = self._tactics.shield_def,
 				random_tactics = self._random_tactics.shield,
 			},
 			{
 				freq = 0.75,
-				amount_max = 3,
-				rank = 2,
+				amount_max = 2,
+				rank = 1,
 				unit = "elite_swat",
 				tactics = self._tactics.shield_spt,
 			},
 			{
 				freq = 0.75,
-				amount_max = 3,
-				rank = 2,
+				amount_max = 2,
+				rank = 1,
 				unit = "fbi_heavy",
 				tactics = self._tactics.shield_spt,
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 90,
 					self._group_difficulty_scale / 45,
-				}, heavy_response and 1.25 or small_urban and 0.75 or 1),
+				},
 				freq_balance_mul = { 0.6, 0.8, 1, 1 },
 				drama_category = "supporting_special",
 				amount_max = 1,
@@ -2913,20 +2871,15 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 
 	self.enemy_spawn_groups.elite_assault_taser = {
 		drama_category = "taser",
-		amount_weighted = {
-			[4] = get_difficulty_specific_value({ 2, 2, 2, 4, 6 }),
-			[3] = 4,
-			[2] = get_difficulty_specific_value({ 3, 3, 3, 2, 1 }),
-		},
-		amount = { 2, 4 },
+		amount = { 3, 4 },
 		spawn = {
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 150,
 					self._group_difficulty_scale / 75,
-				}, heavy_response and 1.25 or small_urban and 0.5 or 1),
+				},
 				freq_balance_mul = { 0.55, 0.7, 0.85, 1 },
 				amount_min = 1,
 				amount_max = 2,
@@ -2943,11 +2896,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 90,
 					self._group_difficulty_scale / 45,
-				}, heavy_response and 1.25 or small_urban and 0.75 or 1),
+				},
 				freq_balance_mul = { 0.6, 0.8, 1, 1 },
 				drama_category = "supporting_special",
 				amount_max = 1,
@@ -2961,20 +2914,15 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 
 	self.enemy_spawn_groups.elite_assault_tank = {
 		drama_category = "tank",
-		amount_weighted = {
-			[4] = get_difficulty_specific_value({ 2, 2, 2, 4, 6 }),
-			[3] = 4,
-			[2] = get_difficulty_specific_value({ 3, 3, 3, 2, 1 }),
-		},
-		amount = { 2, 4 },
+		amount = { 3, 4 },
 		spawn = {
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					0,
 					self._group_difficulty_scale / 300,
-				}, heavy_response and 1.25 or small_urban and 0.5 or 1),
+				},
 				freq_balance_mul = { 0.1, 0.4, 0.7, 1 },
 				amount_min = 1,
 				amount_max = 2,
@@ -2991,11 +2939,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			},
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 90,
 					self._group_difficulty_scale / 45,
-				}, heavy_response and 1.25 or small_urban and 0.75 or 1),
+				},
 				freq_balance_mul = { 0.6, 0.8, 1, 1 },
 				drama_category = "supporting_special",
 				amount_max = 1,
@@ -3017,11 +2965,11 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 		spawn = {
 			{
 				freq = 1,
-				freq_by_diff = table_multiply({
+				freq_by_diff = {
 					0,
 					self._group_difficulty_scale / 180,
 					self._group_difficulty_scale / 90,
-				}, heavy_response and 1.25 or small_urban and 0.75 or 1),
+				},
 				freq_balance_mul = { 0.25, 0.5, 0.75, 1 },
 				amount_max = 1,
 				rank = 2,
@@ -3029,7 +2977,7 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 				tactics = self._tactics.shield_def,
 			},
 			{
-				freq = 1,
+				freq = 0.75,
 				amount_min = 1,
 				amount_max = 2,
 				rank = 1,
@@ -3119,6 +3067,7 @@ GroupAITweakData.murky_response_heists = table.list_to_set({
 	"dinner",
 })
 GroupAITweakData.murky_response_heists_scripted = table.list_to_set({
+	"dah",
 	"brb",
 })
 GroupAITweakData.us_army_heists = table.list_to_set({
@@ -3323,7 +3272,6 @@ function GroupAITweakData:_init_enemy_spawn_groups_level(tweak_data, difficulty_
 end
 
 Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", function(self, difficulty_index)
-	local below_overkill = difficulty_index < 5
 	local empty_tbl = { 0, 0, 0 }
 
 	-- Assault Data
@@ -3419,15 +3367,15 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 			on_hostage_killed = get_difficulty_specific_value({ 1.2, 1.1, 1, 0.8, 0.6 }),
 		},
 		addend_time_balance_muls = {
-			on_enemy_weapons_hot = { 1.45, 1.3, 1.15, 1 },
-			on_entered_sustain = { 1.45, 1.3, 1.15, 1 },
-			on_entered_regroup = { 1.45, 1.3, 1.15, 1 },
-			on_entered_full_force_onslaught = { 1.45, 1.3, 1.15, 1 },
-			on_hostage_killed = { 1.45, 1.3, 1.15, 1 },
+			on_enemy_weapons_hot = { 1.4, 1.2, 1, 1 },
+			on_entered_sustain = { 1.4, 1.2, 1, 1 },
+			on_entered_regroup = { 1.4, 1.2, 1, 1 },
+			on_entered_full_force_onslaught = { 1.4, 1.2, 1, 1 },
+			on_hostage_killed = { 1.4, 1.2, 1, 1 },
 		},
 		-- The initial trade delay is not currently affected by on_enemy_weapons_hot delay multipliers
 		addend_delay_multipliers = {
-			on_enemy_weapons_hot = get_difficulty_specific_value({ 1.2, 1.2, 1, 0.9, 0.8 }),
+			on_enemy_weapons_hot = get_difficulty_specific_value({ 1.2, 1.1, 1, 0.9, 0.8 }),
 			on_entered_sustain = get_difficulty_specific_value({ 1, 1, 1, 1, 1 }),
 			on_entered_regroup = get_difficulty_specific_value({ 1, 1, 1, 1, 1 }),
 			on_entered_full_force_onslaught = get_difficulty_specific_value({ 1, 1, 1, 1, 1 }),
@@ -3443,7 +3391,7 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 	}
 
 	-- BESIEGE --
-	self.besiege.drama_gain_mul = { 1.25, 1, 0.75 }
+	self.besiege.drama_gain_mul = { 1, 1, 1 }
 
 	if difficulty_index <= 3 then
 		self.besiege.scripted_tiers = {
@@ -3520,16 +3468,16 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 
 	self.use_team_ai_balance_mul_weights = true
 	self.team_ai_balance_mul_weights = {
-		drama = calc_team_ai_wgt(2),
+		drama = calc_team_ai_wgt(2.5),
 		spawn_rate = calc_team_ai_wgt(2.5),
 		force = calc_team_ai_wgt(2.5),
 		assault_delay = calc_team_ai_wgt(2.5),
 		sustain_duration = calc_team_ai_wgt(2.5),
-		freq = calc_team_ai_wgt(2),
+		freq = calc_team_ai_wgt(2.5),
 		spawn_group_interval = calc_team_ai_wgt(2.5),
-		difficulty_addend_time = calc_team_ai_wgt(2),
-		difficulty_addend_delay = calc_team_ai_wgt(2),
-		ponr_length = calc_team_ai_wgt(2),
+		difficulty_addend_time = calc_team_ai_wgt(2.5),
+		difficulty_addend_delay = calc_team_ai_wgt(2.5),
+		ponr_length = calc_team_ai_wgt(2.5),
 	}
 
 	-- Spawn rate
@@ -3584,9 +3532,9 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 
 	-- Recon spawn interval and spawncap
 	self.besiege.recon.force = get_difficulty_specific_value({
+		{ 3, 5, 7 },
+		{ 3, 5, 7 },
 		{ 4, 6, 8 },
-		{ 4, 6, 8 },
-		{ 5, 7, 9 },
 		{ 5, 7, 9 },
 		{ 6, 8, 10 },
 	})
@@ -3595,9 +3543,9 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 	-- Push delay
 	self.besiege.assault.push_delay = get_difficulty_specific_value({
 		{ 18, 14, 12 },
-		{ 18, 14, 12 },
 		{ 16, 12, 10 },
 		{ 16, 12, 10 },
+		{ 14, 10, 8 },
 		{ 14, 10, 8 },
 	})
 	self.hostage_push_delay_mul = 1.5
@@ -3647,17 +3595,17 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 
 	self._special_wgt = get_difficulty_specific_value({
 		7,
-		8,
 		9,
 		11,
 		13,
+		15,
 	})
 	local special_wgt_tbl = { self._special_wgt, self._special_wgt, self._special_wgt }
-	local shield_wgt = table_multiply(clone(special_wgt_tbl), below_overkill and { 0.4, 0.8, 1.2 } or { 0.6, 0.9, 1.2 })
-	local taser_wgt = table_multiply(clone(special_wgt_tbl), below_overkill and { 0, 0.5, 1 } or { 0.4, 0.7, 1 })
-	local cloaker_wgt = table_multiply(clone(special_wgt_tbl), below_overkill and { 0, 0.4, 0.8 } or { 0.4, 0.6, 0.8 })
-	local bulldozer_wgt = table_multiply(clone(special_wgt_tbl), below_overkill and { 0, 0.2, 0.4 } or { 0, 0.3, 0.4 })
-	local elite_sniper_wgt = table_multiply(clone(special_wgt_tbl), { 0.2, 0.6, 1 })
+	local shield_wgt = table_multiply(clone(special_wgt_tbl), { 0.4, 0.7, 1 })
+	local taser_wgt = table_multiply(clone(special_wgt_tbl), { 0.2, 0.6, 1 })
+	local cloaker_wgt = table_multiply(clone(special_wgt_tbl), { 0.2, 0.4, 0.6 })
+	local bulldozer_wgt = table_multiply(clone(special_wgt_tbl), { 0, 0.2, 0.4 })
+	local elite_sniper_wgt = table_multiply(clone(special_wgt_tbl), { 0, 0.4, 0.8 })
 	local elite_shield_wgt = table_multiply(clone(special_wgt_tbl), { 0, 0.3, 0.6 })
 	local elite_bulldozer_wgt = table_multiply(clone(special_wgt_tbl), { 0, 0, 0.2 })
 
@@ -3918,7 +3866,7 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 	self.besiege.recon.groups.us_group1 = empty_tbl
 	self.besiege.recon.groups.us_scripted_group1 = empty_tbl
 
-	-- PONR --
+	-- 'PONR' (Full Force Onslaught) State
 	self.ponr = deep_clone(self.besiege)
 	self.ponr.drama_gain_mul = { 0.5, 0.5, 0.5 }
 
@@ -3931,9 +3879,9 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 	-- Push delay
 	self.ponr.assault.push_delay = get_difficulty_specific_value({
 		{ 10, 10, 10 },
-		{ 10, 10, 10 },
+		{ 9, 9, 9 },
 		{ 8, 8, 8 },
-		{ 8, 8, 8 },
+		{ 7, 7, 7 },
 		{ 6, 6, 6 },
 	})
 
@@ -3954,27 +3902,27 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 		}
 	end
 
-	local ponr_special_wgt = get_difficulty_specific_value({
-		8,
-		9,
-		10,
-		11,
+	self._ponr_special_wgt = get_difficulty_specific_value({
 		12,
+		14,
+		16,
+		18,
+		20,
 	})
-	local ponr_special_wgt_tbl = { ponr_special_wgt, ponr_special_wgt, ponr_special_wgt }
+	local ponr_special_wgt_tbl = { self._ponr_special_wgt, self._ponr_special_wgt, self._ponr_special_wgt }
 	local ponr_shield_wgt = table_multiply(clone(ponr_special_wgt_tbl), 1)
-	local ponr_taser_wgt = table_multiply(clone(ponr_special_wgt_tbl), 0.8)
-	local ponr_cloaker_wgt = table_multiply(clone(ponr_special_wgt_tbl), 0.6)
-	local ponr_sniper_wgt = table_multiply(clone(ponr_special_wgt_tbl), 0.5)
+	local ponr_taser_wgt = table_multiply(clone(ponr_special_wgt_tbl), 1)
+	local ponr_cloaker_wgt = table_multiply(clone(ponr_special_wgt_tbl), 0.75)
+	local ponr_sniper_wgt = table_multiply(clone(ponr_special_wgt_tbl), 0.75)
 	local ponr_elite_shield_wgt = table_multiply(clone(ponr_special_wgt_tbl), 0.5)
-	local ponr_bulldozer_wgt = table_multiply(clone(ponr_special_wgt_tbl), 0.4)
-	local ponr_elite_bulldozer_wgt = table_multiply(clone(ponr_special_wgt_tbl), 0.2)
+	local ponr_bulldozer_wgt = table_multiply(clone(ponr_special_wgt_tbl), 0.5)
+	local ponr_elite_bulldozer_wgt = table_multiply(clone(ponr_special_wgt_tbl), 0.25)
 
 	-- Spawngroups
 	if difficulty_index <= 3 then
 		self.ponr.assault.groups = {
-			fbi_assault_light = { 18, 18, 18 },
-			fbi_assault_heavy = { 18, 18, 18 },
+			fbi_assault_light = { 24, 24, 24 },
+			fbi_assault_heavy = { 24, 24, 24 },
 			fbi_assault_shield = ponr_shield_wgt,
 			fbi_assault_taser = ponr_taser_wgt,
 			fbi_assault_spooc = ponr_cloaker_wgt,
@@ -3986,8 +3934,8 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 		}
 	elseif difficulty_index <= 5 then
 		self.ponr.assault.groups = {
-			elite_assault_light = { 18, 18, 18 },
-			fbi_assault_heavy = { 18, 18, 18 },
+			elite_assault_light = { 24, 24, 24 },
+			fbi_assault_heavy = { 24, 24, 24 },
 			fbi_assault_shield = ponr_shield_wgt,
 			elite_assault_shield = ponr_elite_shield_wgt,
 			elite_assault_marksman = ponr_sniper_wgt,
@@ -4002,8 +3950,8 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 		}
 	else
 		self.ponr.assault.groups = {
-			elite_assault_light = { 18, 18, 18 },
-			elite_assault_heavy = { 18, 18, 18 },
+			elite_assault_light = { 24, 24, 24 },
+			elite_assault_heavy = { 24, 24, 24 },
 			elite_assault_shield = ponr_shield_wgt,
 			elite_assault_marksman = ponr_sniper_wgt,
 			elite_assault_taser = ponr_taser_wgt,
@@ -4063,7 +4011,7 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 	add_groups_as_empty(self.besiege.recon.groups, junk_groups)
 	add_groups_as_empty(self.ponr.recon.groups, junk_groups)
 
-	-- nuke captain
+	-- Get rid of Captain Winters
 	self.phalanx.spawn_chance = {
 		decrease = 0,
 		start = 0,

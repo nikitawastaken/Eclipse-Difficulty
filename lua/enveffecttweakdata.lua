@@ -1,5 +1,22 @@
 EnvEffectTweakData = EnvEffectTweakData or class()
 
+Hooks:PostHook(EnvEffectTweakData, "init", "enveffect_init", function(self, tweak_data)
+	self.lightning = {}
+	self.lightning.event_name = "thunder_struck"
+	self.lightning.min_interval = 5
+	self.lightning.rnd_interval = 30
+	self.lightning_storm = {}
+	self.lightning_storm.event_name = "thunder_struck"
+	self.lightning_storm.min_interval = 5
+	self.lightning_storm.rnd_interval = 5
+	self.rain_no_ripples = {}
+	self.rain_no_ripples.effect_name = Idstring("effects/particles/rain/rain_01_a")
+	self.rain_no_ripples.ripples = false
+	self.rain_heavy = {}
+	self.rain_heavy.effect_name = Idstring("effects/particles/rain/rain_01_heavy")
+	self.rain_heavy.ripples = true
+end)
+
 function EnvEffectTweakData:molotov_fire()
 	local params = {
 		sound_event = "molotov_impact",

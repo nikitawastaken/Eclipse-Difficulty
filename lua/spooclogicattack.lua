@@ -13,8 +13,7 @@ function SpoocLogicAttack._upd_spooc_attack(data, my_data)
 		return
 	end
 
-	local max_spooc_dis = (data.char_tweak.max_spooc_dis or 2000) * (my_data.want_to_take_cover and 0.5 or 1)
-	if focus_enemy.reaction < AIAttentionObject.REACT_SHOOT or focus_enemy.dis > max_spooc_dis then
+	if focus_enemy.reaction < AIAttentionObject.REACT_SHOOT or focus_enemy.dis > (data.char_tweak.max_spooc_dis or 1500) then
 		return
 	end
 
@@ -101,7 +100,7 @@ function SpoocLogicAttack.update(data)
 			and focus_enemy
 			and focus_enemy.verified
 			and (not focus_enemy.criminal_record or not focus_enemy.criminal_record.status)
-			and focus_enemy.dis < my_data.weapon_range.close
+			and focus_enemy.dis < (data.char_tweak.max_spooc_dis or 1500) * 0.5
 		then
 			SpoocLogicAttack._cancel_spooc_attempt(data, my_data)
 		end

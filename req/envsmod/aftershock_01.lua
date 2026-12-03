@@ -6,6 +6,9 @@ return {
 		"color_xgen",
 		"color_payday_classic",
 		"color_nice",
+		"color_force",
+		"color_bhd_classic",
+		"color_e3nice",
 	},
 	environment_override = { -- File override
 		["environments/pd2_lxa_river/pd2_lxa_river"] = tostring(Eclipse.mod_path) .. "assets/environments/custom/aftershock_1.custom_xml",

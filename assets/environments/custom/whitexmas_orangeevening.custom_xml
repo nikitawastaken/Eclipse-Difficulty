@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="core/environments/skies/sky_2003_dusk_blue/sky_2003_dusk_blue"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_1313_cloudy/sky_1313_cloudy"/>
-			<param key="sun_ray_color_scale" value="0.46900001168251"/>
+			<param key="sun_ray_color_scale" value="0.20000000298023"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="0.50196081399918 0.47843140363693 0.41960787773132"/>
 			<param key="global_texture" value="environments/cubemaps/cubemap_electionday_df"/>
@@ -25,7 +25,7 @@
 						<param key="fog_far_low_color" value="1 0.8705883026123 0.60392159223557"/>
 						<param key="ambient_falloff_scale" value="0.25900000333786"/>
 						<param key="sky_bottom_color_scale" value="4.3039999008179"/>
-						<param key="ambient_color_scale" value="0.31999999284744"/>
+						<param key="ambient_color_scale" value="1.25"/>
 						<param key="ambient_color" value="0.25098040699959 0.25098040699959 0.25098040699959"/>
 						<param key="fog_max_range" value="42313.1171875"/>
 						<param key="bloom_threshold" value="0.55000001192093"/>

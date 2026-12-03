@@ -1,8 +1,12 @@
 return {
 	flashlights_on = false, -- Flashlights
-	saturation_value = 0.2,
+	saturation_value = -0.2,
 	color_grading = { -- Randomized color gradings
 		"color_payday",
+		"color_payday_classic",
+		"color_nice",
+		"color_plus",
+		"color_force",
 		"color_bhd_classic",
 	},
 	environment_override = { -- forest

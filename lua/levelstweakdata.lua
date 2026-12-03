@@ -68,15 +68,18 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.chas.has_megaphone_cop = true
 
 	-- Set AI group types (factions)
-	self.kosugi.ai_group_type = "murkywater"
+	self.vit.ai_group_type = "america"
+
+	self.pines.ai_group_type = "russia"
+
+	self.haunted.ai_group_type = "zombie"
+	self.help.ai_group_type = "zombie"
+	self.nail.ai_group_type = "zombie"
+
 	self.dark.ai_group_type = "murkywater"
+	self.kosugi.ai_group_type = "murkywater"
 	self.shoutout_raid.ai_group_type = "murkywater"
 	self.wwh.ai_group_type = "murkywater"
-	self.pines.ai_group_type = "russia"
-	self.vit.ai_group_type = "america"
-	self.haunted.ai_group_type = "zombie"
-	self.nail.ai_group_type = "zombie"
-	self.help.ai_group_type = "zombie"
 
 	-- Set Group AI presets that determine spawngroup composition and distribution
 	self.jewelry_store.group_ai_preset = "small_urban"
@@ -160,10 +163,12 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.fex.difficulty_scaling_preset = "regroup_random"
 	self.flat.difficulty_scaling_preset = "regroup_random"
 	self.friend.difficulty_scaling_preset = "regroup_random"
+	self.glace.difficulty_scaling_preset = "regroup_random"
 	self.hox_1.difficulty_scaling_preset = "regroup_random"
 	self.hox_2.difficulty_scaling_preset = "regroup_random"
 	self.jolly.difficulty_scaling_preset = "regroup_random"
 	self.mia_1.difficulty_scaling_preset = "regroup_random"
+	self.mex.difficulty_scaling_preset = "regroup_random"
 	self.mus.difficulty_scaling_preset = "regroup_random"
 	self.pal.difficulty_scaling_preset = "regroup_random"
 	self.pbr2.difficulty_scaling_preset = "regroup_random"
@@ -172,6 +177,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.peta2.difficulty_scaling_preset = "regroup_random"
 	self.ranc.difficulty_scaling_preset = "regroup_random"
 	self.red2.difficulty_scaling_preset = "regroup_random"
+	self.run.difficulty_scaling_preset = "regroup_random"
 	self.sand.difficulty_scaling_preset = "regroup_random"
 	self.trai.difficulty_scaling_preset = "regroup_random"
 
@@ -196,11 +202,9 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.corp.difficulty_scaling_preset = "scripted"
 	self.deep.difficulty_scaling_preset = "scripted"
 	self.des.difficulty_scaling_preset = "scripted"
-	self.glace.difficulty_scaling_preset = "scripted"
 	self.kenaz.difficulty_scaling_preset = "scripted"
 	self.mad.difficulty_scaling_preset = "scripted"
 	self.pbr.difficulty_scaling_preset = "scripted"
-	self.run.difficulty_scaling_preset = "scripted"
 	self.vit.difficulty_scaling_preset = "scripted"
 
 	-- stealth bonus changes
@@ -730,117 +734,110 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		end
 	end
 
-	local ready_team_package = { "packages/ready_teams" }
-	self.watchdogs_1.custom_package = ready_team_package
-	self.watchdogs_1_night.custom_package = ready_team_package
-	self.watchdogs_2.custom_package = ready_team_package
-	self.watchdogs_2_day.custom_package = ready_team_package
-	self.firestarter_1.custom_package = ready_team_package
-	self.firestarter_2.custom_package = ready_team_package
-	self.firestarter_3.custom_package = ready_team_package
-	self.alex_1.custom_package = ready_team_package
-	self.alex_2.custom_package = ready_team_package
-	self.alex_3.custom_package = ready_team_package
-	self.hox_2.custom_package = ready_team_package
-	self.man.custom_package = ready_team_package
+	-- Add custom packages
+	local function add_package(level_tweak, package)
+		local level_package_new = {}
 
-	self.welcome_to_the_jungle_1.custom_package = {}
-	self.welcome_to_the_jungle_1_night.custom_package = {}
-	self.cane.custom_package = {}
-	self.mex.custom_package = {}
-	self.dinner.custom_package = {}
-	self.brb.custom_package = {}
-	self.trai.custom_package = {}
-	self.corp.custom_package = {}
-	self.red2.custom_package = {}
-	self.glace.custom_package = {}
-	self.dah.custom_package = {}
-	self.nmh.custom_package = {}
+		if level_tweak.package then
+			if type(level_tweak.package) == "string" then
+				table.insert(level_package_new, level_tweak.package)
+			elseif type(level_tweak.package) == "table" then
+				level_package_new = clone(level_tweak.package)
+			end
+		end
 
-	table.insert(self.welcome_to_the_jungle_1.custom_package, "packages/female_bikers")
-	table.insert(self.welcome_to_the_jungle_1_night.custom_package, "packages/female_bikers")
-	table.insert(self.cane.custom_package, "packages/female_bikers")
-	table.insert(self.mex.custom_package, "packages/female_bikers")
+		table.insert(level_package_new, package)
 
-	local us_army_package = { "packages/us_army" }
-	self.arm_for.custom_package = us_army_package
-	self.roberts.custom_package = us_army_package
-	self.crojob2.custom_package = us_army_package
-	self.crojob3.custom_package = us_army_package
-	self.jolly.custom_package = us_army_package
-	self.peta2.custom_package = us_army_package
-	self.vit.custom_package = us_army_package
-	table.insert(self.trai.custom_package, "packages/us_army")
+		level_tweak.package = level_package_new
+	end
 
-	local green_security_package = { "packages/green_security" }
-	self.election_day_3.custom_package = green_security_package
-	self.election_day_3_skip1.custom_package = green_security_package
-	self.election_day_3_skip2.custom_package = green_security_package
-	table.insert(self.brb.custom_package, "packages/green_security")
-	table.insert(self.corp.custom_package, "packages/green_security")
+	local bikers_female_package = "packages/custom/bikers_female"
+	add_package(self.welcome_to_the_jungle_1, bikers_female_package)
+	add_package(self.welcome_to_the_jungle_1_night, bikers_female_package)
+	add_package(self.cane, bikers_female_package)
+	add_package(self.mex, bikers_female_package)
 
-	local classic_security = "packages/white_gensec_security"
-	table.insert(self.red2.custom_package, classic_security)
-	table.insert(self.glace.custom_package, classic_security)
-	table.insert(self.nmh.custom_package, classic_security)
-	table.insert(self.dinner.custom_package, classic_security)
+	local coast_guard_package = "packages/custom/coast_guard"
+	add_package(self.chca, coast_guard_package)
+	add_package(self.deep, coast_guard_package)
 
-	local gensec_tactical_security_package = { "packages/gensec_tactical_security" }
-	table.insert(self.dah.custom_package, "packages/gensec_tactical_security")
-	self.arena.custom_package = gensec_tactical_security_package
-	self.election_day_1.custom_package = gensec_tactical_security_package
-	self.election_day_2.custom_package = gensec_tactical_security_package
-	self.big.custom_package = gensec_tactical_security_package
+	local deep_security_package = "packages/custom/deep_security"
+	add_package(self.ranc, deep_security_package)
+	add_package(self.corp, deep_security_package)
 
-	local russian_mercs_package = { "packages/akan_mercs" }
-	self.pines.custom_package = russian_mercs_package
+	local fbi_security_package = "packages/custom/fbi_security"
+	add_package(self.watchdogs_1, fbi_security_package)
+	add_package(self.watchdogs_1_night, fbi_security_package)
+	add_package(self.watchdogs_2, fbi_security_package)
+	add_package(self.watchdogs_2_day, fbi_security_package)
+	add_package(self.firestarter_1, fbi_security_package)
+	add_package(self.firestarter_2, fbi_security_package)
+	add_package(self.firestarter_3, fbi_security_package)
+	add_package(self.alex_1, fbi_security_package)
+	add_package(self.alex_2, fbi_security_package)
+	add_package(self.alex_3, fbi_security_package)
+	add_package(self.hox_2, fbi_security_package)
+	add_package(self.man, fbi_security_package)
 
-	local murky_dozers_package = { "packages/murky_bulldozers" }
-	self.pbr2.custom_package = murky_dozers_package
-	table.insert(self.dinner.custom_package, "packages/murky_bulldozers")
+	local gensec_security_package = "packages/custom/gensec_security"
+	add_package(self.arena, gensec_security_package)
+	add_package(self.big, gensec_security_package)
+	add_package(self.dah, gensec_security_package)
+	add_package(self.election_day_1, gensec_security_package)
+	add_package(self.election_day_2, gensec_security_package)
 
-	local murky_mercs_package = { "packages/murky_mercs" }
-	self.kosugi.custom_package = murky_mercs_package
-	self.shoutout_raid.custom_package = murky_mercs_package
-	self.dark.custom_package = murky_mercs_package
-	self.wwh.custom_package = murky_mercs_package
+	local la_cops_package = "packages/custom/la_cops"
+	add_package(self.kenaz, la_cops_package)
+	add_package(self.pal, la_cops_package)
+	add_package(self.friend, la_cops_package)
 
-	local murky_mercs_scripted_package = "packages/murky_mercs_scripted"
-	table.insert(self.brb.custom_package, murky_mercs_scripted_package)
+	local murkywater_package = "packages/custom/murkywater"
+	add_package(self.dah, murkywater_package)
+	add_package(self.brb, murkywater_package)
 
-	local zombie_faction_package = { "packages/zombie_cops" }
-	self.haunted.custom_package = zombie_faction_package
-	self.nail.custom_package = zombie_faction_package
-	self.help.custom_package = zombie_faction_package
+	local murkywater_bulldozers_package = "packages/custom/murkywater_bulldozers"
+	add_package(self.pbr2, murkywater_bulldozers_package)
+	add_package(self.dinner, murkywater_bulldozers_package)
 
-	local lapd_package = { "packages/lapd" }
-	self.kenaz.custom_package = lapd_package
-	self.pal.custom_package = lapd_package
-	self.friend.custom_package = lapd_package
-	table.insert(self.jolly.custom_package, "packages/lapd")
+	local nyc_cops_package = "packages/custom/nyc_cops"
+	add_package(self.red2, nyc_cops_package)
+	add_package(self.run, nyc_cops_package)
+	add_package(self.flat, nyc_cops_package)
+	add_package(self.glace, nyc_cops_package)
+	add_package(self.dah, nyc_cops_package)
+	add_package(self.nmh, nyc_cops_package)
+	add_package(self.brb, nyc_cops_package)
+	add_package(self.spa, nyc_cops_package)
 
-	local nypd_package = { "packages/nypd" }
-	table.insert(self.red2.custom_package, "packages/nypd")
-	self.run.custom_package = nypd_package
-	self.flat.custom_package = nypd_package
-	table.insert(self.glace.custom_package, "packages/nypd")
-	table.insert(self.dah.custom_package, "packages/nypd")
-	table.insert(self.nmh.custom_package, "packages/nypd")
-	table.insert(self.brb.custom_package, "packages/nypd")
-	self.spa.custom_package = nypd_package
+	local nyc_security_package = "packages/custom/nyc_security"
+	add_package(self.red2, nyc_security_package)
+	add_package(self.glace, nyc_security_package)
+	add_package(self.nmh, nyc_security_package)
+	add_package(self.dinner, nyc_security_package)
+	add_package(self.fish, nyc_security_package)
 
-	local coast_guard_package = { "packages/coast_guard" }
-	self.chca.custom_package = coast_guard_package
-	self.deep.custom_package = coast_guard_package
+	local ranc_rangers_package = "packages/custom/ranc_rangers"
+	add_package(self.dinner, ranc_rangers_package)
+	add_package(self.trai, ranc_rangers_package)
 
-	local texas_rangers_package = { "packages/texas_rangers" }
-	table.insert(self.dinner.custom_package, "packages/texas_rangers")
-	table.insert(self.trai.custom_package, "packages/texas_rangers")
+	local security_2_package = "packages/custom/security_2"
+	add_package(self.election_day_3, security_2_package)
+	add_package(self.election_day_3_skip1, security_2_package)
+	add_package(self.election_day_3_skip2, security_2_package)
+	add_package(self.brb, security_2_package)
+	add_package(self.corp, security_2_package)
 
-	local bellmead_security_package = { "packages/bellmead_security" }
-	self.ranc.custom_package = bellmead_security_package
-	table.insert(self.corp.custom_package, "packages/bellmead_security")
+	local us_army_package = "packages/custom/us_army"
+	add_package(self.arm_for, us_army_package)
+	add_package(self.roberts, us_army_package)
+	add_package(self.crojob2, us_army_package)
+	add_package(self.crojob3, us_army_package)
+	add_package(self.jolly, us_army_package)
+	add_package(self.peta2, us_army_package)
+	add_package(self.vit, us_army_package)
+	add_package(self.trai, us_army_package)
 
+	-- Add custom environment variants
 	local additive_weight_value = 1
 	local is_jason = os.date("%A %d") == "Friday 13"
 	local is_halloween = os.date("%B") == "October" and (os.date("%d") > "26") and (os.date("%d") < "32")
@@ -908,6 +905,8 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["framingframe3_01"] = 3,
 		["framingframe3_02"] = 2,
 		["framingframe3_03"] = 2,
+		["framingframe3_04"] = 1,
+		["framingframe3_05"] = 1,
 		["default"] = 1,
 	}
 	self.rat.random_environments = {
@@ -915,6 +914,8 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["rats1_02"] = 1,
 		["rats1_03"] = 1,
 		["rats1_04"] = 1,
+		["rats1_05"] = 1,
+		["rats1_06"] = 1,
 		["default"] = 1,
 		["rats1_dwpj"] = additive_weight_value,
 		["rats1_dwpj_2"] = additive_weight_value,
@@ -932,6 +933,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["rats2_01"] = 2,
 		["rats2_02"] = 2,
 		["rats2_03"] = 2,
+		["rats2_04"] = 1,
 		["default"] = 1,
 	}
 	self.alex_3.random_environments = {
@@ -1006,7 +1008,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	}
 	self.mia_2.random_environments = {
 		["commissar"] = 2,
-		["commissar_2"] = 1,
+		["commissar_2"] = 2,
 		["commissar_2_alt"] = 1,
 		["commissar_3"] = 2,
 		["commissar_4"] = 3,
@@ -1053,6 +1055,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["counterfeit_1"] = 3,
 		["counterfeit_2"] = 2,
 		["counterfeit_3"] = 1,
+		["counterfeit_4"] = 2,
 	}
 	self.moon.random_environments = {
 		["stealingxmas_1"] = 3,
@@ -1078,13 +1081,13 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.crojob2.random_environments = {
 		["croatian_dockyard_1"] = 3,
 		["croatian_dockyard_2"] = 2,
-		["croatian_dockyard_3"] = 2,
 		["croatian_dockyard_4"] = 2,
 		["default"] = 1,
 	}
 	self.arm_cro.random_environments = {
 		["arm_cro_1"] = 3,
 		["arm_cro_2"] = 3,
+		["arm_cro_3"] = 2,
 		["default"] = 2,
 		["arm_cro_1_night"] = 1,
 		["arm_cro_2_night"] = 1,
@@ -1092,6 +1095,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.arm_par.random_environments = {
 		["arm_par_1"] = 3,
 		["arm_par_2"] = 3,
+		["arm_par_night"] = 1,
 		["default"] = 1,
 	}
 	self.arm_fac.random_environments = {
@@ -1267,12 +1271,6 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["shadowraid_04"] = 3,
 		["shadowraid_05"] = 2,
 	}
-	self.welcome_to_the_jungle_1.random_environments = {
-		["big_oil_1_2"] = 3,
-		["big_oil_1_3"] = 2,
-		["big_oil_1_4"] = 2,
-		["big_oil_1_5"] = 1,
-	}
 	self.welcome_to_the_jungle_1_night.random_environments = {
 		["big_oil_1_1"] = 3,
 		["big_oil_1_6"] = 2,
@@ -1284,6 +1282,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["big_oil_2_plus"] = 4,
 		["big_oil_2_sunset"] = 3,
 		["big_oil_2_night"] = 2,
+		["big_oil_2_cold_evening"] = 1,
 	}
 	self.shoutout_raid.random_environments = {
 		["meltdown_01"] = 3,
@@ -1303,6 +1302,9 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	}
 	self.wwh.random_environments = {
 		["wwh_cg"] = 1,
+		["wwh_alt"] = 3,
+		["wwh_sun"] = 2,
+		["wwh_evening"] = 1,
 	}
 	self.escape_park.random_environments = {
 		["escape_park_1"] = 3,
@@ -1317,11 +1319,13 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["escape_park_day_4"] = 3,
 	}
 	self.escape_overpass.random_environments = {
+		["escape_overpass_day"] = 2,
+		["escape_overpass_day_2"] = 2,
+	}
+	self.escape_overpass_night.random_environments = {
 		["escape_overpass_1"] = 4,
 		["escape_overpass_2"] = 3,
-		["escape_overpass_day"] = 2,
 	}
-	self.escape_overpass_night.random_environments = self.escape_overpass.random_environments
 	self.escape_cafe_day.random_environments = {
 		["escape_cafe_day_1"] = 1,
 		["escape_cafe_day_2"] = 1,

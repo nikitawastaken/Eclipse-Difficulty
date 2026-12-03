@@ -6,7 +6,7 @@
 			<param key="rotation" value="0" />
 		</sky_orientation>
 		<others>
-			<param key="sky_texture" value="core/environments/skies/sky_1313_cloudy/sky_1313_cloudy"/>
+			<param key="sky_texture" value="core/environments/skies/sky_1530_low_sun_clouds/sky_1530_low_sun_clouds"/>
 			<param key="global_world_overlay_mask_texture" value="units/pd2_dlc_jerry/terrain/jry_terrain_weight_df"/>
 			<param key="underlay" value="core/environments/skies/sky_1530_low_sun_clouds/sky_1530_low_sun_clouds"/>
 			<param key="sun_ray_color_scale" value="0.84626233577728"/>
@@ -25,8 +25,8 @@
 						<param key="fog_far_low_color" value="0.35294118523598 0.39215689897537 0.45490199327469"/>
 						<param key="ambient_falloff_scale" value="1"/>
 						<param key="sky_bottom_color_scale" value="0.30000001192093"/>
-						<param key="ambient_color_scale" value="0.20000000298023"/>
-						<param key="ambient_color" value="0.80000007152557 0.80000007152557 0.80000007152557"/>
+						<param key="ambient_color_scale" value="0.40000000596046"/>
+						<param key="ambient_color" value="0.56470590829849 0.69411766529083 0.80000007152557"/>
 						<param key="fog_max_range" value="50000"/>
 						<param key="bloom_threshold" value="0.55000001192093"/>
 						<param key="sky_top_color_scale" value="0.34299999475479"/>

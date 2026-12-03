@@ -1305,6 +1305,10 @@ function PlayerStandard:_get_interaction_speed()
 		dt = dt * morale_boost_bonus.move_speed_bonus
 	end
 
+	if managers.player:has_activate_temporary_upgrade("temporary", "alarm_interaction_speed_multiplier") then
+		dt = dt * managers.player:temporary_upgrade_value("temporary", "alarm_interaction_speed_multiplier", 1)
+	end
+
 	return dt
 end
 
@@ -1971,4 +1975,86 @@ function PlayerStandard:_get_unit_intimidation_action(
 	local prime_target = self:_get_interaction_target(char_table, my_head_pos, cam_fwd, secondary)
 
 	return self:_get_intimidation_action(prime_target, char_table, intimidation_amount, primary_only, detect_only, secondary)
+end
+
+function PlayerStandard:_check_action_interact(t, input)
+	local keyboard = self._controller.TYPE == "pc" or managers.controller:get_default_wrapper_type() == "pc"
+	local pressed, released, holding
+
+	if self._interact_expire_t and not self._use_item_expire_t then
+		pressed, released, holding = self:_check_tap_to_interact_inputs(t, input.btn_interact_press, input.btn_interact_release, input.btn_interact_state)
+	else
+		pressed, released, holding = input.btn_interact_press, input.btn_interact_release, input.btn_interact_state
+	end
+
+	local new_action, timer, interact_object
+
+	if pressed then
+		if _G.IS_VR then
+			self._interact_hand = input.btn_interact_left_press and PlayerHand.LEFT or PlayerHand.RIGHT
+		end
+
+		if not self:_action_interact_forbidden() then
+			new_action, timer, interact_object = self._interaction:interact(self._unit, input.data, self._interact_hand)
+
+			if new_action then
+				self:_play_interact_redirect(t, input)
+			end
+
+			if timer then
+				new_action = true
+
+				-- free camera rotation while interacting upgrade
+				if not managers.player:has_category_upgrade("player", "free_camera_rotate") then
+					self._ext_camera:camera_unit():base():set_limits(80, 50)
+				end
+				self:_start_action_interact(t, input, timer, interact_object)
+				self:_chk_tap_to_interact_enable(t, timer, interact_object)
+			end
+
+			if not new_action then
+				self._start_intimidate = true
+				self._start_intimidate_t = t
+			end
+		end
+	end
+
+	local secondary_delay = tweak_data.team_ai.stop_action.delay
+	local force_secondary_intimidate = false
+
+	if not new_action and keyboard and input.btn_interact_secondary_press then
+		force_secondary_intimidate = true
+	end
+
+	if released then
+		if _G.IS_VR then
+			local release_hand = input.btn_interact_left_release and PlayerHand.LEFT or PlayerHand.RIGHT
+
+			released = release_hand == self._interact_hand
+		end
+
+		if released then
+			if self._start_intimidate and not self:_action_interact_forbidden() then
+				if t < self._start_intimidate_t + secondary_delay then
+					self:_start_action_intimidate(t)
+
+					self._start_intimidate = false
+				end
+			else
+				self:_interupt_action_interact()
+			end
+		end
+	end
+
+	if
+		(self._start_intimidate or force_secondary_intimidate)
+		and not self:_action_interact_forbidden()
+		and (not keyboard and t > self._start_intimidate_t + secondary_delay or force_secondary_intimidate)
+	then
+		self:_start_action_intimidate(t, true)
+
+		self._start_intimidate = false
+	end
+
+	return new_action
 end

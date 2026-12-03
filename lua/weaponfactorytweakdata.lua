@@ -1078,7 +1078,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 	self.parts.wpn_fps_snp_m95_barrel_long.custom_stats = {
 		ammo_pickup_max_mul = 0,
 		ammo_pickup_min_mul = 0,
-		ammo_bag_consumption_mul = 2,
+		ammo_bag_consumption_mul = 1.75,
 		ammo_max_mul = 2 / 3,
 		movement_speed = 0.8,
 		forbid_start_out_ammo = true,

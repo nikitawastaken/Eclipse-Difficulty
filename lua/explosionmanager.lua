@@ -14,6 +14,7 @@ Hooks:OverrideFunction(ExplosionManager, "_damage_characters", function(self, de
 	local curve_pow = params.curve_pow
 	local verify_callback = params.verify_callback
 	local ignite_character = params.ignite_character
+	local tank_shield_damage_multiplier = params.tank_shield_damage_multiplier or 1
 	damage_func_name = damage_func_name or "damage_explosion"
 	local counts = {
 		cops = {
@@ -61,6 +62,7 @@ Hooks:OverrideFunction(ExplosionManager, "_damage_characters", function(self, de
 						ray = hit_dir,
 					},
 					ignite_character = ignite_character,
+					tank_shield_damage_multiplier = tank_shield_damage_multiplier,
 				}
 
 				if damage > 0 then

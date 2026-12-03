@@ -8,6 +8,9 @@ Hooks:PostHook(BlackMarketTweakData, "_init_projectiles", "eclipse__init_project
 		v.time_cheat = nil
 	end
 
+	-- Fix broken locked UI icon for Viper grenade
+	self.projectiles.poison_gas_grenade.locks = nil
+
 	-- Set projectile amounts
 	self.projectiles.frag.max_amount = 3
 	self.projectiles.frag_com.max_amount = 3

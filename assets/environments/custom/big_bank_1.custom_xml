@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="units/world/architecture/suburbia/textures/sky_df"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/default/default"/>
-			<param key="sun_ray_color_scale" value="3"/>
+			<param key="sun_ray_color_scale" value="2.5999999046326"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="1 1 1"/>
 			<param key="global_texture" value="core/textures/skydome_cube_test"/>
@@ -28,7 +28,7 @@
 						<param key="ambient_color_scale" value="0.40000000596046"/>
 						<param key="ambient_color" value="0.39215689897537 0.44313728809357 0.49411767721176"/>
 						<param key="fog_max_range" value="89327.6953125"/>
-						<param key="bloom_threshold" value="0.25250118970871"/>
+						<param key="bloom_threshold" value="0.5"/>
 						<param key="sky_top_color_scale" value="1"/>
 						<param key="sky_top_color" value="0.10980392992496 0.12156863510609 0.17254902422428"/>
 						<param key="fog_min_range" value="5509.16796875"/>
@@ -55,9 +55,9 @@
 			<bloom_combine_post_processor>
 				<bloom_combine>
 					<bloom_lense>
-						<param key="lense_intensity" value="0.60049957036972"/>
-						<param key="bloom_blur_size" value="4"/>
-						<param key="bloom_intensity" value="0.40000000596046"/>
+						<param key="lense_intensity" value="0.25"/>
+						<param key="bloom_blur_size" value="2.4125592708588"/>
+						<param key="bloom_intensity" value="0.60000002384186"/>
 					</bloom_lense>
 				</bloom_combine>
 			</bloom_combine_post_processor>

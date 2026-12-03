@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="units/world/architecture/suburbia/textures/sky_df"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_1008_cloudy/sky_1008_cloudy"/>
-			<param key="sun_ray_color_scale" value="10"/>
+			<param key="sun_ray_color_scale" value="5"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="1 0.8705883026123 0.39215689897537"/>
 			<param key="global_texture" value="environments/cubemaps/cubemap_midday_lcm"/>

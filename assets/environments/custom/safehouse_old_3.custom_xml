@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="core/environments/skies/default/default"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="core/environments/skies/sky_0902_overcast_dark/sky_0902_overcast_dark"/>
-			<param key="sun_ray_color_scale" value="8"/>
+			<param key="sun_ray_color_scale" value="4"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="1 0.8666667342186 0.42352944612503"/>
 			<param key="global_texture" value="environments/cubemaps/cubemap_midday_hcm"/>
@@ -24,12 +24,12 @@
 						<param key="effect_light_scale" value="1"/>
 						<param key="fog_far_low_color" value="0.80392163991928 0.89411771297455 1"/>
 						<param key="ambient_falloff_scale" value="0.64999997615814"/>
-						<param key="sky_bottom_color_scale" value="4"/>
-						<param key="ambient_color_scale" value="0.20000000298023"/>
+						<param key="sky_bottom_color_scale" value="3"/>
+						<param key="ambient_color_scale" value="0.30000001192093"/>
 						<param key="ambient_color" value="0.1803921610117 0.32156863808632 0.4078431725502"/>
 						<param key="fog_max_range" value="150446.640625"/>
-						<param key="bloom_threshold" value="0.38214766979218"/>
-						<param key="sky_top_color_scale" value="3"/>
+						<param key="bloom_threshold" value="0.75"/>
+						<param key="sky_top_color_scale" value="2"/>
 						<param key="sky_top_color" value="0.20000001788139 0.38823533058167 0.59607845544815"/>
 						<param key="fog_min_range" value="1108.6037597656"/>
 						<param key="fog_max_density" value="1"/>
@@ -53,7 +53,7 @@
 					<bloom_lense>
 						<param key="lense_intensity" value="0.15044663846493"/>
 						<param key="bloom_blur_size" value="3.3132603168488"/>
-						<param key="bloom_intensity" value="0.40000000596046"/>
+						<param key="bloom_intensity" value="0.25"/>
 					</bloom_lense>
 				</bloom_combine>
 			</bloom_combine_post_processor>

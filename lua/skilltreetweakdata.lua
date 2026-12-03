@@ -266,7 +266,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 
 	-- Ghost Wiring
 	self.skills.jack_of_all_trades[1].upgrades = { "player_drill_alert", "player_silent_drill" }
-	self.skills.jack_of_all_trades[2].upgrades = { "player_tape_loop_duration_1", "player_tape_loop_duration_2" }
+	self.skills.jack_of_all_trades[2].upgrades = { "player_drill_melee_hit_restart_chance_1" }
 	self.skills.jack_of_all_trades.icon_xy = { 1, 7 }
 	self.skills.jack_of_all_trades.name_id = "menu_ghost_wiring"
 	self.skills.jack_of_all_trades.desc_id = "menu_ghost_wiring_desc"
@@ -296,8 +296,12 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 	self.skills.hardware_expert.icon_xy = { 7, 9 }
 
 	-- Arms Cache
-	self.skills.drill_expert[1].upgrades = { "grenade_case_amount_increase", "grenade_crate_amount_increase" }
-	self.skills.drill_expert[2].upgrades = { "grenade_case_quantity", "grenade_crate_quantity" }
+	self.skills.drill_expert[1].upgrades = {
+		"grenade_case_amount_increase", --[["grenade_crate_amount_increase"]]
+	}
+	self.skills.drill_expert[2].upgrades = {
+		"grenade_case_quantity", --[["grenade_crate_quantity"]]
+	}
 	self.skills.drill_expert.name_id = "menu_arms_cache"
 	self.skills.drill_expert.desc_id = "menu_arms_cache_desc"
 	self.skills.drill_expert.icon_xy = { 0, 7 }
@@ -310,8 +314,8 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 	self.skills.more_fire_power.icon_xy = { 9, 9 }
 
 	-- Powder Keg
-	self.skills.kick_starter[1].upgrades = { "weapon_explosive_range_multiplier" }
-	self.skills.kick_starter[2].upgrades = { "weapon_explosive_curve_multiplier" }
+	self.skills.kick_starter[1].upgrades = { "weapon_explosive_range_multiplier", "weapon_explosive_curve_multiplier" }
+	self.skills.kick_starter[2].upgrades = { "weapon_explosive_tank_shield_damage_multiplier" }
 	self.skills.kick_starter.name_id = "menu_powder_keg"
 	self.skills.kick_starter.desc_id = "menu_powder_keg_desc"
 	self.skills.kick_starter.icon_xy = { 9, 7 }
@@ -568,12 +572,12 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 	self.skills.steroids.name_id = "menu_pumping_iron"
 	self.skills.steroids.desc_id = "menu_pumping_iron_desc"
 
-	-- Counter Strike
+	-- Shock and Awe
 	self.skills.drop_soap[1].upgrades = { "player_shield_knock" }
 	self.skills.drop_soap[2].upgrades = { "cooldown_melee_dozer_knock" }
 	self.skills.drop_soap.icon_xy = { 4, 8 }
-	self.skills.drop_soap.name_id = "menu_counter_strike"
-	self.skills.drop_soap.desc_id = "menu_counter_strike_desc"
+	self.skills.drop_soap.name_id = "menu_shock_and_awe"
+	self.skills.drop_soap.desc_id = "menu_shock_and_awe_desc"
 
 	-- Berserker
 	self.skills.wolverine[1].upgrades = { "player_berserker_hit_stacking", "player_berserker_melee_damage_addend" }
@@ -780,10 +784,10 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 	self.specializations[6][9].upgrades = { "player_bv_no_armor_suppression", "player_passive_loot_drop_multiplier" }
 	self.specializations[6][9].icon_xy = { 0, 9 }
 
-	-- tactician (ex-burglar)
+	-- tactician
 	self.specializations[7][1].upgrades = { "second_deployable_1" }
 	self.specializations[7][1].icon_xy = { 5, 8 }
-	self.specializations[7][3].upgrades = { "player_drill_speed_multiplier1", "player_drill_speed_multiplier2", "player_drill_melee_hit_restart_chance_1" }
+	self.specializations[7][3].upgrades = { "player_drill_speed_multiplier1", "player_drill_speed_multiplier2" }
 	self.specializations[7][3].icon_xy = { 3, 8 }
 	self.specializations[7][5].upgrades = { "player_near_teammate_damage_multiplier" }
 	self.specializations[7][5].icon_xy = { 2, 8 }
@@ -962,9 +966,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			cost = 300,
 			desc_id = "menu_deckall_2_desc",
 			name_id = "menu_deckall_2",
-			upgrades = {
-				"player_regain_throwable_from_ammo_1",
-			},
+			upgrades = {},
 			icon_xy = {
 				0,
 				8,
@@ -987,12 +989,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			cost = 600,
 			desc_id = "menu_deckall_4_desc",
 			name_id = "menu_deckall_4",
-			upgrades = {
-				"player_passive_suspicion_bonus",
-				"player_buy_bodybags_asset",
-				"player_additional_assets",
-				"player_buy_spotter_asset",
-			},
+			upgrades = {},
 			icon_xy = {
 				3,
 				0,
@@ -1015,9 +1012,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			cost = 1600,
 			desc_id = "menu_deckall_6_desc",
 			name_id = "menu_deckall_6",
-			upgrades = {
-				"armor_kit",
-			},
+			upgrades = {},
 			icon_xy = {
 				5,
 				0,
@@ -1040,9 +1035,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			cost = 3200,
 			desc_id = "menu_deckall_8_desc",
 			name_id = "menu_deckall_8",
-			upgrades = {
-				"passive_doctor_bag_interaction_speed_multiplier",
-			},
+			upgrades = {},
 			icon_xy = {
 				7,
 				0,
@@ -1070,6 +1063,123 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 
 	self.specializations[23] = wildcard_perkdeck
 
+	local burglar_perkdeck = {
+		{
+			cost = 200,
+			desc_id = "menu_deck_burglar_1_desc",
+			short_id = "menu_deck_burglar_1_short",
+			name_id = "menu_deck_burglar_1",
+			upgrades = {
+				"player_corpse_dispose_speed_multiplier",
+			},
+			icon_xy = {
+				7,
+				3,
+			},
+		},
+		{
+			cost = 300,
+			desc_id = "menu_deckall_2_desc",
+			name_id = "menu_deckall_2",
+			upgrades = {},
+			icon_xy = {
+				0,
+				8,
+			},
+		},
+		{
+			cost = 400,
+			desc_id = "menu_deck_burglar_3_desc",
+			short_id = "menu_deck_burglar_3_short",
+			name_id = "menu_deck_burglar_3",
+			upgrades = {
+				"player_alarm_pager_speed_multiplier",
+			},
+			icon_xy = {
+				7,
+				3,
+			},
+		},
+		{
+			cost = 600,
+			desc_id = "menu_deckall_4_desc",
+			name_id = "menu_deckall_4",
+			upgrades = {},
+			icon_xy = {
+				3,
+				0,
+			},
+		},
+		{
+			cost = 1000,
+			desc_id = "menu_deck_burglar_5_desc",
+			short_id = "menu_deck_burglar_5_short",
+			name_id = "menu_deck_burglar_5",
+			upgrades = {
+				"player_corpse_dispose_amount_2",
+				"player_extra_corpse_dispose_amount",
+			},
+			icon_xy = {
+				7,
+				3,
+			},
+		},
+		{
+			cost = 1600,
+			desc_id = "menu_deckall_6_desc",
+			name_id = "menu_deckall_6",
+			upgrades = {},
+			icon_xy = {
+				5,
+				0,
+			},
+		},
+		{
+			cost = 2400,
+			desc_id = "menu_deck_burglar_7_desc",
+			short_id = "menu_deck_burglar_7_short",
+			name_id = "menu_deck_burglar_7",
+			upgrades = {
+				"player_free_camera_rotate",
+			},
+			icon_xy = {
+				7,
+				3,
+			},
+		},
+		{
+			cost = 3200,
+			desc_id = "menu_deckall_8_desc",
+			name_id = "menu_deckall_8",
+			upgrades = {},
+			icon_xy = {
+				7,
+				0,
+			},
+		},
+		{
+			cost = 4000,
+			desc_id = "menu_deck_burglar_9_desc",
+			short_id = "menu_deck_burglar_9_short",
+			name_id = "menu_deck_burglar_9",
+			upgrades = {
+				"player_passive_loot_drop_multiplier",
+				"player_tape_loop_duration_1",
+				"player_tape_loop_duration_2",
+			},
+			icon_xy = {
+				7,
+				3,
+			},
+		},
+		name_id = "menu_st_spec_24",
+		desc_id = "menu_st_spec_24_desc",
+		dlc = "character_pack_clover",
+		category = "special",
+	}
+
+	table.insert(self.specializations, burglar_perkdeck)
+
 	-- Generic changes to all perk decks
 	for _, perkdeck in pairs(self.specializations) do
 		-- card cost
@@ -1084,22 +1194,23 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 		perkdeck[9].cost = 1500
 
 		-- wildcard upgrades
-		perkdeck[2].upgrades = { "player_regain_throwable_from_ammo_1" }
+		perkdeck[2].upgrades = { "player_counter_strike_melee" }
 		perkdeck[2].texture_bundle_folder = "eclipse"
-		perkdeck[2].icon_xy = { 0, 8 }
-		perkdeck[4].upgrades = { "player_passive_suspicion_bonus", "player_buy_bodybags_asset", "player_additional_assets", "player_buy_spotter_asset" }
+		perkdeck[2].icon_xy = { 5, 0 }
+		perkdeck[4].upgrades = { "player_buy_bodybags_asset", "player_additional_assets", "player_buy_spotter_asset" }
 		perkdeck[4].texture_bundle_folder = "eclipse"
-		perkdeck[6].upgrades = { "armor_kit" }
+		perkdeck[6].upgrades = { "player_regain_throwable_from_ammo_1" }
 		perkdeck[6].texture_bundle_folder = "eclipse"
-		perkdeck[8].upgrades = { "passive_doctor_bag_interaction_speed_multiplier" } -- get rid of the 5% damage buff it's stupid anyways
+		perkdeck[6].icon_xy = { 0, 8 }
+		perkdeck[8].upgrades = { "temporary_alarm_movement_speed_multiplier", "temporary_alarm_interaction_speed_multiplier" }
 		perkdeck[8].texture_bundle_folder = "eclipse"
 	end
 
 	-- Buncha default upgrade fuckery
 	table.insert(self.default_upgrades, "temporary_double_drop_damage_multiplier")
 	table.insert(self.default_upgrades, "sentry_gun_rot_speed_multiplier")
-	table.insert(self.default_upgrades, "passive_player_xp_multiplier")
 	table.insert(self.default_upgrades, "player_first_aid_health_regen")
+	table.insert(self.default_upgrades, "player_passive_suspicion_bonus")
 	table.insert(self.default_upgrades, "temporary_first_aid_movement_speed_multiplier")
 	table.insert(self.default_upgrades, "bodybags_bag_quantity")
 	table.insert(self.default_upgrades, "grenade_case")
@@ -1111,10 +1222,10 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 	--	table.insert(self.default_upgrades, "saw_enemy_slicer") -- prev saw massacre
 	table.insert(self.default_upgrades, "saw_ignore_shields_1") -- prev saw massacre
 	--	table.insert(self.default_upgrades, "saw_panic_when_kill_1") -- prev saw massacre
-	table.insert(self.default_upgrades, "player_corpse_dispose_amount_2")
-	table.insert(self.default_upgrades, "player_extra_corpse_dispose_amount")
 	table.insert(self.default_upgrades, "ecm_jammer_affects_pagers")
 	table.insert(self.default_upgrades, "ecm_jammer_can_open_sec_doors")
+	table.insert(self.default_upgrades, "player_sec_camera_highlight_mask_off")
+	table.insert(self.default_upgrades, "player_special_enemy_highlight_mask_off")
 	table.insert(self.default_upgrades, "temporary_damage_reduction_from_crewmate") -- armorer iron curtain card
 	table.delete(self.default_upgrades, "player_fall_damage_multiplier")
 	table.delete(self.default_upgrades, "player_fall_health_damage_multiplier")
