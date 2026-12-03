@@ -131,6 +131,7 @@
 				<post :hook_id="crimespreemanager"/>
 				<post :hook_id="navigationmanager"/>
 				<post :hook_id="weaponfactorymanager"/>
+				<post :hook_id="perpetualeventmanager"/>
 			</group>
 
 			<group :hook_id="player_actions/skills/">
