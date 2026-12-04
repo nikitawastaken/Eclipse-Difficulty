@@ -262,6 +262,6 @@
 	"menu_deck_burglar_7_desc": "You can freely rotate your view while interacting with something.",
 	"menu_deck_burglar_7_short": "You can freely rotate your view while interacting with something.",
 	"menu_deck_burglar_9": "Camera Loop",
-	"menu_deck_burglar_9_desc": "You gain the ability to disable ##$multiperk## camera from detecting you and your crew.\n\nEffect lasts for ##$multiperk## seconds.\n\nDeck Completion Bonus: Your chance of getting a higher quality item during a Payday is increased by ##10%##.",
+	"menu_deck_burglar_9_desc": "You gain the ability to disable ##$multiperk## camera from detecting you and your crew.\n\nEffect lasts for ##$multiperk2## seconds.\n\nDeck Completion Bonus: Your chance of getting a higher quality item during a Payday is increased by ##10%##.",
 	"menu_deck_burglar_9_short": "You gain the ability to disable ##$multiperk## camera from detecting you and your crew."
 }

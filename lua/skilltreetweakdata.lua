@@ -1072,9 +1072,10 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			upgrades = {
 				"player_corpse_dispose_speed_multiplier",
 			},
+			texture_bundle_folder = "eclipse",
 			icon_xy = {
-				7,
 				3,
+				10,
 			},
 		},
 		{
@@ -1095,9 +1096,10 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			upgrades = {
 				"player_alarm_pager_speed_multiplier",
 			},
+			texture_bundle_folder = "eclipse",
 			icon_xy = {
-				7,
-				3,
+				4,
+				10,
 			},
 		},
 		{
@@ -1119,9 +1121,10 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 				"player_corpse_dispose_amount_2",
 				"player_extra_corpse_dispose_amount",
 			},
+			texture_bundle_folder = "eclipse",
 			icon_xy = {
-				7,
-				3,
+				5,
+				10,
 			},
 		},
 		{
@@ -1142,9 +1145,10 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 			upgrades = {
 				"player_free_camera_rotate",
 			},
+			texture_bundle_folder = "eclipse",
 			icon_xy = {
-				7,
-				3,
+				6,
+				10,
 			},
 		},
 		{
@@ -1167,9 +1171,10 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 				"player_tape_loop_duration_1",
 				"player_tape_loop_duration_2",
 			},
+			texture_bundle_folder = "eclipse",
 			icon_xy = {
 				7,
-				3,
+				10,
 			},
 		},
 		name_id = "menu_st_spec_24",
