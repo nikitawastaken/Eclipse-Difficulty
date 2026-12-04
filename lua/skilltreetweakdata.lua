@@ -267,7 +267,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 	-- Ghost Wiring
 	self.skills.jack_of_all_trades[1].upgrades = { "player_drill_alert", "player_silent_drill" }
 	self.skills.jack_of_all_trades[2].upgrades = { "player_drill_melee_hit_restart_chance_1" }
-	self.skills.jack_of_all_trades.icon_xy = { 1, 7 }
+	self.skills.jack_of_all_trades.icon_xy = { 9, 8 }
 	self.skills.jack_of_all_trades.name_id = "menu_ghost_wiring"
 	self.skills.jack_of_all_trades.desc_id = "menu_ghost_wiring_desc"
 
