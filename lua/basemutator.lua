@@ -1122,22 +1122,6 @@ function MutatorTaser:options_fill()
 	end
 end
 
--- No Auto-Reload --
-MutatorManualReload = MutatorManualReload or class(BaseMutator)
-MutatorManualReload._type = "MutatorManualReload"
-MutatorManualReload.name_id = "mutator_manualreload"
-MutatorManualReload.desc_id = "mutator_manualreload_desc"
-MutatorManualReload.categories = { "gameplay" }
-
-MutatorManualReload.icon_coords = {
-	0,
-	0,
-}
-
-function MutatorManualReload:setup(data)
-	--	tweak_data.weapon.weapon_settings.no_autoreload = true
-end
-
 -- Jerome Mode
 MutatorJerome = MutatorJerome or class(BaseMutator)
 MutatorJerome._type = "MutatorJerome"
@@ -1154,4 +1138,116 @@ function MutatorJerome:modify_value(id, value)
 		return true
 	end
 	return value
+end
+
+-- Faction Swapper
+MutatorFactionSwapper = MutatorFactionSwapper or class(BaseMutator)
+MutatorFactionSwapper._type = "MutatorFactionSwapper"
+MutatorFactionSwapper.name_id = "mutator_factionswapper"
+MutatorFactionSwapper.desc_id = "mutator_factionswapper_desc"
+MutatorFactionSwapper.has_options = true
+MutatorFactionSwapper.categories = { "enemies" }
+MutatorFactionSwapper.loaded_faction_package = nil
+
+function MutatorFactionSwapper:register_values(mutator_manager)
+	self:register_value("faction_replace", "america", "fr")
+end
+
+function MutatorFactionSwapper:setup(data)
+	local level_id = Eclipse.utils.level_id()
+	
+	local faction_name = self:get_faction_override()
+	local faction_package = Eclipse.utils.get_faction_package_path(faction_name)
+	if tweak_data.levels[level_id] then
+		if tweak_data.levels[level_id].ai_group_type and tweak_data.levels[level_id].ai_group_type ~= faction_name then
+			if self.loaded_faction_package then
+				self:unload_faction_package(self.loaded_faction_package)
+			end
+			
+			self:load_faction_package(faction_package)
+			
+			self.loaded_faction_package = faction_package
+			
+			tweak_data.levels[level_id].ai_group_type = faction_name		
+			tweak_data.character["_init_region_" .. tostring(faction_name)](tweak_data.character)
+		end
+	end
+end
+
+function MutatorFactionSwapper:unload_faction_package(package)
+	if PackageManager:loaded(package) then
+		PackageManager:unload(package)
+		Eclipse:log_console("Unloaded package " .. package)
+	end
+end
+
+function MutatorFactionSwapper:load_faction_package(package)
+	if PackageManager:package_exists(package) and not PackageManager:loaded(package) then
+		PackageManager:load(package)
+		Eclipse:log_console("Loaded package " .. package)
+	end
+end
+
+function MutatorFactionSwapper:name(lobby_data)
+	local name = MutatorFactionSwapper.super.name(self)
+
+	if self:_mutate_name("faction_replace") then
+		return string.format("%s - %s", name, managers.localization:text("menu_mutator_factionswapper_" .. tostring(self:value("faction_replace"))))
+	else
+		return name
+	end
+end
+
+function MutatorFactionSwapper:get_faction_override()
+	return self:value("faction_replace")
+end
+
+function MutatorFactionSwapper:setup_options_gui(node)
+	local params = {
+		name = "factionswapper_faction_multiple_choice",
+		callback = "_update_mutator_value",
+		text_id = "menu_mutator_factionswapper",
+		update_callback = callback(self, self, "_update_faction"),
+		filter = true,
+	}
+	local data_node = {
+		{
+			value = "america",
+			text_id = "menu_mutator_factionswapper_america",
+			_meta = "option"
+		},
+		{
+			value = "russia",
+			text_id = "menu_mutator_factionswapper_russia",
+			_meta = "option"
+		},
+		{
+			value = "zombie",
+			text_id = "menu_mutator_factionswapper_zombie",
+			_meta = "option"
+		},
+		{
+			value = "murkywater",
+			text_id = "menu_mutator_factionswapper_murkywater",
+			_meta = "option"
+		},
+		{
+			value = "federales",
+			text_id = "menu_mutator_factionswapper_federales",
+			_meta = "option"
+		},
+		type = "MenuItemMultiChoice"
+	}
+	local new_item = node:create_item(data_node, params)
+
+	new_item:set_value(self:get_faction_override())
+	node:add_item(new_item)
+
+	self._node = node
+
+	return new_item
+end
+
+function MutatorFactionSwapper:_update_faction(item)
+	self:set_value("faction_replace", item:value())
 end

@@ -49,10 +49,17 @@
 	"menu_mutator_taser_camera_limit_toggle": "Limit camera movement",
 	"menu_mutator_taser_full_stun_toggle": "Full stun",
 
-	"mutator_manualreload": "Rated R for Reload",
-	"mutator_manualreload_desc": "Trying to shoot while empty no longer starts a reload.",
-
 	"mutator_jerome": "Jerome Rush",
 	"mutator_jerome_desc": "Jerome is everywhere.",
 	"mutator_jerome_longdesc": "Jerome is everywhere."
+	
+	"mutator_factionswapper": "Faction Swapper",
+	"mutator_factionswapper_desc": "Choose which enemy faction will spawn.",
+	"mutator_factionswapper_longdesc": "Choose which enemy faction will spawn.",
+	"menu_mutator_factionswapper": "Selected faction",
+	"menu_mutator_factionswapper_america": "American Police",
+	"menu_mutator_factionswapper_russia": "Russian Mercenaries",
+	"menu_mutator_factionswapper_zombie": "Zombies",
+	"menu_mutator_factionswapper_murkywater": "Murkywater",
+	"menu_mutator_factionswapper_federales": "Federales",
 }

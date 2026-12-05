@@ -738,4 +738,10 @@ function M.get_random_table_value_float(value)
 	return tonumber(value) or math.rand(value[1], value[2])
 end
 
+function M.get_faction_package_path(faction_name)
+	return "packages/custom/faction_" .. faction_name
+end
+
 return M
+
+

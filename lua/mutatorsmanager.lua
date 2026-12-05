@@ -24,7 +24,7 @@ Hooks:OverrideFunction(MutatorsManager, "init", function(self)
 		MutatorTearGas:new(self),
 		MutatorTaser:new(self),
 		MutatorJerome:new(self),
-		--MutatorManualReload:new(self),
+		MutatorFactionSwapper:new(self),
 	}
 	self._active_mutators = {}
 	local activate = Global.mutators and Global.mutators.active_on_load
