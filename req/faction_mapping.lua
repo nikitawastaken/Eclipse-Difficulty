@@ -76,6 +76,9 @@ local M = {
 	},
 	["russia"] = {
 		["CS"] = {
+			security_1 = "units/pd2_dlc_mad/characters/ene_akan_security_1/ene_akan_security_1",
+			security_2 = "units/pd2_dlc_mad/characters/ene_akan_security_2/ene_akan_security_2",
+			security_3 = "units/pd2_dlc_mad/characters/ene_akan_security_3/ene_akan_security_3",
 			cop_1 = "units/pd2_dlc_mad/characters/ene_akan_cs_cop_c45/ene_akan_cs_cop_c45",
 			cop_2 = "units/pd2_dlc_mad/characters/ene_akan_cs_cop_raging_bull/ene_akan_cs_cop_raging_bull",
 			cop_3 = "units/pd2_dlc_mad/characters/ene_akan_cs_cop_akmsu_smg/ene_akan_cs_cop_akmsu_smg",
@@ -111,6 +114,9 @@ local M = {
 			cloaker = "units/pd2_dlc_mad/characters/ene_akan_fbi_spooc_asval_smg/ene_akan_fbi_spooc_asval_smg",
 		},
 		["FBI"] = {
+			security_1 = "units/pd2_dlc_mad/characters/ene_akan_security_1/ene_akan_security_1",
+			security_2 = "units/pd2_dlc_mad/characters/ene_akan_security_2/ene_akan_security_2",
+			security_3 = "units/pd2_dlc_mad/characters/ene_akan_security_3/ene_akan_security_3",
 			cop_1 = "units/pd2_dlc_mad/characters/ene_akan_cs_cop_c45/ene_akan_cs_cop_c45",
 			cop_2 = "units/pd2_dlc_mad/characters/ene_akan_cs_cop_raging_bull/ene_akan_cs_cop_raging_bull",
 			cop_3 = "units/pd2_dlc_mad/characters/ene_akan_cs_cop_akmsu_smg/ene_akan_cs_cop_akmsu_smg",
@@ -146,6 +152,9 @@ local M = {
 			cloaker = "units/pd2_dlc_mad/characters/ene_akan_fbi_spooc_asval_smg/ene_akan_fbi_spooc_asval_smg",
 		},
 		["Elite"] = {
+			security_1 = "units/pd2_dlc_mad/characters/ene_akan_security_1/ene_akan_security_1",
+			security_2 = "units/pd2_dlc_mad/characters/ene_akan_security_2/ene_akan_security_2",
+			security_3 = "units/pd2_dlc_mad/characters/ene_akan_security_3/ene_akan_security_3",
 			cop_1 = "units/pd2_dlc_mad/characters/ene_akan_cs_cop_c45/ene_akan_cs_cop_c45",
 			cop_2 = "units/pd2_dlc_mad/characters/ene_akan_cs_cop_raging_bull/ene_akan_cs_cop_raging_bull",
 			cop_3 = "units/pd2_dlc_mad/characters/ene_akan_cs_cop_akmsu_smg/ene_akan_cs_cop_akmsu_smg",

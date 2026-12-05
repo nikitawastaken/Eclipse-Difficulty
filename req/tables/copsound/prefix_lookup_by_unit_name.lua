@@ -312,6 +312,10 @@ local prefix_lookup_for_humans = {
 		func = function(self, nr_variations)
 			return "r" .. nr_variations .. "n_"
 		end,
+		-- Akan Guards
+		"units/pd2_dlc_mad/characters/ene_akan_security_1/ene_akan_security_1",
+		"units/pd2_dlc_mad/characters/ene_akan_security_2/ene_akan_security_2",
+		"units/pd2_dlc_mad/characters/ene_akan_security_3/ene_akan_security_3",
 		-- Akan Street Cops
 		"units/pd2_dlc_mad/characters/ene_akan_cs_cop_c45/ene_akan_cs_cop_c45",
 		"units/pd2_dlc_mad/characters/ene_akan_cs_cop_raging_bull/ene_akan_cs_cop_raging_bull",

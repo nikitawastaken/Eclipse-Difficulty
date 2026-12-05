@@ -2035,6 +2035,9 @@ function CharacterTweakData:character_map(...)
 
 	safe_add(char_map.drm, "ene_bulldozer_medic_classic")
 
+	safe_add(char_map.mad, "ene_akan_security_1")
+	safe_add(char_map.mad, "ene_akan_security_2")
+	safe_add(char_map.mad, "ene_akan_security_3")
 	safe_add(char_map.mad, "ene_akan_cs_cop_c45")
 	safe_add(char_map.mad, "ene_akan_cs_cop_raging_bull")
 	safe_add(char_map.mad, "ene_akan_fbi_agent_c45")

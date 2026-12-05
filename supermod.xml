@@ -2514,6 +2514,7 @@
 				<file :name="mad_police_df.texture" />
 				<file :name="mad_police_nm.texture" />
 
+				<file :name="mad_security_df.texture" />			
 				<file :name="mad_fbi_df.texture" />
 
 				<file :name="mad_swat_body_df.texture" />
@@ -2725,6 +2726,9 @@
 				<file :name="ene_akan_cs_cop_c45_husk.unit" />
 
 				<group :name="vars/">
+					<file :name="ene_akan_security_1.material_config" />
+					<file :name="ene_akan_security_1_contour.material_config" />
+					
 					<file :name="ene_akan_fbi_agent_c45.material_config" />
 					<file :name="ene_akan_fbi_agent_c45_contour.material_config" />
 				</group>
@@ -2755,6 +2759,21 @@
 				<file :name="ene_akan_cs_cop_r870_husk.unit" />
 			</group>
 
+			<group :name="ene_akan_security_1/">
+				<file :name="ene_akan_security_1.unit" />
+				<file :name="ene_akan_security_1_husk.unit" />
+			</group>
+
+			<group :name="ene_akan_security_2/">
+				<file :name="ene_akan_security_2.unit" />
+				<file :name="ene_akan_security_2_husk.unit" />
+			</group>
+
+			<group :name="ene_akan_security_3/">
+				<file :name="ene_akan_security_3.unit" />
+				<file :name="ene_akan_security_3_husk.unit" />
+			</group>
+			
 			<group :name="ene_akan_fbi_agent_c45/">
 				<file :name="ene_akan_fbi_agent_c45.unit" />
 				<file :name="ene_akan_fbi_agent_c45_husk.unit" />
