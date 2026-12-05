@@ -5,6 +5,7 @@
 
 	<dependencies>
 		<depends_on bnk="soundbanks/regular_vox" />
+		<depends_on bnk="soundbanks/npc_mexican_mercenaries" />
 		<depends_on bnk="soundbanks/sfx_hos" />
 		<depends_on unit="units/pd2_dlc_usm2/weapons/wpn_npc_deagle/wpn_npc_deagle"/>
 		<depends_on unit="units/payday2/weapons/wpn_npc_aa12/wpn_npc_aa12" />
