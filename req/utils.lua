@@ -743,5 +743,3 @@ function M.get_faction_package_path(faction_name)
 end
 
 return M
-
-

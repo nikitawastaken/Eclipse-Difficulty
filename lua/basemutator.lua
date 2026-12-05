@@ -1155,7 +1155,7 @@ end
 
 function MutatorFactionSwapper:setup(data)
 	local level_id = Eclipse.utils.level_id()
-	
+
 	local faction_name = self:get_faction_override()
 	local faction_package = Eclipse.utils.get_faction_package_path(faction_name)
 	if tweak_data.levels[level_id] then
@@ -1163,12 +1163,12 @@ function MutatorFactionSwapper:setup(data)
 			if self.loaded_faction_package then
 				self:unload_faction_package(self.loaded_faction_package)
 			end
-			
+
 			self:load_faction_package(faction_package)
-			
+
 			self.loaded_faction_package = faction_package
-			
-			tweak_data.levels[level_id].ai_group_type = faction_name		
+
+			tweak_data.levels[level_id].ai_group_type = faction_name
 			tweak_data.character["_init_region_" .. tostring(faction_name)](tweak_data.character)
 		end
 	end
@@ -1214,29 +1214,29 @@ function MutatorFactionSwapper:setup_options_gui(node)
 		{
 			value = "america",
 			text_id = "menu_mutator_factionswapper_america",
-			_meta = "option"
+			_meta = "option",
 		},
 		{
 			value = "russia",
 			text_id = "menu_mutator_factionswapper_russia",
-			_meta = "option"
+			_meta = "option",
 		},
 		{
 			value = "zombie",
 			text_id = "menu_mutator_factionswapper_zombie",
-			_meta = "option"
+			_meta = "option",
 		},
 		{
 			value = "murkywater",
 			text_id = "menu_mutator_factionswapper_murkywater",
-			_meta = "option"
+			_meta = "option",
 		},
 		{
 			value = "federales",
 			text_id = "menu_mutator_factionswapper_federales",
-			_meta = "option"
+			_meta = "option",
 		},
-		type = "MenuItemMultiChoice"
+		type = "MenuItemMultiChoice",
 	}
 	local new_item = node:create_item(data_node, params)
 
