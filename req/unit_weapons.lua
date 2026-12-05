@@ -130,6 +130,9 @@ local M = {
 	[("units/pd2_dlc_des/characters/ene_murkywater_no_light_not_security/ene_murkywater_no_light_not_security"):key()] = { ump = 3, scar_murky = 2, benelli = 1 },
 	[("units/pd2_dlc_des/characters/ene_murkywater_not_security_1/ene_murkywater_not_security_1"):key()] = { ump = 3, scar_murky = 2, benelli = 1 },
 	[("units/pd2_dlc_des/characters/ene_murkywater_not_security_2/ene_murkywater_not_security_2"):key()] = { ump = 3, scar_murky = 2, benelli = 1 },
+	-- AKAN Guards
+	[("units/pd2_dlc_mad/characters/ene_akan_security_1/ene_akan_security_1"):key()] = { pmm = 3, vityaz = 1 },
+	[("units/pd2_dlc_mad/characters/ene_akan_security_2/ene_akan_security_2"):key()] = { pmm = 3, vityaz = 1 },
 	--Bosses
 	--the Commissar has now rpk instead of m249
 	[("units/payday2/characters/ene_gang_mobster_boss/ene_gang_mobster_boss"):key()] = "rpk_lmg",
