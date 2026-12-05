@@ -1148,6 +1148,10 @@ MutatorFactionSwapper.desc_id = "mutator_factionswapper_desc"
 MutatorFactionSwapper.has_options = true
 MutatorFactionSwapper.categories = { "enemies" }
 MutatorFactionSwapper.loaded_faction_package = nil
+MutatorFactionSwapper.icon_coords = {
+	6,
+	2,
+}
 
 function MutatorFactionSwapper:register_values(mutator_manager)
 	self:register_value("faction_replace", "america", "fr")
