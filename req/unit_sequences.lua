@@ -334,7 +334,7 @@ local M = {
 	["units/pd2_dlc_mad/characters/ene_akan_security_1/ene_akan_security_1"] = { name = "security_1", head = head_sequences.security },
 	["units/pd2_dlc_mad/characters/ene_akan_security_2/ene_akan_security_2"] = { name = "security_2", head = head_sequences.security },
 	["units/pd2_dlc_mad/characters/ene_akan_security_3/ene_akan_security_3"] = { name = "security_3", head = head_sequences.security },
-	
+
 	["units/pd2_dlc_mad/characters/ene_akan_cs_cop_c45/ene_akan_cs_cop_c45"] = { name = "cop_1", head = head_sequences.security },
 	["units/pd2_dlc_mad/characters/ene_akan_cs_cop_ak47_ass/ene_akan_cs_cop_ak47_ass"] = { name = "cop_1", head = head_sequences.security }, -- unused
 	["units/pd2_dlc_mad/characters/ene_akan_cs_cop_asval_smg/ene_akan_cs_cop_asval_smg"] = { name = "cop_1", head = head_sequences.security }, -- unused
