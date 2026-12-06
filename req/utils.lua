@@ -160,7 +160,7 @@ end
 function M.clean_level_id(end_patterns)
 	local level_id = M.level_id()
 	if level_id then
-		end_patterns = end_patterns or { "_night$", "_day$", "_skip1$", "_skip2$", "_new$" }
+		end_patterns = end_patterns or { "_night$", "_day$", "_skip1$", "_skip2$", "_new$", "_xmn$" }
 		for _, end_pattern in pairs(end_patterns) do
 			level_id = string.gsub(level_id, end_pattern, "")
 		end

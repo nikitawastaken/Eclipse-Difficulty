@@ -767,7 +767,7 @@ function MoneyTweakData:init(tweak_data)
 		self.bag_values.default = 20200
 		self.bag_values.gold = 56375
 	end
-	if job_id == "firestarter" or job_id == "mex" or job_id == "pex" or job_id == "fex" then
+	if job_id == "firestarter" or job_id == "mex" or job_id == "pex" or job_id == "fex" or job_id == "fex_xmn" then
 		self.bag_values.money = 32250
 		self.bag_values.coke = 24200
 		self.bag_values.gold = 76375

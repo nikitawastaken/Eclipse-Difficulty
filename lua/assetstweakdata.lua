@@ -25,6 +25,7 @@ Hooks:PostHook(AssetsTweakData, "_init_risk_assets", "eclipse_init_risk_assets",
 		-- Mexico
 		"bex",
 		"fex",
+		"fex_xmn",
 		"pex",
 		-- Zombies
 		"hvh",
@@ -50,6 +51,7 @@ Hooks:PostHook(AssetsTweakData, "_init_risk_assets", "eclipse_init_risk_assets",
 	local federales_heists = {
 		"bex",
 		"fex",
+		"fex_xmn",
 		"pex",
 	}
 

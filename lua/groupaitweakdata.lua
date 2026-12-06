@@ -3060,6 +3060,7 @@ GroupAITweakData.fbi_heists = table.list_to_set({
 	"alex_2",
 	"alex_3",
 	"hox_2",
+	"hox_2_xmn",
 	"hox_3",
 	"man",
 })

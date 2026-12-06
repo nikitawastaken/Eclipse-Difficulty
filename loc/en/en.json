@@ -331,5 +331,9 @@
 	"menu_victory_retry_stage_offshore_restart": "$CONTINUE; Retry Stage($OFFSHORE; offshore)",
 	"failed_disconnected_continue_offshore_restart": "$CONTINUE; Return to menu(Not enough offshore)",
 
-	"hud_int_hold_take_pardons": "Press $BTN_INTERACT to take the pardon"
+	"hud_int_hold_take_pardons": "Press $BTN_INTERACT to take the pardon",
+
+	"heist_hox_xmn": "Hoxton Breakout (Xmas)",
+	"heist_tag_xmn": "Breakin' Feds (Xmas)",
+	"heist_fex_xmn": "Buluc's Mansion (Xmas)"
 }

@@ -19,6 +19,7 @@ local is_gangster_allowed_to_call = table.list_to_set({
 	"mex",
 	"mex_cooking",
 	"fex",
+	"fex_xmn",
 	"chas",
 	"sand",
 	"chca",

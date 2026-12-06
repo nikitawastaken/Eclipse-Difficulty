@@ -19,7 +19,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 			end
 		end
 	end
-
+	
 	-- Add flashlights to more heists
 	self.welcome_to_the_jungle_1_night.flashlights_on = true
 	self.framing_frame_1.flashlights_on = true
@@ -653,86 +653,6 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		"levels/narratives/h_alex_must_die/stage_1/world_sounds",
 		"levels/narratives/dentist/mia/stage2/world_sounds",
 	}
-
-	if not no_outfits then
-		if expanded_outfits or vanilla_outfits then -- Vanilla setting, the same as vanilla, also on for the Expanded setting
-			self.glace.player_style = "raincoat"
-			self.dah.player_style = "sneak_suit"
-			self.wwh.player_style = "winter_suit"
-			self.sah.player_style = "tux"
-			self.bph.player_style = "sneak_suit"
-			self.vit.player_style = "murky_suit"
-			self.pal.player_style = "poolrepair"
-			self.dinner.player_style = "slaughterhouse"
-		end
-
-		if expanded_outfits then -- Expanded setting, fitting default outfits for more heists
-			-- Tactical BDU
-			self.firestarter_1.player_style = "sneak_suit"
-			self.firestarter_2.player_style = "sneak_suit"
-			self.framing_frame_1.player_style = "sneak_suit"
-			self.framing_frame_2.player_style = "sneak_suit"
-			self.framing_frame_3.player_style = "sneak_suit"
-			self.election_day_1.player_style = "sneak_suit"
-			self.election_day_2.player_style = "sneak_suit"
-			self.gallery.player_style = "sneak_suit"
-			self.kosugi.player_style = "sneak_suit"
-			self.tag.player_style = "sneak_suit"
-			self.dark.player_style = "sneak_suit"
-			self.mus.player_style = "sneak_suit"
-			self.hox_3.player_style = "sneak_suit"
-			self.bph.player_style = "sneak_suit"
-			self.pex.player_style = "sneak_suit"
-			self.sand.player_style = "sneak_suit"
-			self.corp.player_style = "sneak_suit"
-			self.skm_mus.player_style = "sneak_suit"
-
-			-- Winter Camo Parka
-			self.mad.player_style = "winter_suit"
-
-			-- Tuxedo
-			self.kenaz.player_style = "tux"
-			self.fish.player_style = "tux"
-			self.sah.player_style = "tux"
-			self.chca.player_style = "tux"
-			self.fex.player_style = "tux"
-			self.skm_cas.player_style = "tux"
-
-			-- Murkywater Uniform
-			self.pbr2.player_style = "murky_suit"
-			self.vit.player_style = "murky_suit"
-
-			-- Legacy Tactical
-			self.arm_for.player_style = "slaughterhouse"
-			self.alex_1.player_style = "slaughterhouse"
-			self.alex_2.player_style = "slaughterhouse"
-			self.alex_3.player_style = "slaughterhouse"
-			self.rat.player_style = "slaughterhouse"
-			self.welcome_to_the_jungle_1.player_style = "slaughterhouse"
-			self.welcome_to_the_jungle_1_night.player_style = "slaughterhouse"
-			self.welcome_to_the_jungle_2.player_style = "slaughterhouse"
-			self.watchdogs_1.player_style = "slaughterhouse"
-			self.watchdogs_1_night.player_style = "slaughterhouse"
-			self.watchdogs_2.player_style = "slaughterhouse"
-			self.watchdogs_2_day.player_style = "slaughterhouse"
-			self.mia_1.player_style = "slaughterhouse"
-			self.mia_2.player_style = "slaughterhouse"
-			self.crojob2.player_style = "slaughterhouse"
-			self.crojob3.player_style = "slaughterhouse"
-			self.crojob3_night.player_style = "slaughterhouse"
-			self.shoutout_raid.player_style = "slaughterhouse"
-			self.man.player_style = "slaughterhouse"
-			self.spa.player_style = "slaughterhouse"
-			self.pbr.player_style = "slaughterhouse"
-			self.des.player_style = "slaughterhouse"
-			self.mex.player_style = "slaughterhouse"
-			self.mex_cooking.player_style = "slaughterhouse"
-			self.ranc.player_style = "slaughterhouse"
-			self.trai.player_style = "slaughterhouse"
-			self.deep.player_style = "slaughterhouse"
-			self.skm_watchdogs_stage2.player_style = "slaughterhouse"
-		end
-	end
 
 	-- Add custom packages
 	local function add_package(level_tweak, package)
@@ -1376,4 +1296,111 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["vit_cg"] = 3,
 		["vit_dawn"] = 1,
 	}
+
+	-- Turn festive Hoxton Breakout, Breakin' Feds and Buluc's Mansion into separate levels
+	self.hox_1_xmn = deep_clone(self.hox_1)
+	self.hox_1_xmn.world_name = "narratives/dentist/hox/stage_1_xmn"
+	self.hox_1_xmn.load_screen = "guis/dlcs/xmn/textures/loading/job_hox_1_xmn_df"
+	self.hox_1_xmn.is_christmas_heist = true
+	table.insert(self._level_index, "hox_1_xmn")
+
+	self.hox_2_xmn = deep_clone(self.hox_2)
+	self.hox_2_xmn.world_name = "narratives/dentist/hox/stage_2_xmn"
+	self.hox_2_xmn.load_screen = "guis/dlcs/xmn/textures/loading/job_hox_2_xmn_df"
+	self.hox_2_xmn.is_christmas_heist = true
+	table.insert(self._level_index, "hox_2_xmn")
+
+	self.tag_xmn = deep_clone(self.tag)
+	self.tag_xmn.world_name = "narratives/locke/tag_xmn"
+	self.tag_xmn.load_screen = "guis/dlcs/xmn/textures/loading/job_tag_xmn_df"
+	self.tag_xmn.is_christmas_heist = true
+	table.insert(self._level_index, "tag_xmn")
+
+	self.fex_xmn = deep_clone(self.fex)
+	self.fex_xmn.world_name = "narratives/vlad/fex_xmas"
+	self.fex_xmn.load_screen = "guis/dlcs/fex/textures/loading/job_fex_01_df"
+	self.fex_xmn.is_christmas_heist = true
+	table.insert(self._level_index, "fex_xmn")
+
+	if not no_outfits then
+		if expanded_outfits or vanilla_outfits then -- Vanilla setting, the same as Vanilla, also on for the Expanded setting
+			self.glace.player_style = "raincoat"
+			self.dah.player_style = "sneak_suit"
+			self.wwh.player_style = "winter_suit"
+			self.sah.player_style = "tux"
+			self.bph.player_style = "sneak_suit"
+			self.vit.player_style = "murky_suit"
+			self.pal.player_style = "poolrepair"
+			self.dinner.player_style = "slaughterhouse"
+		end
+
+		if expanded_outfits then -- Expanded setting, fitting default outfits for more heists
+			-- Tactical BDU
+			self.firestarter_1.player_style = "sneak_suit"
+			self.firestarter_2.player_style = "sneak_suit"
+			self.framing_frame_1.player_style = "sneak_suit"
+			self.framing_frame_2.player_style = "sneak_suit"
+			self.framing_frame_3.player_style = "sneak_suit"
+			self.election_day_1.player_style = "sneak_suit"
+			self.election_day_2.player_style = "sneak_suit"
+			self.gallery.player_style = "sneak_suit"
+			self.kosugi.player_style = "sneak_suit"
+			self.tag.player_style = "sneak_suit"
+			self.tag_xmn.player_style = "sneak_suit"
+			self.dark.player_style = "sneak_suit"
+			self.mus.player_style = "sneak_suit"
+			self.hox_3.player_style = "sneak_suit"
+			self.bph.player_style = "sneak_suit"
+			self.pex.player_style = "sneak_suit"
+			self.sand.player_style = "sneak_suit"
+			self.corp.player_style = "sneak_suit"
+			self.skm_mus.player_style = "sneak_suit"
+
+			-- Winter Camo Parka
+			self.mad.player_style = "winter_suit"
+
+			-- Tuxedo
+			self.kenaz.player_style = "tux"
+			self.fish.player_style = "tux"
+			self.sah.player_style = "tux"
+			self.chca.player_style = "tux"
+			self.fex.player_style = "tux"
+			self.fex_xmn.player_style = "tux"
+			self.skm_cas.player_style = "tux"
+
+			-- Murkywater Uniform
+			self.pbr2.player_style = "murky_suit"
+			self.vit.player_style = "murky_suit"
+
+			-- Legacy Tactical
+			self.arm_for.player_style = "slaughterhouse"
+			self.alex_1.player_style = "slaughterhouse"
+			self.alex_2.player_style = "slaughterhouse"
+			self.alex_3.player_style = "slaughterhouse"
+			self.rat.player_style = "slaughterhouse"
+			self.welcome_to_the_jungle_1.player_style = "slaughterhouse"
+			self.welcome_to_the_jungle_1_night.player_style = "slaughterhouse"
+			self.welcome_to_the_jungle_2.player_style = "slaughterhouse"
+			self.watchdogs_1.player_style = "slaughterhouse"
+			self.watchdogs_1_night.player_style = "slaughterhouse"
+			self.watchdogs_2.player_style = "slaughterhouse"
+			self.watchdogs_2_day.player_style = "slaughterhouse"
+			self.mia_1.player_style = "slaughterhouse"
+			self.mia_2.player_style = "slaughterhouse"
+			self.crojob2.player_style = "slaughterhouse"
+			self.crojob3.player_style = "slaughterhouse"
+			self.crojob3_night.player_style = "slaughterhouse"
+			self.shoutout_raid.player_style = "slaughterhouse"
+			self.man.player_style = "slaughterhouse"
+			self.spa.player_style = "slaughterhouse"
+			self.pbr.player_style = "slaughterhouse"
+			self.des.player_style = "slaughterhouse"
+			self.mex.player_style = "slaughterhouse"
+			self.mex_cooking.player_style = "slaughterhouse"
+			self.ranc.player_style = "slaughterhouse"
+			self.trai.player_style = "slaughterhouse"
+			self.deep.player_style = "slaughterhouse"
+			self.skm_watchdogs_stage2.player_style = "slaughterhouse"
+		end
+	end
 end)
