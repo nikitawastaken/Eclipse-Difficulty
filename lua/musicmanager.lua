@@ -2,7 +2,7 @@
 MusicManager.festive_narrative_track_map = {
 	["heist_hox_xmn1"] = "track_66",
 	["heist_hox_xmn2"] = "track_67",
-	["heist_tag_xmn"] = "music_xmn",	
+	["heist_tag_xmn"] = "music_xmn",
 	["heist_fex_xmn"] = "track_71",
 }
 

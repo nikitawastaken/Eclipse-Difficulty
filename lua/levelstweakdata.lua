@@ -19,7 +19,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 			end
 		end
 	end
-	
+
 	-- Add flashlights to more heists
 	self.welcome_to_the_jungle_1_night.flashlights_on = true
 	self.framing_frame_1.flashlights_on = true

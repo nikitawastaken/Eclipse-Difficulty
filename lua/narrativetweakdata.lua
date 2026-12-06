@@ -181,7 +181,7 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 		id = "chill_combat",
 	}
 	self.jobs.chill_combat.marker_dot_color = nil
-				
+
 	-- If you want money, you stay and get additional loot- otherwise all you get is mainly XP
 	-- These are base values only, the rest is handled by difficulty_multiplier_payout for now (moneytweakdata)
 	self.jobs.jewelry_store.payout = { 2000 }
@@ -405,7 +405,7 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 
 	-- Add festive Hoxton Breakout, Breakin' Feds and Buluc's Mansion to the contract broker during the event
 	self.xmn_spawn_chance_mul = 0.5
- 
+
 	-- Add a hidden new contact for the event reskins
 	self.contacts.events_xmn = deep_clone(self.contacts.events)
 	self.contacts.events_xmn.hidden = true
@@ -413,10 +413,10 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	-- Hoxton Breakout
 	self.stages.hox_1_xmn = deep_clone(self.stages.hox_1)
 	self.stages.hox_1_xmn.level_id = "hox_1_xmn"
-	
+
 	self.stages.hox_2_xmn = deep_clone(self.stages.hox_2)
 	self.stages.hox_2_xmn.level_id = "hox_2_xmn"
-	
+
 	self.jobs.hox_xmn = deep_clone(self.jobs.hox)
 	self.jobs.hox_xmn.name_id = "heist_hox_xmn"
 	self.jobs.hox_xmn.contact = "events_xmn"
@@ -430,7 +430,7 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	-- Breakin' Feds
 	self.stages.tag_xmn = deep_clone(self.stages.tag)
 	self.stages.tag_xmn.level_id = "tag_xmn"
-		
+
 	self.jobs.tag_xmn = deep_clone(self.jobs.tag)
 	self.jobs.tag_xmn.name_id = "heist_tag_xmn"
 	self.jobs.tag_xmn.contact = "events_xmn"
@@ -439,7 +439,7 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	}
 	self.jobs.tag_xmn.spawn_chance_multiplier = 0
 	table.insert(self._jobs_index, "tag_xmn")
-	
+
 	-- Buluc's Mansion
 	self.stages.fex_xmn = deep_clone(self.stages.fex)
 	self.stages.fex_xmn.level_id = "fex_xmn"
@@ -452,7 +452,7 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	}
 	self.jobs.fex_xmn.spawn_chance_multiplier = 0
 	table.insert(self._jobs_index, "fex_xmn")
-	
+
 	for k, v in pairs(self.jobs) do
 		local heist_preset = self.heist_jc_presets[k]
 
