@@ -41,6 +41,15 @@ local prefix_lookup_for_humans = {
 		"units/pd2_dlc_rvd/characters/ene_la_cop_2_fat/ene_la_cop_2_fat",
 		"units/pd2_dlc_rvd/characters/ene_la_cop_3_fat/ene_la_cop_3_fat",
 		"units/pd2_dlc_rvd/characters/ene_la_cop_4_fat/ene_la_cop_4_fat",
+		-- NYPD Street Cops
+		"units/payday2/characters/ene_nyc_cop_1/ene_nyc_cop_1",
+		"units/payday2/characters/ene_nyc_cop_2/ene_nyc_cop_2",
+		"units/payday2/characters/ene_nyc_cop_3/ene_nyc_cop_3",
+		"units/payday2/characters/ene_nyc_cop_4/ene_nyc_cop_4",
+		"units/payday2/characters/ene_nyc_cop_fat_1/ene_nyc_cop_fat_1",
+		"units/payday2/characters/ene_nyc_cop_fat_2/ene_nyc_cop_fat_2",
+		"units/payday2/characters/ene_nyc_cop_fat_3/ene_nyc_cop_fat_3",
+		"units/payday2/characters/ene_nyc_cop_fat_4/ene_nyc_cop_fat_4",
 		-- SF Street Cops
 		"units/pd2_dlc_chas/characters/ene_male_chas_police_01/ene_male_chas_police_01",
 		"units/pd2_dlc_chas/characters/ene_male_chas_police_02/ene_male_chas_police_02",
@@ -257,9 +266,21 @@ local prefix_lookup_for_humans = {
 		func = function(self, nr_variations)
 			return "fl1n_"
 		end,
-		-- US Street Cops
+		-- DC Street Cops
 		"units/payday2/characters/ene_cop_female_1/ene_cop_female_1",
 		"units/payday2/characters/ene_cop_female_2/ene_cop_female_2",
+		-- LA Street Cops
+		"units/pd2_dlc_rvd/characters/ene_la_cop_female_1/ene_la_cop_female_1",
+		"units/pd2_dlc_rvd/characters/ene_la_cop_female_2/ene_la_cop_female_2",
+		-- NYPD Street Cops
+		"units/payday2/characters/ene_nyc_cop_female_1/ene_nyc_cop_female_1",
+		"units/payday2/characters/ene_nyc_cop_female_2/ene_nyc_cop_female_2",
+		-- SF Street Cops
+		"units/pd2_dlc_chas/characters/ene_female_chas_police_01/ene_female_chas_police_01",
+		"units/pd2_dlc_chas/characters/ene_female_chas_police_02/ene_female_chas_police_02",
+		-- Texas Rangers
+		"units/pd2_dlc_ranc/characters/ene_female_ranc_ranger_01/ene_female_ranc_ranger_01",
+		"units/pd2_dlc_ranc/characters/ene_female_ranc_ranger_02/ene_female_ranc_ranger_02",
 		-- Overkill MC Biker
 		"units/pd2_dlc_born/characters/ene_biker_female_1/ene_biker_female_1",
 		"units/pd2_dlc_born/characters/ene_biker_female_2/ene_biker_female_2",
