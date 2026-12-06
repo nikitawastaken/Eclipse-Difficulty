@@ -850,7 +850,7 @@ function PlayerManager:skill_dodge_chance(...)
 		end
 
 		if is_in_smoke or self:is_lingering_shadow_active() then
-			dodge = dodge + (self._current_smoke_screen:new_dodge_bonus() and self:upgrade_value("player", "smoke_screen_dodge_add", 0) or 0)
+			dodge = dodge + (self._current_smoke_screen and self._current_smoke_screen:new_dodge_bonus() and self:upgrade_value("player", "smoke_screen_dodge_add", 0) or 0)
 		end
 	end
 
@@ -872,7 +872,7 @@ function PlayerManager:body_armor_regen_multiplier(...)
 		end
 
 		if is_in_smoke or self:is_lingering_shadow_active() then
-			armor_regen = armor_regen * (self._current_smoke_screen:armor_bonus() and self:upgrade_value("player", "smoke_screen_armor_regen_mul", 1) or 1)
+			armor_regen = armor_regen * (self._current_smoke_screen and self._current_smoke_screen:armor_bonus() and self:upgrade_value("player", "smoke_screen_armor_regen_mul", 1) or 1)
 		end
 	end
 
