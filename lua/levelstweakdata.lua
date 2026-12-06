@@ -1079,8 +1079,17 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["hox_1_2"] = 2,
 		["default"] = 1,
 	}
+	self.hox_1_xmn.random_environments = {
+		["hox_1_xmn_1"] = 2,
+		["hox_1_xmn_2"] = 3,
+		["hox_1_xmn_3"] = 1,
+	}
 	self.hox_2.random_environments = {
 		["hox_2_cg"] = 69,
+	}
+	self.hox_2_xmn.random_environments = {
+		["hox_2_xmn_1"] = 1,
+		["hox_2_xmn_2"] = 2,
 	}
 	self.flat.random_environments = {
 		["flat_1"] = 4,

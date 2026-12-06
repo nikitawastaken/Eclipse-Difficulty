@@ -1,0 +1,73 @@
+<environment>
+	<metadata>
+	</metadata>
+	<data>
+		<sky_orientation>
+			<param key="rotation" value="0" />
+		</sky_orientation>
+		<others>
+			<param key="sky_texture" value=""/>
+			<param key="global_world_overlay_mask_texture" value=""/>
+			<param key="underlay" value="core/environments/skies/sky_1945_sunset/sky_1945_sunset"/>
+			<param key="sun_ray_color_scale" value="0"/>
+			<param key="global_world_overlay_texture" value=""/>
+			<param key="sun_ray_color" value="0.34117648005486 0.4627451300621 1"/>
+			<param key="global_texture" value="environments/cubemaps/cubemap_bridge_01"/>
+		</others>
+		<post_effect>
+			<deferred>
+				<deferred_lighting>
+					<apply_ambient>
+						<param key="ambient_scale" value="0.18000000715256"/>
+						<param key="sky_bottom_color" value="0.14901961386204 0.29411765933037 0.88235300779343"/>
+						<param key="fog_start_color" value="0.59215688705444 0.79607850313187 1"/>
+						<param key="effect_light_scale" value="1"/>
+						<param key="fog_far_low_color" value="0.59215688705444 0.79607850313187 1"/>
+						<param key="ambient_falloff_scale" value="0.39599999785423"/>
+						<param key="sky_bottom_color_scale" value="1"/>
+						<param key="ambient_color_scale" value="0.25"/>
+						<param key="ambient_color" value="0 0.33333334326744 0.61176472902298"/>
+						<param key="fog_max_range" value="10251.223632813"/>
+						<param key="bloom_threshold" value="0.5"/>
+						<param key="sky_top_color_scale" value="0.5"/>
+						<param key="sky_top_color" value="1 0.31764706969261 0"/>
+						<param key="fog_min_range" value="960.34771728516"/>
+						<param key="fog_max_density" value="0.18426634371281"/>
+					</apply_ambient>
+				</deferred_lighting>
+			</deferred>
+			<shadow_processor>
+				<shadow_rendering>
+					<shadow_modifier>
+						<param key="slice3" value="0 1 0"/>
+						<param key="shadow_slice_depths" value="1 1 1"/>
+						<param key="slice0" value="0 1 0"/>
+						<param key="slice1" value="0 1 0"/>
+						<param key="slice2" value="0 1 0"/>
+						<param key="shadow_slice_overlap" value="1 1 1"/>
+					</shadow_modifier>
+				</shadow_rendering>
+			</shadow_processor>
+			<bloom_combine_post_processor>
+				<bloom_combine>
+					<bloom_lense>
+						<param key="lense_intensity" value="0.5"/>
+						<param key="bloom_blur_size" value="4"/>
+						<param key="bloom_intensity" value="1"/>
+					</bloom_lense>
+				</bloom_combine>
+			</bloom_combine_post_processor>
+		</post_effect>
+		<underlay_effect>
+			<sky>
+				<param key="color0" value="0.21568629145622 0.42745101451874 0.73333334922791"/>
+				<param key="color2" value="0.95294123888016 0.54117649793625 0.77647066116333"/>
+				<param key="color2_scale" value="0.85600000619888"/>
+				<param key="color0_scale" value="0.40972897410393"/>
+			</sky>
+		</underlay_effect>
+		<environment_effects>
+			<param key="effects" value=""/>
+		</environment_effects>
+	</data>
+</environment>
