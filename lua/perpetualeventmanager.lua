@@ -12,6 +12,6 @@ function PerpetualEventManager.tweak_christmas_heists(tweak_data)
 	tweak_data.narrative.jobs.tag_xmn.contact = "locke"
 	tweak_data.narrative.jobs.tag_xmn.spawn_chance_multiplier = xmn_spawn_chance_mul
 
-	--	tweak_data.narrative.jobs.fex_xmn.contact = "vlad"
-	--	tweak_data.narrative.jobs.fex_xmn.spawn_chance_multiplier = xmn_spawn_chance_mul
+	tweak_data.narrative.jobs.fex_xmn.contact = "vlad"
+	tweak_data.narrative.jobs.fex_xmn.spawn_chance_multiplier = xmn_spawn_chance_mul
 end

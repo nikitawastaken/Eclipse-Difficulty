@@ -29,4 +29,7 @@ Hooks:PostHook(PrePlanningTweakData, "init", "eclipse_init", function(self)
 	-- Tweak San Martin preplanning costs
 	self.types.bex_car_pull.budget_cost = 8
 	self.types.bag_zipline.budget_cost = is_bex and 4 or self.types.bag_zipline.budget_cost
+	
+	-- Xmas Buluc's Mansion preplanning
+	self.locations.fex_xmn = deep_clone(self.locations.fex)
 end)
