@@ -4,6 +4,8 @@ MusicManager.festive_narrative_track_map = {
 	["heist_hox_xmn2"] = "track_67",
 	["heist_tag_xmn"] = "music_xmn",
 	["heist_fex_xmn"] = "track_71",
+	["heist_arm"] = "track_09",
+	["heist_branchbank_hl"] = "track_05",
 }
 
 Hooks:PostHook(MusicManager, "jukebox_set_defaults", "eclipse_jukebox_set_defaults", function(self)
