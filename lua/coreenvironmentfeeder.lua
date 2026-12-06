@@ -5,7 +5,8 @@ core:import("CoreEngineAccess")
 
 local is_editor = Application:editor()
 local platform_intensity_scale = LightIntensityDB:platform_intensity_scale()
-local sun_intensity_scale = LightIntensityDB:lookup(Idstring("sun"))
+local sun_intensity_scale = 1.75
+local candle_intensity_scale = 0.925
 local no_intensity_scale = 0
 local ids_sun_anim_group = Idstring("d_sun")
 local ids_ref_cam_obj = Idstring("rp_skydome")
@@ -105,48 +106,6 @@ GlobalLightColorScaleFeeder.APPLY_GROUP_ID = GlobalLightColorFeeder.APPLY_GROUP_
 GlobalLightColorScaleFeeder.IS_GLOBAL = GlobalLightColorFeeder.IS_GLOBAL
 GlobalLightColorScaleFeeder.FILTER_CATEGORY = GlobalLightColorFeeder.FILTER_CATEGORY
 GlobalLightColorScaleFeeder.apply = GlobalLightColorFeeder.apply
-CubeMapTextureFeeder = CubeMapTextureFeeder or CoreClass.class(StringFeeder)
-CubeMapTextureFeeder.DATA_PATH_KEY = Idstring("others/global_texture"):key()
-CubeMapTextureFeeder.APPLY_GROUP_ID = Feeder.get_next_id()
-CubeMapTextureFeeder.IS_GLOBAL = true
-CubeMapTextureFeeder.FILTER_CATEGORY = "Cubemap"
-
-function CubeMapTextureFeeder:apply(handler, viewport, scene)
-	managers.global_texture:set_texture("current_global_texture", self._current, "CUBEMAP")
-end
-
-WorldOverlayTextureFeeder = WorldOverlayTextureFeeder or CoreClass.class(StringFeeder)
-WorldOverlayTextureFeeder.DATA_PATH_KEY = Idstring("others/global_world_overlay_texture"):key()
-WorldOverlayTextureFeeder.APPLY_GROUP_ID = Feeder.get_next_id()
-WorldOverlayTextureFeeder.IS_GLOBAL = true
-WorldOverlayTextureFeeder.FILTER_CATEGORY = "GlobalTexture"
-
-function WorldOverlayTextureFeeder:apply(handler, viewport, scene)
-	managers.global_texture:set_texture("current_global_world_overlay_texture", self._current, "texture")
-end
-
-WorldOverlayMaskTextureFeeder = WorldOverlayMaskTextureFeeder or CoreClass.class(StringFeeder)
-WorldOverlayMaskTextureFeeder.DATA_PATH_KEY = Idstring("others/global_world_overlay_mask_texture"):key()
-WorldOverlayMaskTextureFeeder.APPLY_GROUP_ID = Feeder.get_next_id()
-WorldOverlayMaskTextureFeeder.IS_GLOBAL = true
-WorldOverlayMaskTextureFeeder.FILTER_CATEGORY = "GlobalTexture"
-
-function WorldOverlayMaskTextureFeeder:apply(handler, viewport, scene)
-	managers.global_texture:set_texture("current_global_world_overlay_mask_texture", self._current, "texture")
-end
-
-SkyRotationFeeder = SkyRotationFeeder or CoreClass.class(Feeder)
-SkyRotationFeeder.DATA_PATH_KEY = Idstring("sky_orientation/rotation"):key()
-SkyRotationFeeder.APPLY_GROUP_ID = Feeder.get_next_id()
-SkyRotationFeeder.IS_GLOBAL = true
-SkyRotationFeeder.FILTER_CATEGORY = false
-
-function SkyRotationFeeder:apply(handler, viewport, scene)
-	if UnderlayPathFeeder.ref_cam_obj then
-		mrotation.set_yaw_pitch_roll(temp_rotation, -self._current, 0, 0)
-		UnderlayPathFeeder.ref_cam_obj:set_rotation(temp_rotation)
-	end
-end
 
 UnderlaySkyTopColorFeeder = UnderlaySkyTopColorFeeder or CoreClass.class(Vector3Feeder)
 UnderlaySkyTopColorFeeder.DATA_PATH_KEY = Idstring("underlay_effect/sky/color0"):key()
@@ -219,7 +178,7 @@ function PostAmbientColorFeeder:apply(handler, viewport, scene)
 		local color_scale = handler:get_value(PostAmbientColorScaleFeeder.DATA_PATH_KEY) or 1
 
 		mvector3.set(temp_vector3, color)
-		mvector3.multiply(temp_vector3, color_scale)
+		mvector3.multiply(temp_vector3, color_scale * candle_intensity_scale)
 		material:set_variable(ids_ambient_color, temp_vector3)
 	else
 		material:set_variable(ids_ambient_color, zero_vector3)
