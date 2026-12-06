@@ -1159,21 +1159,36 @@ end
 
 function MutatorFactionSwapper:setup(data)
 	local level_id = Eclipse.utils.level_id()
+	local difficulty = Eclipse.utils.difficulty_name()
 
 	local faction_name = self:get_faction_override()
 	local faction_package = Eclipse.utils.get_faction_package_path(faction_name)
+	
 	if tweak_data.levels[level_id] then
 		if tweak_data.levels[level_id].ai_group_type and tweak_data.levels[level_id].ai_group_type ~= faction_name then
+			-- Unloaded the previous faction package
 			if self.loaded_faction_package then
 				self:unload_faction_package(self.loaded_faction_package)
+
+				self.loaded_faction_package = nil
 			end
 
+			-- Load the new faction package
 			self:load_faction_package(faction_package)
 
 			self.loaded_faction_package = faction_package
 
 			tweak_data.levels[level_id].ai_group_type = faction_name
-			tweak_data.character["_init_region_" .. tostring(faction_name)](tweak_data.character)
+
+			-- Re-initiate CharacterTweakData so that prefixes are set correctly
+			tweak_data.character:init(tweak_data)
+
+			-- Run the difficulty function in CharacterTweakData again just in case
+			if difficulty then 
+				local difficulty_function = "_set_" .. difficulty
+				
+				tweak_data.character[difficulty_function](tweak_data.character)
+			end
 		end
 	end
 end
