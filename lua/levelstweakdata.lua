@@ -1311,14 +1311,12 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.hox_1_xmn.world_name = "narratives/dentist/hox/stage_1_xmn"
 	self.hox_1_xmn.load_screen = "guis/dlcs/xmn/textures/loading/job_hox_1_xmn_df"
 	self.hox_1_xmn.is_christmas_heist = true
-	self.hox_1_xmn.random_environments = nil
 	table.insert(self._level_index, "hox_1_xmn")
 
 	self.hox_2_xmn = deep_clone(self.hox_2)
 	self.hox_2_xmn.world_name = "narratives/dentist/hox/stage_2_xmn"
 	self.hox_2_xmn.load_screen = "guis/dlcs/xmn/textures/loading/job_hox_2_xmn_df"
 	self.hox_2_xmn.is_christmas_heist = true
-	self.hox_2_xmn.random_environments = nil
 	table.insert(self._level_index, "hox_2_xmn")
 
 	self.tag_xmn = deep_clone(self.tag)
