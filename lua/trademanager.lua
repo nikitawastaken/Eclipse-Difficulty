@@ -486,7 +486,7 @@ function TradeManager:trade_restore_resources()
 end
 
 ---In the end this becomes very similar to the host one, maybe merge them in the future but not sure
-function TradeManager:client_trade_restore_resources(trades_done, is_recon_over)
+function TradeManager:client_trade_restore_resources(resource_trades_done, is_recon_over)
 	self._trading_hostage = nil
 	self._trade_in_progress = false
 
