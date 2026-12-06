@@ -3576,7 +3576,7 @@ function UpgradesTweakData:init(tweak_data)
 		{ 45, 9 },
 	}
 	self.values.player.emergency_throwable_regen_speed = {
-		{ 1.35, 0.25 },
+		{ 1.5, 0.33 },
 	}
 	self.definitions.player_emergency_throwable_regen_speed = {
 		name_id = "menu_player_emergency_throwable_regen_speed",
@@ -3590,8 +3590,8 @@ function UpgradesTweakData:init(tweak_data)
 
 	self.specialization_descs[19][1].multiperk3 = "16"
 	self.specialization_descs[19][3].multiperk = "50%"
-	self.specialization_descs[19][7].multiperk = "25%"
-	self.specialization_descs[19][7].multiperk2 = "35%"
+	self.specialization_descs[19][7].multiperk = "33%"
+	self.specialization_descs[19][7].multiperk2 = "50%"
 
 	-- Tag Team
 	self.values.player.tag_team_kill_extension = {
@@ -3706,8 +3706,8 @@ function UpgradesTweakData:init(tweak_data)
 	self.specialization_descs[22][1].multiperk4 = "60"
 	self.specialization_descs[22][3].multiperk2 = "60%"
 	self.specialization_descs[22][5].multiperk2 = "3"
-	self.specialization_descs[22][7].multiperk = "25%"
-	self.specialization_descs[22][7].multiperk2 = "35%"
+	self.specialization_descs[22][7].multiperk = "33%"
+	self.specialization_descs[22][7].multiperk2 = "50%"
 	self.specialization_descs[22][9].multiperk = "20%"
 	self.specialization_descs[22][9].multiperk2 = "6"
 
