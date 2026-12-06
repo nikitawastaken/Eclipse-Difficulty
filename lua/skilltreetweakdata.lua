@@ -725,7 +725,7 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 
 	-- crew chief
 	self.specializations[1][1].upgrades = { "team_resource_trading_health", "team_resource_trading_no_downs" }
-	self.specializations[1][3].upgrades = { "player_extra_hostages_chief", "player_civilian_hostage_speed_bonus", "player_passive_intimidate_range_mul" }
+	self.specializations[1][3].upgrades = { "player_extra_hostages_chief", "team_civilian_hostage_speed_bonus", "player_passive_intimidate_range_mul" }
 	self.specializations[1][5].upgrades = { "team_resource_trading_ammo" }
 	self.specializations[1][7].upgrades = { "team_hostage_health_multiplier" }
 	self.specializations[1][7].icon_xy = { 0, 1 }

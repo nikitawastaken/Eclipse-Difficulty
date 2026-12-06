@@ -2738,16 +2738,16 @@ function UpgradesTweakData:init(tweak_data)
 		},
 	}
 	self.values.team.player.resource_trading_health = { { 0.15, 0.2, 0.25 } }
-	self.definitions.player_civilian_hostage_speed_bonus = {
-		category = "feature",
-		name_id = "menu_player_civilian_hostage_speed_bonus",
+	self.definitions.team_civilian_hostage_speed_bonus = {
+		category = "team",
+		name_id = "civilian_hostage_speed_bonus",
 		upgrade = {
 			category = "player",
 			upgrade = "civilian_hostage_speed_bonus",
 			value = 1,
 		},
 	}
-	self.values.player.civilian_hostage_speed_bonus = { 1.5 }
+	self.values.team.player.civilian_hostage_speed_bonus = { 1.5 }
 	self.definitions.player_extra_hostages_chief = {
 		category = "feature",
 		name_id = "menu_player_extra_hostages_chief",
