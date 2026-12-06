@@ -264,12 +264,12 @@ Hooks:PostHook(SkillTreeTweakData, "init", "eclipse_init", function(self, tweak_
 	self.skills.sentry_targeting_package.name_id = "menu_daredevil"
 	self.skills.sentry_targeting_package.desc_id = "menu_daredevil_desc"
 
-	-- Ghost Wiring
+	-- Kickstarter
 	self.skills.jack_of_all_trades[1].upgrades = { "player_drill_alert", "player_silent_drill" }
 	self.skills.jack_of_all_trades[2].upgrades = { "player_drill_melee_hit_restart_chance_1" }
 	self.skills.jack_of_all_trades.icon_xy = { 9, 8 }
-	self.skills.jack_of_all_trades.name_id = "menu_ghost_wiring"
-	self.skills.jack_of_all_trades.desc_id = "menu_ghost_wiring_desc"
+	self.skills.jack_of_all_trades.name_id = "menu_kickstarter"
+	self.skills.jack_of_all_trades.desc_id = "menu_kickstarter_desc"
 
 	-- Portable Saw
 	self.skills.engineering[1].upgrades =

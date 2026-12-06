@@ -1557,7 +1557,7 @@ function UpgradesTweakData:init(tweak_data)
 	self.skill_descs.sentry_targeting_package.multibasic = "25%"
 	self.skill_descs.sentry_targeting_package.multipro = "25%"
 
-	-- Ghost Wiring
+	-- Kickstarter
 	self.silent_drill_min_force_delay = { 45, 45 }
 	self.skill_descs.jack_of_all_trades.multibasic = tostring(self.silent_drill_min_force_delay[2])
 	self.drill_hits_to_restart = 3
