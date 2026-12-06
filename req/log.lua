@@ -19,7 +19,7 @@ M.enabled = {
 }
 M._spam_t = 0
 M._spam_buff = {}
-M._spam_sep = string.rep("*", 50)
+M._spam_sep = string.rep("*", 41)
 M._spam_prev_msg = ""
 M.days_to_save = 3
 

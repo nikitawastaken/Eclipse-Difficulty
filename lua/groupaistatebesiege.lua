@@ -139,7 +139,8 @@ function GroupAIStateBesiege:on_enemy_weapons_hot(is_delayed_callback)
 		assault_delay = assault_delay and (get_random_table_value_float(assault_delay) + 15) or self:_get_difficulty_dependent_value(self._tweak_data.assault.delay)
 		self._task_data.assault.disabled = nil
 		self._task_data.assault.next_dispatch_t = self._t + assault_delay
-		self._task_data.assault.first_response_trades_delay = self._t + assault_delay * 0.5
+		-- Mess with this, 0.5 is just barely too late
+		self._task_data.assault.first_response_trades_delay = self._t + assault_delay * 0.25
 	end
 
 	GroupAIStateBesiege.super.on_enemy_weapons_hot(self, is_delayed_callback)

@@ -742,4 +742,33 @@ function M.get_faction_package_path(faction_name)
 	return "packages/custom/faction_" .. faction_name
 end
 
+-- Monitor a table with a supplied callback function to
+-- track whenever it is accessed or it creates a new value
+M.unique_key = {}
+function M.track_table_access(table, index_callback, new_index_callback)
+	local proxy = {}
+	proxy[M.unique_key] = table
+
+	local proxy_mt = {
+		__index = function(t, k)
+			if index_callback then
+				index_callback(t, k)
+			else
+				Eclipse.log(string.format("Accessed [%s]", tostring(k)))
+			end
+			return t[M.unique_key][k]
+		end,
+		__newindex = function(t, k, v)
+			if new_index_callback then
+				new_index_callback(t, k, v)
+			else
+				Eclipse.log(string.format("Updated [%s]: [%s] -> [%s]", tostring(k), tostring(t[M.unique_key][k]), tostring(v)))
+			end
+			t[M.unique_key][k] = v
+		end,
+	}
+	setmetatable(proxy, proxy_mt)
+	return proxy
+end
+
 return M
