@@ -38,14 +38,14 @@ local us_soldier = {
 	enemy = us_soldiers,
 }
 local specials_list = {
-	[scripted_enemy.taser_1] = get_difficulty_group_specific_value({ 3, 2, 2 }),
-	[scripted_enemy.cloaker] = get_difficulty_group_specific_value({ 0, 2, 2 }),
-	[scripted_enemy.cloaker] = get_difficulty_group_specific_value({ 1, 2, 2 }),
-	[scripted_enemy.elite_sniper] = get_difficulty_group_specific_value({ 0, 0, 1 }),
+	[scripted_enemy.taser_1] = get_difficulty_group_specific_value({ 3, 3, 4 }),
+	[scripted_enemy.cloaker] = get_difficulty_group_specific_value({ 0, 3, 4 }),
+	[scripted_enemy.cloaker] = get_difficulty_group_specific_value({ 1, 3, 4 }),
+	[scripted_enemy.elite_sniper] = get_difficulty_group_specific_value({ 0, 0, 2 }),
 	[scripted_enemy.bulldozer_1] = get_difficulty_group_specific_value({ 0, 1, 0 }), -- no scripted green/blackdozers heli spawns on DW
 	[scripted_enemy.bulldozer_2] = get_difficulty_group_specific_value({ 0, 1, 0 }),
-	[scripted_enemy.elite_bulldozer_1] = get_difficulty_group_specific_value({ 0, 0, 2 }),
-	[scripted_enemy.elite_bulldozer_2] = get_difficulty_group_specific_value({ 0, 0, 2 }),
+	[scripted_enemy.elite_bulldozer_1] = get_difficulty_group_specific_value({ 0, 0, 1 }),
+	[scripted_enemy.elite_bulldozer_2] = get_difficulty_group_specific_value({ 0, 0, 1 }),
 }
 local specials = {
 	enemy = specials_list,
