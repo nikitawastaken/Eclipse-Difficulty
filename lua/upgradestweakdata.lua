@@ -3675,7 +3675,7 @@ function UpgradesTweakData:init(tweak_data)
 	}
 	self.values.player.copr_activate_bonus_health_ratio = { 0.25 }
 	self.values.player.copr_out_of_health_move_slow = { 0.4 }
-	self.values.player.copr_teammate_heal = { 0.2, 0.4 }
+	self.values.player.copr_teammate_heal = { 0.3, 0.6 }
 
 	self.values.temporary.copr_ability_new = deep_clone(self.values.temporary.copr_ability)
 
@@ -3705,11 +3705,11 @@ function UpgradesTweakData:init(tweak_data)
 	self.specialization_descs[22][1].multiperk3 = "6"
 	self.specialization_descs[22][1].multiperk4 = "60"
 	self.specialization_descs[22][3].multiperk2 = "60%"
-	self.specialization_descs[22][5].multiperk2 = "2"
+	self.specialization_descs[22][5].multiperk2 = "3"
 	self.specialization_descs[22][7].multiperk = "25%"
 	self.specialization_descs[22][7].multiperk2 = "35%"
 	self.specialization_descs[22][9].multiperk = "20%"
-	self.specialization_descs[22][9].multiperk2 = "4"
+	self.specialization_descs[22][9].multiperk2 = "6"
 
 	-- Wildcard Perkdeck
 	self.values.player.passive_xp_multiplier = { 1.1, 1.25, 1.45 }
