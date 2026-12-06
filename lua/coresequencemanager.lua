@@ -57,6 +57,7 @@ Hooks:Add("BeardLibPreProcessScriptData", "CreateEnvironment", function(PackMana
 			"core/environments/skies/sky_2003_dusk_blue/sky_2003_dusk_blue",
 			"core/environments/skies/sky_2003_dusk_blue_high_color_scale/sky_2003_dusk_blue_high_color_scale",
 			"core/environments/skies/sky_279_dusk/sky_279_dusk",
+			"core/environments/skies/sky_277_dusk/sky_277_dusk",
 			"core/environments/skies/sky_v2_030_sun_low/sky_v2_030_sun_low",
 			"core/environments/skies/sky_cloudy_blue/sky_cloudy_blue",
 			"units/pd2_dlc_rvd/environments/sky_rvd_la_afternoon/sky_rvd_la_afternoon",
