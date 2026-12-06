@@ -1330,7 +1330,10 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.fex_xmn.world_name = "narratives/vlad/fex_xmas"
 	self.fex_xmn.load_screen = "guis/dlcs/fex/textures/loading/job_fex_01_df"
 	self.fex_xmn.is_christmas_heist = true
-	self.fex_xmn.random_environments = nil
+	self.fex_xmn.random_environments = {
+		["fex_1_xmn"] = 1,
+		["fex_2_xmn"] = 1,
+	}
 	table.insert(self._level_index, "fex_xmn")
 
 	if not no_outfits then
