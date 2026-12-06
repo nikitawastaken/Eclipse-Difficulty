@@ -1270,3 +1270,15 @@ end
 function MutatorFactionSwapper:_update_faction(item)
 	self:set_value("faction_replace", item:value())
 end
+
+function MutatorFactionSwapper:reset_to_default()
+	self:clear_values()
+
+	if self._node then
+		local toggle = self._node:item("factionswapper_faction_multiple_choice")
+
+		if toggle then
+			toggle:set_value(self:get_faction_override())
+		end
+	end
+end
