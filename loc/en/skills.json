@@ -26,7 +26,7 @@
 	"menu_stable_shot": "Stable Shot",
 	"menu_stable_shot_desc": "BASIC: ##$basic##\nYour weapons gain ##$multibasic## accuracy.\n\nACE: ##$pro##\nYour aimpunch is reduced by ##$multipro## while aiming down sights.",
 	"menu_rifleman": "Rifleman",
-	"menu_rifleman_desc": "BASIC: ##$basic##\nThe time it takes for your aim to recenter after the last shot is reduced by ##$multibasic##.\n\nACE: ##$pro##\nThe time it takes for your weapon's accuracy to recover after the last shot in single fire mode is reduced by ##$multipro##.",
+	"menu_rifleman_desc": "BASIC: ##$basic##\nThe time it takes for your aim to recenter after the last shot is reduced by ##$multibasic##.\n\nACE: ##$pro##\nThe time it takes for your weapon's accuracy to recover after the last shot in single fire mode passes ##$multipro## faster.",
 	"menu_marksman": "Marksman",
 	"menu_marksman_desc": "BASIC: ##$basic##\nYour weapon spread is reduced by ##$multibasic## while standing still.\n\nACE: ##$pro##\nYour weapon recoil is reduced by ##$multipro## while aiming down sights.",
 	"menu_ammo_efficiency": "Ammo Efficiency",
