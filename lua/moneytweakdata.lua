@@ -748,7 +748,7 @@ function MoneyTweakData:init(tweak_data)
 		self.small_loot.diamondheist_big_diamond = 25000
 	end
 	if job_id == "red2" or job_id == "kenaz" or job_id == "chca" then
-		self.bag_values.money = 32600
+		self.bag_values.money = 52600
 		self.bag_values.gold = 75000
 		self.small_loot.gen_atm = (money_mul * 42000)
 		self.small_loot.money_bundle = (money_mul * 8250)
