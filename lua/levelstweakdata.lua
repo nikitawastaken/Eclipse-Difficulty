@@ -2,24 +2,8 @@ local vanilla_outfits = Eclipse.settings.player_styles == 1
 local vanilla_outfits = Eclipse.settings.player_styles == 1
 local expanded_outfits = Eclipse.settings.player_styles == 2
 local no_outfits = Eclipse.settings.player_styles == 3
-local disable_christmas = Eclipse.settings.disable_christmas
 
 Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
-	for _, level in pairs(self) do
-		if level.world_name then
-			level.player_style = nil
-
-			if not level.env_params then
-				level.env_params = {}
-			end
-
-			-- Add an option to disable year-round Christmas decorations
-			if disable_christmas and level.is_christmas_heist then
-				level.is_christmas_heist = false
-			end
-		end
-	end
-
 	-- Add flashlights to more heists
 	self.welcome_to_the_jungle_1_night.flashlights_on = true
 	self.framing_frame_1.flashlights_on = true
@@ -1335,6 +1319,16 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["fex_2_xmn"] = 1,
 	}
 	table.insert(self._level_index, "fex_xmn")
+
+	for _, level_data in pairs(self) do
+		if level_data.world_name then
+			level_data.player_style = nil
+
+			if not level_data.env_params then
+				level_data.env_params = {}
+			end
+		end
+	end
 
 	if not no_outfits then
 		if expanded_outfits or vanilla_outfits then -- Vanilla setting, the same as Vanilla, also on for the Expanded setting

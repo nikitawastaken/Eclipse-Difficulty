@@ -4,6 +4,7 @@ Day = os.date("%d")
 local mat_vars = Eclipse:require("unit_material_vars")
 local mat_var_paths = table.list_to_set(mat_vars)
 local weighted_selector = Eclipse.utils.weighted_selector
+local disable_christmas = Eclipse.settings.disable_christmas
 
 -- Handle material swaps
 for path in pairs(mat_var_paths) do
@@ -257,6 +258,16 @@ Hooks:PostHook(CopBase, "pre_destroy", "melee_unload", function(self)
 		managers.dyn_resource:unload(IDS_UNIT, self._melee_weapon_data.unit_name, managers.dyn_resource.DYN_RESOURCES_PACKAGE)
 	end
 end)
+
+-- Add an option to disable enemy Santa hats and jingle bells
+local _chk_spawn_gear_original = CopBase._chk_spawn_gear
+function CopBase:_chk_spawn_gear()
+	if disable_christmas then
+		return
+	end
+	
+	return _chk_spawn_gear_original(self)
+end
 
 function CopBase:set_cloaker_goggles_on(state)
 	if not self:has_tag("spooc") then

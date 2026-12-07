@@ -1,3 +1,5 @@
+local disable_christmas = Eclipse.settings.disable_christmas
+
 -- Allow Cloakers to dodge while charging
 local _upd_sprint_original = ActionSpooc._upd_sprint
 function ActionSpooc:_upd_sprint(t, ...)
@@ -95,8 +97,13 @@ function ActionSpooc:on_exit()
 	end
 end
 
+-- Add an option to disable enemy Santa hats and jingle bells
 -- Make sure Cloaker charge noise is disabled on Death Wish regardless of the Christmas event being active
 function ActionSpooc:_use_christmas_sounds()
+	if disable_christmas then
+		return false
+	end
+	
 	if not self._unit:base():char_tweak().use_spooc_attack_sound then
 		return false
 	end
