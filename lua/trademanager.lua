@@ -245,13 +245,17 @@ end
 
 -- For some reason this just gets called on tradeable civs between control and anticipation
 -- Maybe it's vanilla trading behavior that has a weird naming convention idfk
-local old_clbk_hostage_destroyed = TradeManager.clbk_hostage_destroyed
+-- Monitor the behavior of this to be certain it's ok
 function TradeManager:clbk_hostage_destroyed(hostage_unit)
-	if hostage_unit and alive(hostage_unit) then
+	if not self._hostage_to_trade or not self._hostage_to_trade.destroyed_clbk_key then
 		return
 	end
 
-	old_clbk_hostage_destroyed(self, hostage_unit)
+	self._hostage_to_trade.destroyed_clbk_key = nil
+
+if not hostage_unit or not alive(hostage_unit) then
+		self:cancel:trade()
+	end
 end
 
 function TradeManager:clbk_begin_hostage_trade_dialog(i)
