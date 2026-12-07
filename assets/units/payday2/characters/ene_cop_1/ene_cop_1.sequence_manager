@@ -226,10 +226,6 @@
 			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_fbi_hvh_1'" synchronous="true" />
 		</sequence>	
 
-		<sequence editable_state="true" name="'hvh_fbi_new'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_fbi_hvh_1'" synchronous="true" />
-		</sequence>	
-		
 		<sequence editable_state="true" name="'bex_security'" once="true" triggable="true">		
 			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_bex_security_01'" synchronous="true" />
 		</sequence>	
@@ -880,7 +876,7 @@
 			<object 			enabled="true" name="'g_gear_fbi_a'" />
 			<object 			enabled="true" name="'g_gear_fbi_a_lod1'" />
 				
-			<run_sequence 		name="'hvh_fbi_new'" />
+			<run_sequence 		name="'fbi'" />
 			
 			<run_sequence 		name="'badges_fbi'" />
 			<run_sequence 		name="'belt'" />	
