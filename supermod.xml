@@ -4978,6 +4978,7 @@
 			<file :name="coast_guard.package"/>
 			<file :name="deep_security.package"/>
 			<file :name="fbi_security.package"/>
+			<file :name="fbi_office.package"/>
 			<file :name="gensec_security.package"/>
 			<file :name="headless_bulldozers.package"/>
 			<file :name="la_cops.package"/>
