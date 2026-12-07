@@ -77,8 +77,8 @@ function MoneyTweakData:init(tweak_data)
 	self.bag_values.rubies = 36240
 	self.bag_values.red_diamond = 1200000
 	self.bag_values.old_wine = 12000
-	self.bag_values.chas_artifact = 100000
-	self.bag_values.chas_teaset = 92000
+	self.bag_values.chas_artifact = 335000
+	self.bag_values.chas_teaset = 175000
 	self.bag_values.garden_gnome = 69
 	self.bag_values.turret_part = 75000
 	self.bag_values.corp_papers = 60000
@@ -805,10 +805,12 @@ function MoneyTweakData:init(tweak_data)
 		self.bag_values.money = 72350
 	end
 	if job_id == "chas" then
-		self.bag_values.money = 22350
-		self.bag_values.coke = 32050
-		self.bag_values.gold = 42750
-		self.bag_values.coke_pure = 32050
+		self.bag_values.money = 32350
+		self.bag_values.coke = 62050
+		self.bag_values.gold = 72750
+		self.bag_values.coke_pure = 62050
+		self.bag_values.mus_artifact_bag = 52000
+		self.bag_values.painting = 92000
 	end
 	if level_id == "alex_3" then
 		self.bag_values.money = 46350
