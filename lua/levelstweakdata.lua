@@ -668,7 +668,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	local deep_security_package = "packages/custom/deep_security"
 	add_package(self.ranc, deep_security_package)
 	add_package(self.corp, deep_security_package)
-	
+
 	local fbi_office_package = "packages/custom/fbi_office"
 	add_package(self.firestarter_2, fbi_office_package)
 	add_package(self.watchdogs_1, fbi_office_package)
