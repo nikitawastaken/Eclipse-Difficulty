@@ -265,7 +265,7 @@ function CopBase:_chk_spawn_gear()
 	if disable_christmas then
 		return
 	end
-	
+
 	return _chk_spawn_gear_original(self)
 end
 

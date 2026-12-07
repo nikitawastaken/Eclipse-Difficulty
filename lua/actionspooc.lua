@@ -103,7 +103,7 @@ function ActionSpooc:_use_christmas_sounds()
 	if disable_christmas then
 		return false
 	end
-	
+
 	if not self._unit:base():char_tweak().use_spooc_attack_sound then
 		return false
 	end
