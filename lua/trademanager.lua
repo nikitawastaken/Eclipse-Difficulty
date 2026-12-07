@@ -228,14 +228,34 @@ function TradeManager:update(t, dt)
 		end
 	end
 
-	-- If the assault is in progress, cancel trades
-	local wrong_phase = assault_phase and assault_phase ~= "control" and assault_phase ~= "anticipation"
-	if wrong_phase and self._hostage_to_trade and alive(self._hostage_to_trade.unit) then
-		self:cancel_trade()
+	-- assault_phase is nil during first control for some reason
+	if self._hostage_to_trade and alive(self._hostage_to_trade.unit) then
+		if not assault_phase or assault_phase == "control" and not self._is_custody_trade and not self._trade_color == "yellow" then
+			self._hostage_to_trade.unit:contour():change_color("hostage_trade_resources", Color(200, 200, 0))
+			self._trade_color = "yellow"
+		elseif assault_phase == "anticipation" and not self._is_custody_trade and self._trade_color ~= "green" then
+			self._hostage_to_trade.unit:contour():change_color("hostage_trade_resources", Color.green)
+			self._trade_color = "green"
+		elseif assault_phase and assault_phase ~= "anticipation" and assault_phase ~= "control" then
+			-- cancel all trades outside of control and anticipation
+			self:cancel_trade()
+		end
 	end
 end
 
+-- For some reason this just gets called on tradeable civs between control and anticipation
+-- Maybe it's vanilla trading behavior that has a weird naming convention idfk
+local old_clbk_hostage_destroyed = TradeManager.clbk_hostage_destroyed
+function TradeManager:clbk_hostage_destroyed(hostage_unit)
+	if hostage_unit and alive(hostage_unit) then
+		return
+	end
+
+	old_clbk_hostage_destroyed(self, hostage_unit)
+end
+
 function TradeManager:clbk_begin_hostage_trade_dialog(i)
+	self._trade_color = nil
 	self._hostage_trade_clbk = nil
 
 	local char_sync_index = i
