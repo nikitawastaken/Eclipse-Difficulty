@@ -86,6 +86,4 @@ function MutatorsManager:should_delay_game_start()
 	return false
 end
 
-function MutatorsManager:send_mutators_notification_to_clients(countdown)
-	
-end
+function MutatorsManager:send_mutators_notification_to_clients(countdown) end
