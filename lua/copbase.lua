@@ -46,7 +46,7 @@ function CopBase:save(save_data)
 		---trades using this method, but unlikely
 		if self._unit:interaction().tweak_data == "hostage_trade" then
 			my_save_data._is_hostage_trade = true
-		elseif self._unit:interaction().tweak_data == "hostage_trade_resources" then
+		elseif self._unit:interaction().tweak_data == "hostage_trade_resources" or self._unit:interaction().tweak_data == "hostage_trade_resources_delay" then
 			my_save_data._is_resource_trade = true
 		end
 	elseif self._unit:interaction() and self._unit:interaction().tweak_data == "hostage_convert" then

@@ -21,6 +21,13 @@ ContourExt._types.hostage_trade_resources = {
 	color = tweak_data.contour.character.heal_color,
 }
 
+-- resources + delay hostage trade outline
+ContourExt._types.hostage_trade_resources_delay = {
+	priority = 2,
+	material_swap_required = true,
+	color = Vector3(0.1, 0.1, 1),
+}
+
 -- extra damage ammobox outline
 ContourExt._types.extra_damage_ammobox = {
 	priority = 2,
@@ -31,6 +38,7 @@ ContourExt._types.extra_damage_ammobox = {
 table.insert(ContourExt.indexed_types, hostage_trade_uncustody)
 table.insert(ContourExt.indexed_types, hostage_trade_resources)
 table.insert(ContourExt.indexed_types, extra_damage_ammobox)
+table.insert(ContourExt.indexed_types, hostage_trade_resources_delay)
 
 table.sort(ContourExt.indexed_types)
 

@@ -228,14 +228,11 @@ function TradeManager:update(t, dt)
 		end
 	end
 
-	-- assault_phase is nil during first control for some reason
 	if self._hostage_to_trade and alive(self._hostage_to_trade.unit) then
-		if not assault_phase or assault_phase == "control" and not self._is_custody_trade and not self._trade_color == "yellow" then
-			self._hostage_to_trade.unit:contour():change_color("hostage_trade_resources", Color(200, 200, 0))
-			self._trade_color = "yellow"
-		elseif assault_phase == "anticipation" and not self._is_custody_trade and self._trade_color ~= "green" then
-			self._hostage_to_trade.unit:contour():change_color("hostage_trade_resources", Color.green)
-			self._trade_color = "green"
+		if is_recon_over and managers.player:has_team_category_upgrade("player", "resource_trading_assault_delay") and not self._is_custody_trade and not self._trade_type_swapped then
+			self._hostage_to_trade.unit:interaction():set_tweak_data("hostage_trade_resources")
+			self._hostage_to_trade.unit:contour():flash("hostage_trade_resources", 0.5)
+			self._trade_type_swapped = true
 		elseif assault_phase and assault_phase ~= "anticipation" and assault_phase ~= "control" then
 			-- cancel all trades outside of control and anticipation
 			self:cancel_trade()
@@ -259,7 +256,7 @@ function TradeManager:clbk_hostage_destroyed(hostage_unit)
 end
 
 function TradeManager:clbk_begin_hostage_trade_dialog(i)
-	self._trade_color = nil
+	self._trade_type_swapped = false
 	self._hostage_trade_clbk = nil
 
 	local char_sync_index = i
@@ -498,8 +495,12 @@ function TradeManager:trade_restore_resources()
 		end
 	end
 
-	if has_trading_delay_upgrade and not is_recon_over then
-		managers.hud:show_hint({ text = managers.localization:text("hint_trade_down_resources_restored_assault_delay") })
+	if has_trading_delay_upgrade then
+		if is_recon_over then
+			managers.hud:show_hint({ text = managers.localization:text("hint_trade_down_resources_restored_assault_delay_too_late") })
+		else
+			managers.hud:show_hint({ text = managers.localization:text("hint_trade_down_resources_restored_assault_delay") })
+		end
 	elseif has_trading_health_upgrade then
 		managers.hud:show_hint({ text = managers.localization:text("hint_trade_down_resources_restored") })
 	else
@@ -552,8 +553,12 @@ function TradeManager:client_trade_restore_resources(resource_trades_done, is_re
 	end
 
 	local has_trading_delay_upgrade = managers.player:has_team_category_upgrade("player", "resource_trading_assault_delay")
-	if has_trading_delay_upgrade and not is_recon_over then
-		managers.hud:show_hint({ text = managers.localization:text("hint_trade_down_resources_restored_assault_delay") })
+	if has_trading_delay_upgrade then
+		if is_recon_over then
+			managers.hud:show_hint({ text = managers.localization:text("hint_trade_down_resources_restored_assault_delay_too_late") })
+		else
+			managers.hud:show_hint({ text = managers.localization:text("hint_trade_down_resources_restored_assault_delay") })
+		end
 	elseif has_trading_health_upgrade then
 		managers.hud:show_hint({ text = managers.localization:text("hint_trade_down_resources_restored") })
 	else

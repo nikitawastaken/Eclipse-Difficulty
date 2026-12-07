@@ -137,6 +137,8 @@ function CopLogicTrade.hostage_trade(unit, enable, trade_success, skip_hint, is_
 			-- If the trade is for resources then show a different message
 			if is_custody_trade then
 				managers.hint:show_hint("trade_offered")
+			elseif managers.player:has_team_category_upgrade("player", "resource_trading_assault_delay") then
+				managers.hud:show_hint({ text = managers.localization:text("hint_trade_offered_resources_delay") })
 			else
 				managers.hud:show_hint({ text = managers.localization:text("hint_trade_offered_resources") })
 			end
@@ -150,6 +152,9 @@ function CopLogicTrade.hostage_trade(unit, enable, trade_success, skip_hint, is_
 			if is_custody_trade then
 				unit:interaction():set_tweak_data("hostage_trade")
 				unit:contour():flash("hostage_trade_uncustody", 0.5)
+			elseif managers.player:has_team_category_upgrade("player", "resource_trading_assault_delay") then
+				unit:interaction():set_tweak_data("hostage_trade_resources_delay")
+				unit:contour():flash("hostage_trade_resources_delay", 0.5)
 			else
 				unit:interaction():set_tweak_data("hostage_trade_resources")
 				unit:contour():flash("hostage_trade_resources", 0.5)

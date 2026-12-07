@@ -126,7 +126,7 @@ Hooks:PreHook(IntimitateInteractionExt, "interact", "eclipse_intimitate_interact
 		managers.statistics:trade({
 			name = self._unit:base()._tweak_table,
 		})
-	elseif self.tweak_data == "hostage_trade_resources" then
+	elseif self.tweak_data == "hostage_trade_resources" or self.tweak_data == "hostage_trade_resources_delay" then
 		self._unit:brain():on_trade(player:position(), player:rotation(), false)
 		if managers.blackmarket:equipped_mask().mask_id == tweak_data.achievement.relation_with_bulldozer.mask then
 			managers.achievment:award_progress(tweak_data.achievement.relation_with_bulldozer.stat)

@@ -176,6 +176,10 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	self.hostage_trade_resources.contour_preset = "hostage_trade_resources"
 	self.hostage_trade_resources.text_id = "debug_interact_trade_resources"
 
+	self.hostage_trade_resources_delay = deep_clone(self.hostage_trade)
+	self.hostage_trade_resources_delay.contour_preset = "hostage_trade_resources_delay"
+	self.hostage_trade_resources_delay.text_id = "debug_interact_trade_resources_delay"
+
 	self.grenade_crate.timer = 3.5
 	self.grenade_crate.upgrade_timer_multiplier = {
 		upgrade = "deploy_interact_faster",
