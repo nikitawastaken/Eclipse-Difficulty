@@ -253,8 +253,8 @@ function TradeManager:clbk_hostage_destroyed(hostage_unit)
 
 	self._hostage_to_trade.destroyed_clbk_key = nil
 
-if not hostage_unit or not alive(hostage_unit) then
-		self:cancel:trade()
+	if not hostage_unit or not alive(hostage_unit) then
+		self:cancel_trade()
 	end
 end
 
