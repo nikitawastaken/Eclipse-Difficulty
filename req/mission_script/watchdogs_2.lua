@@ -36,6 +36,16 @@ local random_elite_dozers = {
 	scripted_enemy.elite_bulldozer_1,
 	scripted_enemy.elite_bulldozer_1,
 }
+local fbi_agents = {
+	Idstring("units/payday2/characters/ene_fbi_office_1/ene_fbi_office_1"),
+	Idstring("units/payday2/characters/ene_fbi_office_2/ene_fbi_office_2"),
+	Idstring("units/payday2/characters/ene_fbi_office_3/ene_fbi_office_3"),
+	Idstring("units/payday2/characters/ene_fbi_office_4/ene_fbi_office_4"),
+	Idstring("units/payday2/characters/ene_fbi_female_1/ene_fbi_female_1"),
+	Idstring("units/payday2/characters/ene_fbi_female_2/ene_fbi_female_2"),
+	Idstring("units/payday2/characters/ene_fbi_female_3/ene_fbi_female_3"),
+	Idstring("units/payday2/characters/ene_fbi_female_4/ene_fbi_female_4"),
+}
 
 local blockade_enemy1 = {
 	enemy = is_eclipse and random_elite_dozers or random_dozers,
@@ -52,7 +62,9 @@ local heli_enemy2 = {
 		trigger_times = 0,
 	},
 }
-
+local fbi_agent = {
+	enemy = fbi_agents,
+}
 local standard_spawn = {
 	values = {
 		interval = 15,
@@ -283,6 +295,12 @@ return {
 	[104028] = disabled,
 	[102117] = disabled,
 	[102369] = disabled,
+	-- Scripted FBI agents
+	[100344] = fbi_agent,
+	[101218] = fbi_agent,
+	[101222] = fbi_agent,
+	[101412] = fbi_agent,
+	[101413] = fbi_agent,
 	-- helicopter spawns
 	[100443] = {
 		on_executed = {

@@ -22,10 +22,24 @@ local cloaker_group = {
 		interval = 90,
 	},
 }
+local fbi_agents = {
+	Idstring("units/payday2/characters/ene_fbi_office_1/ene_fbi_office_1"),
+	Idstring("units/payday2/characters/ene_fbi_office_2/ene_fbi_office_2"),
+	Idstring("units/payday2/characters/ene_fbi_office_3/ene_fbi_office_3"),
+	Idstring("units/payday2/characters/ene_fbi_office_4/ene_fbi_office_4"),
+	Idstring("units/payday2/characters/ene_fbi_female_1/ene_fbi_female_1"),
+	Idstring("units/payday2/characters/ene_fbi_female_2/ene_fbi_female_2"),
+	Idstring("units/payday2/characters/ene_fbi_female_3/ene_fbi_female_3"),
+	Idstring("units/payday2/characters/ene_fbi_female_4/ene_fbi_female_4"),
+}
 local fbi_with_keycard = {
+	enemy = fbi_agents,
 	values = {
 		force_pickup = "keycard",
 	},
+}
+local fbi_no_keycard = {
+	enemy = fbi_agents,
 }
 local disabled = {
 	values = {
@@ -43,6 +57,9 @@ local loot_gold_chance = {
 }
 local loot_money_train_chance = {
 	chance = 40 + (is_pro_job and 10 or 0),
+}
+local fbi_boss_chance = {
+	chance = 30,
 }
 return {
 	[107143] = {
@@ -84,10 +101,15 @@ return {
 	-- Increase reinforce
 	[101871] = reinforce_amount,
 	[105167] = reinforce_amount,
-	-- give keycard to fbi_1
+	-- increase the chance of fbi boss spawning in his office
+	[102547] = fbi_boss_chance,
+	-- replace fbi agents with office and give one of them a keycard
 	[103085] = fbi_with_keycard,
 	[103092] = fbi_with_keycard,
 	[103097] = fbi_with_keycard,
+	[103086] = fbi_no_keycard,
+	[103091] = fbi_no_keycard,
+	[103096] = fbi_no_keycard,
 	-- Spwnn group delays
 	[101385] = standard_spawn,
 	[105699] = standard_spawn,

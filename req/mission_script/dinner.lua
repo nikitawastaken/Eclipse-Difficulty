@@ -108,7 +108,7 @@ local murky_dozers = {
 }
 
 local murkywater_cap = {
-	enemey = scripted_enemy.murkywater_2,
+	enemy = scripted_enemy.murkywater_2,
 }
 
 local gensec_security_1 = {

@@ -8,6 +8,16 @@ local mendoza = {
 		Idstring("units/payday2/characters/ene_gang_mexican_4/ene_gang_mexican_4"),
 	},
 }
+local fbi_agents = {
+	Idstring("units/payday2/characters/ene_fbi_office_1/ene_fbi_office_1"),
+	Idstring("units/payday2/characters/ene_fbi_office_2/ene_fbi_office_2"),
+	Idstring("units/payday2/characters/ene_fbi_office_3/ene_fbi_office_3"),
+	Idstring("units/payday2/characters/ene_fbi_office_4/ene_fbi_office_4"),
+	Idstring("units/payday2/characters/ene_fbi_female_1/ene_fbi_female_1"),
+	Idstring("units/payday2/characters/ene_fbi_female_2/ene_fbi_female_2"),
+	Idstring("units/payday2/characters/ene_fbi_female_3/ene_fbi_female_3"),
+	Idstring("units/payday2/characters/ene_fbi_female_4/ene_fbi_female_4"),
+}
 local fbi_light = {
 	enemy = {
 		[scripted_enemy.fbi_2] = 2,
@@ -21,6 +31,9 @@ local fbi_medium = {
 	},
 }
 local fbi_heavy = { enemy = scripted_enemy.ready_team_1 }
+local fbi_agent = {
+	enemy = fbi_agents,
+}
 local gangster_team = {
 	values = {
 		team = "law1",
@@ -96,7 +109,17 @@ return {
 	[101140] = mendoza,
 	[100511] = mendoza,
 	-- Scripted FBI guys
+	-- "Office" FBI (ene_fbi_1 and 2 in vanilla)
+	[100865] = fbi_agent,
+	[100866] = fbi_agent,
+	[101112] = fbi_agent,
+	[101118] = fbi_agent,
+	[101126] = fbi_agent,
+	[101134] = fbi_agent,
 	-- "Light" FBI (ene_fbi_3 in vanilla)
+	[101091] = fbi_light,
+	[101092] = fbi_light,
+	[101093] = fbi_light,
 	[101111] = fbi_light,
 	[101113] = fbi_light,
 	[101115] = fbi_light,

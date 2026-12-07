@@ -14,6 +14,16 @@ local filter_easy_above = {
 local exclude_cop_agents_shields_dozers = {
 	so_access_filter = so_access.acrobatic,
 }
+local fbi_agents = {
+	Idstring("units/payday2/characters/ene_fbi_office_1/ene_fbi_office_1"),
+	Idstring("units/payday2/characters/ene_fbi_office_2/ene_fbi_office_2"),
+	Idstring("units/payday2/characters/ene_fbi_office_3/ene_fbi_office_3"),
+	Idstring("units/payday2/characters/ene_fbi_office_4/ene_fbi_office_4"),
+	Idstring("units/payday2/characters/ene_fbi_female_1/ene_fbi_female_1"),
+	Idstring("units/payday2/characters/ene_fbi_female_2/ene_fbi_female_2"),
+	Idstring("units/payday2/characters/ene_fbi_female_3/ene_fbi_female_3"),
+	Idstring("units/payday2/characters/ene_fbi_female_4/ene_fbi_female_4"),
+}
 local shield_so = {
 	pre_func = function(element)
 		if Network:is_client() then
@@ -29,6 +39,9 @@ local shield_so = {
 			})
 		end)
 	end,
+}
+local fbi_agent = {
+	enemy = fbi_agents,
 }
 local catwalk_spawn = {
 	values = {
@@ -186,6 +199,11 @@ return {
 			},
 		},
 	},
+	-- Scripted FBI agents
+	[102841] = fbi_agent,
+	[102842] = fbi_agent,
+	[102843] = fbi_agent,
+	[102844] = fbi_agent,
 	-- Spawn Group delays
 	[100699] = street_spawn,
 	[100711] = street_spawn,

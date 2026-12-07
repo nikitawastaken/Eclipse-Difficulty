@@ -5,6 +5,7 @@ StatisticsManager.special_unit_ids = {
 	"city_shield",
 	"city_shield_break",
 	"spooc",
+	"shadow_spooc",
 	"tank",
 	"city_tank",
 	"tank_hw",
@@ -13,28 +14,31 @@ StatisticsManager.special_unit_ids = {
 	"sniper",
 	"fbi_sniper",
 	"city_sniper",
+	"phalanx_minion",
 	"phalanx_vip",
 	"heavy_swat_sniper",
-	"zeal_shield",
-	"zeal_medic",
-	"zeal_taser",
 	"swat_turret",
 	"biker_boss",
 	"chavez_boss",
 	"mobster_boss",
 	"hector_boss",
 	"hector_boss_no_armor",
+	"hector_boss",
+	"hector_boss_no_armor",
+	"drug_lord_boss",
+	"drug_lord_boss_stealth",
 	"fbi_boss",
 	"fbi_female_boss",
 	"tank_medic",
 	"tank_mini",
 	"marshal_marksman",
 	"marshal_shield",
-	"marshal_gunner",
+	"marshal_shield_break",
 	"triad_boss",
 	"triad_boss_no_armor",
-	"snowman_boss",
+	"ranchmanager",
 	"deep_boss",
+	"snowman_boss",
 	"piggydozer",
 }
 
@@ -62,13 +66,6 @@ Hooks:PostHook(StatisticsManager, "init", "eclipse_init", function(self)
 		tied = 0,
 	}
 	self._defaults.killed.fbi_office_mex = {
-		count = 0,
-		head_shots = 0,
-		melee = 0,
-		explosion = 0,
-		tied = 0,
-	}
-	self._defaults.killed.cobra = {
 		count = 0,
 		head_shots = 0,
 		melee = 0,
@@ -181,34 +178,6 @@ Hooks:PostHook(StatisticsManager, "init", "eclipse_init", function(self)
 		tied = 0,
 	}
 	self._defaults.killed.city_tank = {
-		count = 0,
-		head_shots = 0,
-		melee = 0,
-		explosion = 0,
-		tied = 0,
-	}
-	self._defaults.killed.marshal_gunner = {
-		count = 0,
-		head_shots = 0,
-		melee = 0,
-		explosion = 0,
-		tied = 0,
-	}
-	self._defaults.killed.zeal_shield = {
-		count = 0,
-		head_shots = 0,
-		melee = 0,
-		explosion = 0,
-		tied = 0,
-	}
-	self._defaults.killed.zeal_taser = {
-		count = 0,
-		head_shots = 0,
-		melee = 0,
-		explosion = 0,
-		tied = 0,
-	}
-	self._defaults.killed.zeal_medic = {
 		count = 0,
 		head_shots = 0,
 		melee = 0,
