@@ -88,6 +88,7 @@ local M = {
 	dah = "slightly_very_rare",
 	dinner = "slightly_very_rare",
 	fex = "slightly_very_rare",
+	fex_xmn = "slightly_very_rare",
 	flat = "slightly_very_rare",
 	friend = "slightly_very_rare",
 	glace = "slightly_very_rare",
