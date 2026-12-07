@@ -195,23 +195,82 @@
 		</sequence>
 
 		<sequence editable_state="true" name="'hvh_fbi_heavy_1'" once="true" triggable="true">
-			<run_sequence		name="'fbi_heavy_1'" />
+			<set_variables 		has_visor="1" />
+				
+			<object 			enabled="true" name="'g_gear_fbi_heavy_a'" />
+			<object 			enabled="true" name="'g_gear_fbi_heavy_a_lod1'" />
+
+			<object 			enabled="true" name="'g_helmet_lod7'" />
+			<object 			enabled="true" name="'g_helmet_lod8'" />
+			<object 			enabled="true" name="'g_helmet_lod9'" />
+			
+			<decal_mesh 		enabled="true" name="'dm_visor_glass1'" />
+			
 			<run_sequence		name="'hvh_fbi_heavy'" />
+			<run_sequence		name="'armor'" />
+			<run_sequence 		name="'headset_base'" />
+			<run_sequence		name="'helmet_chinstrap'" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'hvh_fbi_heavy_2'" once="true" triggable="true">
-			<run_sequence		name="'fbi_heavy_2'" />
+			<set_variables 		has_visor_steel="1" />
+
+			<object 			enabled="true" name="'g_gear_fbi_heavy_b'" />
+			<object 			enabled="true" name="'g_gear_fbi_heavy_b_lod1'" />
+
+			<object 			enabled="true" name="'g_helmet_lod5'" />
+			<object 			enabled="true" name="'g_helmet_lod6'" />
+			<object 			enabled="true" name="'g_helmet_lod10'" />
+			<object 			enabled="true" name="'g_helmet_lod11'" />
+			<object 			enabled="true" name="'g_helmet_lod12'" />
+			<object 			enabled="true" name="'g_helmet_lod13'" />
+			<object 			enabled="true" name="'g_helmet_lod14'" />
+			
+			<decal_mesh 		enabled="true" name="'dm_visor1'" />
+			<decal_mesh 		enabled="true" name="'dm_visor_glass2'" />
+			
 			<run_sequence		name="'hvh_fbi_heavy'" />
+			<run_sequence		name="'armor'" />
+			<run_sequence 		name="'headset_base'" />
+			<run_sequence		name="'helmet_chinstrap'" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'hvh_city_heavy_1'" once="true" triggable="true">
-			<run_sequence		name="'city_heavy_1'" />
+			<set_variables 		has_visor="1" />
+			
+			<object 			enabled="true" name="'g_gear_city_heavy_a'" />
+			<object 			enabled="true" name="'g_gear_city_heavy_a_lod1'" />
+
+			<object 			enabled="true" name="'g_helmet_lod5'" />
+			<object 			enabled="true" name="'g_helmet_lod6'" />
+			<object 			enabled="true" name="'g_helmet_lod15'" />
+			<object 			enabled="true" name="'g_helmet_lod16'" />
+			<object 			enabled="true" name="'g_helmet_lod17'" />
+			
+			<decal_mesh 		enabled="true" name="'dm_visor2'" />
+			<decal_mesh 		enabled="true" name="'dm_visor_glass3'" />
+			
 			<run_sequence		name="'hvh_city_heavy'" />
+			<run_sequence		name="'armor_big'" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'hvh_city_heavy_2'" once="true" triggable="true">
-			<run_sequence		name="'city_heavy_2'" />
+			<set_variables 		has_visor="1" />
+			
+			<object 			enabled="true" name="'g_gear_city_heavy_b'" />
+			<object 			enabled="true" name="'g_gear_city_heavy_b_lod1'" />
+
+			<object 			enabled="true" name="'g_helmet_lod15'" />
+			<object 			enabled="true" name="'g_helmet_lod16'" />
+			<object 			enabled="true" name="'g_helmet_lod17'" />
+			<object 			enabled="true" name="'g_helmet_lod18'" />
+			<object 			enabled="true" name="'g_helmet_lod19'" />
+									
+			<decal_mesh 		enabled="true" name="'dm_visor2'" />
+			<decal_mesh 		enabled="true" name="'dm_visor_glass3'" />
+			
 			<run_sequence		name="'hvh_city_heavy'" />
+			<run_sequence		name="'armor_big'" />
 		</sequence>
 <!--CUSTOM SEQUENCES END-->
 		<sequence editable_state="true" name="'kill_tazer_headshot'" triggable="true">

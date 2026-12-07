@@ -225,7 +225,11 @@
 		<sequence editable_state="true" name="'hvh_fbi'" once="true" triggable="true">		
 			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_fbi_hvh_1'" synchronous="true" />
 		</sequence>	
-	
+
+		<sequence editable_state="true" name="'hvh_fbi_new'" once="true" triggable="true">		
+			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_fbi_hvh_1'" synchronous="true" />
+		</sequence>	
+		
 		<sequence editable_state="true" name="'bex_security'" once="true" triggable="true">		
 			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_bex_security_01'" synchronous="true" />
 		</sequence>	
@@ -795,39 +799,131 @@
 			<run_sequence 		name="'random_shades_rare'" />
 		</sequence>
 		
-		<sequence editable_state="true" name="'hvh_cop_1'" once="true" triggable="true"> 
-			<run_sequence 		name="'cop_1'" />
+		<sequence editable_state="true" name="'hvh_cop_1'" once="true" triggable="true">		
+			<object 			enabled="true" name="'g_gear_cop_a'" />
+			<object 			enabled="true" name="'g_gear_cop_a_lod1'" />
+			
 			<run_sequence 		name="'hvh_cop'" />
+			
+			<run_sequence 		name="'badges_cop'" />
+			<run_sequence 		name="'baton'" />
+			<run_sequence 		name="'belt'" />
+			<run_sequence 		name="'handcuffs'" />
+			<run_sequence 		name="'shoulder_loops'" />
+			
+			<run_sequence 		name="'random_body_a'" />
+			<run_sequence 		name="'random_tie_rare'" />
+			<run_sequence 		name="'random_watch_common'" />
+			<run_sequence 		name="'random_gloves_rare'" />
+			<run_sequence 		name="'random_shades_common'" />
 		</sequence>
 
-		<sequence editable_state="true" name="'hvh_cop_2'" once="true" triggable="true"> 
-			<run_sequence 		name="'cop_2'" />
+		<sequence editable_state="true" name="'hvh_cop_2'" once="true" triggable="true">		
+			<object 			enabled="true" name="'g_gear_cop_b'" />
+			<object 			enabled="true" name="'g_gear_cop_b_lod1'" />
+			
 			<run_sequence 		name="'hvh_cop'" />
+			
+			<run_sequence 		name="'badges_cop'" />
+			<run_sequence 		name="'belt'" />
+			<run_sequence 		name="'hat_cop'" />
+			<run_sequence 		name="'hat_cop_badge'" />
+			<run_sequence 		name="'radio_side'" />
+			<run_sequence 		name="'radio_extra'" />
+			<run_sequence 		name="'shoulder_loops'" />
+			
+			<run_sequence 		name="'random_body_b'" />
+			<run_sequence 		name="'random_tie_common'" />
+			<run_sequence 		name="'random_watch_rare'" />
+			<run_sequence 		name="'random_gloves_rare'" />
+			<run_sequence 		name="'random_shades_rare'" />
 		</sequence>
 
-		<sequence editable_state="true" name="'hvh_cop_3'" once="true" triggable="true"> 
-			<run_sequence 		name="'cop_3'" />
+		<sequence editable_state="true" name="'hvh_cop_3'" once="true" triggable="true">		
+			<object 			enabled="true" name="'g_gear_cop_c'" />
+			<object 			enabled="true" name="'g_gear_cop_c_lod1'" />
+			
 			<run_sequence 		name="'hvh_cop'" />
+
+			<run_sequence 		name="'armor_body'" />
+			<run_sequence 		name="'armor_shoulders'" />		
+			<run_sequence 		name="'belt'" />
+			<run_sequence 		name="'hat_cop'" />
+			<run_sequence 		name="'hat_cop_badge'" />
+			<run_sequence 		name="'shoulder_loops'" />
+		
+			<run_sequence 		name="'random_body_a'" />
+			<run_sequence 		name="'random_watch_rare'" />		
+			<run_sequence 		name="'random_gloves_common'" />
+			<run_sequence 		name="'random_shades_common'" />
 		</sequence>
 
-		<sequence editable_state="true" name="'hvh_cop_4'" once="true" triggable="true"> 
-			<run_sequence 		name="'cop_4'" />
+		<sequence editable_state="true" name="'hvh_cop_4'" once="true" triggable="true">
+			<object 			enabled="true" name="'g_gear_cop_d'" />
+			<object 			enabled="true" name="'g_gear_cop_d_lod1'" />
+
 			<run_sequence 		name="'hvh_cop'" />
+			
+			<run_sequence 		name="'random_body_c'" />		
+			<run_sequence 		name="'belt'" />
+			<run_sequence 		name="'belt'" />
+			<run_sequence 		name="'hat_cop'" />
+			<run_sequence 		name="'hat_cop_badge'" />
+			<run_sequence 		name="'shoulder_loops'" />
+			
+			<run_sequence 		name="'random_tie_common'" />
+			<run_sequence 		name="'random_gloves_common'" />
+			<run_sequence 		name="'random_shades_rare'" />
+		</sequence>
+		
+		<sequence editable_state="true" name="'hvh_fbi_1'" once="true" triggable="true">		
+			<object 			enabled="true" name="'g_gear_fbi_a'" />
+			<object 			enabled="true" name="'g_gear_fbi_a_lod1'" />
+				
+			<run_sequence 		name="'hvh_fbi_new'" />
+			
+			<run_sequence 		name="'badges_fbi'" />
+			<run_sequence 		name="'belt'" />	
+			<run_sequence 		name="'hat_security'" />
+			<run_sequence 		name="'handcuffs'" />
+			
+			<run_sequence 		name="'random_body_c'" />
+			<run_sequence 		name="'random_tie_common'" />
+			<run_sequence 		name="'random_gloves_rare'" />
+			<run_sequence 		name="'random_shades_rare'" />
 		</sequence>
 
-		<sequence editable_state="true" name="'hvh_fbi_1'" once="true" triggable="true"> 
-			<run_sequence 		name="'fbi_1'" />
+		<sequence editable_state="true" name="'hvh_fbi_2'" once="true" triggable="true">
+			<object 			enabled="true" name="'g_gear_fbi_b'" />
+			<object 			enabled="true" name="'g_gear_fbi_b_lod1'" />
+		
 			<run_sequence 		name="'hvh_fbi'" />
+			
+			<run_sequence 		name="'badges_fbi_b'" />
+			<run_sequence 		name="'belt'" />
+			<run_sequence 		name="'handcuffs_b'" />
+			<run_sequence 		name="'suspenders'" />
+			
+			<run_sequence 		name="'random_body_b'" />
+			<run_sequence 		name="'random_tie_rare'" />
+			<run_sequence 		name="'random_watch_rare'" />
+			<run_sequence 		name="'random_gloves_rare'" />
+			<run_sequence 		name="'random_shades_rare'" />
 		</sequence>
 
-		<sequence editable_state="true" name="'hvh_fbi_2'" once="true" triggable="true"> 
-			<run_sequence 		name="'fbi_2'" />
+		<sequence editable_state="true" name="'hvh_fbi_3'" once="true" triggable="true">
+			<object 			enabled="true" name="'g_gear_fbi_c'" />
+			<object 			enabled="true" name="'g_gear_fbi_c_lod1'" />
+			
 			<run_sequence 		name="'hvh_fbi'" />
-		</sequence>
 
-		<sequence editable_state="true" name="'hvh_fbi_3'" once="true" triggable="true"> 
-			<run_sequence 		name="'fbi_3'" />
-			<run_sequence 		name="'hvh_fbi'" />
+			<run_sequence 		name="'armor_body'" />
+			<run_sequence 		name="'armor_shoulders'" />		
+			<run_sequence 		name="'belt'" />
+			
+			<run_sequence 		name="'random_body_a'" />
+			<run_sequence 		name="'random_watch_rare'" />		
+			<run_sequence 		name="'random_gloves_common'" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'bex_security_1'" once="true" triggable="true">

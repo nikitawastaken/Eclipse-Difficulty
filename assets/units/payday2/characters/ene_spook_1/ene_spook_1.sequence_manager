@@ -34,7 +34,9 @@
 		</sequence>
 
 		<sequence editable_state="true" name="'hvh_spook_1'" once="true" triggable="true">
-			<run_sequence 		name="'spook_1'" />
+			<object 			enabled="true" name="'g_gadgets'" />
+			<object 			enabled="true" name="'g_gadgets_lod1'" />
+			
 			<run_sequence 		name="'hvh_spook'" />
 		</sequence>
 		

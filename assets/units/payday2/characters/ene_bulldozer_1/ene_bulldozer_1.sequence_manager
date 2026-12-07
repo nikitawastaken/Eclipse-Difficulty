@@ -329,31 +329,55 @@
 		</sequence>
 
 		<sequence editable_state="true" name="'hvh_bulldozer_1'" once="true" triggable="true">
-			<run_sequence 		name="'bulldozer_1'" />
+			<object 			enabled="true" name="'g_gear_chest_a'" />
+			<object 			enabled="true" name="'g_gear_chest_a_lod1'" />
+
+			<object 			enabled="true" name="'g_gear_stomache_a'" />
+			<object 			enabled="true" name="'g_gear_stomache_a_lod1'" />
+			
 			<run_sequence 		name="'hvh_greendozer'" />
 			<run_sequence 		name="'hvh_bulldozer_face_init'" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'hvh_bulldozer_2'" once="true" triggable="true">
-			<run_sequence 		name="'bulldozer_2'" />
+			<object 			enabled="true" name="'g_gear_body_a'" />
+			<object 			enabled="true" name="'g_gear_body_a_lod1'" />
+			
 			<run_sequence 		name="'hvh_blackdozer'" />
 			<run_sequence 		name="'hvh_bulldozer_face_init'" />
 		</sequence>
 
 		<sequence editable_state="true" name="'hvh_bulldozer_3'" once="true" triggable="true">
-			<run_sequence 		name="'bulldozer_3'" />
+			<object 			enabled="true" name="'g_gear_body_b'" />
+			<object 			enabled="true" name="'g_gear_body_b_lod1'" />
+
+			<object 			enabled="true" name="'g_gear_stomache_b'" />
+			<object 			enabled="true" name="'g_gear_stomache_b_lod1'" />
+			
 			<run_sequence 		name="'hvh_skulldozer'" />
+			<run_sequence 		name="'big_armor'" />
 			<run_sequence 		name="'hvh_bulldozer_face_init'" />
 		</sequence>
 	
 		<sequence editable_state="true" name="'hvh_bulldozer_4'" once="true" triggable="true">
-			<run_sequence 		name="'bulldozer_4'" />
+			<object 			enabled="true" name="'g_gear_body_c'" />
+			<object 			enabled="true" name="'g_gear_body_c_lod1'" />
+
+			<object 			enabled="true" name="'g_gear_chest_a'" />
+			<object 			enabled="true" name="'g_gear_chest_a_lod1'" />
+
+			<object 			enabled="true" name="'g_gear_stomache_a'" />
+			<object 			enabled="true" name="'g_gear_stomache_a_lod1'" />
+			
 			<run_sequence 		name="'hvh_bendozer'" />
+			<run_sequence 		name="'big_armor'" />
 			<run_sequence 		name="'hvh_bulldozer_face_init'" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'hvh_bulldozer_medic'" once="true" triggable="true">
-			<run_sequence 		name="'bulldozer_medic'" />
+			<object 			enabled="true" name="'g_bag'" />
+			<object 			enabled="true" name="'g_bag_lod1'" />
+	
 			<run_sequence 		name="'hvh_medicdozer'" />
 			<run_sequence 		name="'hvh_bulldozer_face_init'" />
 		</sequence>

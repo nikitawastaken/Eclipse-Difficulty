@@ -35,13 +35,23 @@
 		</sequence>
 
 		<sequence editable_state="true" name="'hvh_medic_1'" once="true" triggable="true">
-			<run_sequence 		name="'medic_1'" />
 			<run_sequence 		name="'hvh_medic'" />
+
+			<object 			enabled="true" name="'g_gear_a'" />
+			<object 			enabled="true" name="'g_gear_a_lod1'" />
+	
+			<run_sequence 		name="'random_body'"/>
+			<run_sequence 		name="'random_goggles_a'"/>
 		</sequence>
 		
 		<sequence editable_state="true" name="'hvh_medic_2'" once="true" triggable="true">
-			<run_sequence 		name="'medic_2'" />
 			<run_sequence 		name="'hvh_medic'" />
+
+			<object 			enabled="true" name="'g_gear_b'" />
+			<object 			enabled="true" name="'g_gear_b_lod1'" />
+
+			<run_sequence 		name="'random_body'"/>
+			<run_sequence 		name="'random_goggles_b'"/>
 		</sequence>
 	<!--BODY SEQUENCES-->
 		<sequence editable_state="true" name="'random_body'" triggable="true">
