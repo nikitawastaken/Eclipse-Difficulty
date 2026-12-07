@@ -72,10 +72,20 @@ Hooks:OverrideFunction(MutatorsManager, "init", function(self)
 	end
 end)
 
+-- Disable stats + achievements block just in case
 function MutatorsManager:should_disable_statistics()
 	return false
 end
 
 function MutatorsManager:are_achievements_disabled()
 	return false
+end
+
+-- Remove mutators confirm popup
+function MutatorsManager:should_delay_game_start()
+	return false
+end
+
+function MutatorsManager:send_mutators_notification_to_clients(countdown)
+	
 end
