@@ -249,6 +249,8 @@ function TradeManager:clbk_hostage_destroyed(hostage_unit)
 	end
 
 	self._hostage_to_trade.destroyed_clbk_key = nil
+	-- lowkey jank but not sure how else to prevent that crash
+	self._hostage_to_trade.death_clbk_key = nil
 
 	if not hostage_unit or not alive(hostage_unit) then
 		self:cancel_trade()
