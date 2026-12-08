@@ -92,7 +92,7 @@
 		
 		<sequence editable_state="true" name="'city_heavy'" once="true" triggable="true">
 			<set_variables 		is_city_heavy="1" />
-			<material_config 	name="'units/pd2_dlc_bph/characters/ene_murkywater_heavy_fbi/vars/ene_murkywater_heavy_city'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_bph/characters/ene_murkywater_heavy_fbi/vars/ene_murkywater_heavy_city'" synchronous="true" />
 		</sequence>
 				
 		<sequence editable_state="true" name="'fbi_heavy_1'" once="true" triggable="true">

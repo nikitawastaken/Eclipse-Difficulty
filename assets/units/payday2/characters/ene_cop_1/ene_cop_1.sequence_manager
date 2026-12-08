@@ -188,58 +188,58 @@
 		</sequence>
 		
 		<sequence editable_state="true" name="'security'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_security_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_security_1'" synchronous="true" />
 		</sequence>			
 
 		<sequence editable_state="true" name="'green_security'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_security_4'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_security_4'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'cop'" once="true" triggable="true">		
 		</sequence>	
 
 		<sequence editable_state="true" name="'nyc_security'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_nyc_security_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_nyc_security_1'" synchronous="true" />
 		</sequence>	
 		
 		<sequence editable_state="true" name="'nyc_cop'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_nyc_cop_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_nyc_cop_1'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'la_cop'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_la_cop_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_la_cop_1'" synchronous="true" />
 		</sequence>	
 	
 		<sequence editable_state="true" name="'fbi'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_fbi_1'"/>
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_fbi_1'"/>
 		</sequence>	
 		
 		<sequence editable_state="true" name="'prisonguard'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_prisonguard_male_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_prisonguard_male_1'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'hvh_cop'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_cop_hvh_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_cop_hvh_1'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'hvh_fbi'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_fbi_hvh_1'" synchronous="true" />
+		<material_config 		start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_fbi_hvh_1'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'bex_security'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_bex_security_01'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_bex_security_01'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'bex_cop'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_policia_01'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_policia_01'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'bex_fbi'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_policia_agent_01'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_policia_agent_01'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'pex_cop'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_male_office_cop_01'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_male_office_cop_01'" synchronous="true" />
 		</sequence>	
 		
 		<sequence editable_state="true" name="'badges_security'" once="true" triggable="true">		
@@ -876,7 +876,7 @@
 			<object 			enabled="true" name="'g_gear_fbi_a'" />
 			<object 			enabled="true" name="'g_gear_fbi_a_lod1'" />
 				
-			<run_sequence 		name="'fbi'" />
+			<run_sequence 		name="'hvh_fbi'" />
 			
 			<run_sequence 		name="'badges_fbi'" />
 			<run_sequence 		name="'belt'" />	

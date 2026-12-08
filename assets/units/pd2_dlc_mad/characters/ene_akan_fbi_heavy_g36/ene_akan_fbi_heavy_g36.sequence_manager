@@ -92,7 +92,7 @@
 		
 		<sequence editable_state="true" name="'city_heavy'" once="true" triggable="true">
 			<set_variables 		is_city_heavy="1" />
-			<material_config 	name="'units/pd2_dlc_mad/characters/ene_akan_fbi_heavy_g36/vars/ene_akan_city_heavy_g36'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_mad/characters/ene_akan_fbi_heavy_g36/vars/ene_akan_city_heavy_g36'" synchronous="true" />
 		</sequence>
 				
 		<sequence editable_state="true" name="'fbi_heavy_1'" once="true" triggable="true">

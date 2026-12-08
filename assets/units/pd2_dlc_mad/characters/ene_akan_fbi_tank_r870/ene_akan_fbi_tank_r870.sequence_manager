@@ -105,22 +105,22 @@
 
 		<sequence editable_state="true" name="'blackdozer'" once="true" triggable="true">
 			<set_variables 		is_blackdozer="1" />
-			<material_config 	name="'units/pd2_dlc_mad/characters/ene_akan_fbi_tank_r870/vars/ene_akan_fbi_tank_saiga'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_mad/characters/ene_akan_fbi_tank_r870/vars/ene_akan_fbi_tank_saiga'" synchronous="true" />
 		</sequence>		
 
 		<sequence editable_state="true" name="'skulldozer'" once="true" triggable="true">
 			<set_variables 		is_skulldozer="1" />
-			<material_config 	name="'units/pd2_dlc_mad/characters/ene_akan_fbi_tank_r870/vars/ene_akan_fbi_tank_rpk_lmg'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_mad/characters/ene_akan_fbi_tank_r870/vars/ene_akan_fbi_tank_rpk_lmg'" synchronous="true" />
 		</sequence>		
 
 		<sequence editable_state="true" name="'bendozer'" once="true" triggable="true">
 			<set_variables 		is_bendozer="1" />
-			<material_config 	name="'units/pd2_dlc_mad/characters/ene_akan_fbi_tank_r870/vars/ene_akan_fbi_tank_mini'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_mad/characters/ene_akan_fbi_tank_r870/vars/ene_akan_fbi_tank_mini'" synchronous="true" />
 		</sequence>			
 
 		<sequence editable_state="true" name="'medicdozer'" once="true" triggable="true">
 			<set_variables 		is_medicdozer="1" />
-			<material_config 	name="'units/pd2_dlc_mad/characters/ene_akan_fbi_tank_r870/vars/ene_akan_fbi_tank_medic'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_mad/characters/ene_akan_fbi_tank_r870/vars/ene_akan_fbi_tank_medic'" synchronous="true" />
 		</sequence>			
 
 		<sequence editable_state="true" name="'bulldozer_1'" once="true" triggable="true">	

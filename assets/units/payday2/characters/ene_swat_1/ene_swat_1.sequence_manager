@@ -224,27 +224,27 @@
 		
 		<sequence editable_state="true" name="'fbi_swat'" once="true" triggable="true">		
 			<set_variables 		is_fbi_swat="1" />
-			<material_config 	name="'units/payday2/characters/ene_swat_1/vars/ene_fbi_swat_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_swat_1/vars/ene_fbi_swat_1'" synchronous="true" />
 		</sequence>
 
 		<sequence editable_state="true" name="'city_swat'" once="true" triggable="true">	
 			<set_variables 		is_city_swat="1" />
-			<material_config 	name="'units/payday2/characters/ene_swat_1/vars/ene_city_swat_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_swat_1/vars/ene_city_swat_1'" synchronous="true" />
 		</sequence>
 
 		<sequence editable_state="true" name="'hvh_swat'" once="true" triggable="true">		
 			<set_variables 		is_hvh_swat="1" />
-			<material_config 	name="'units/payday2/characters/ene_swat_1/vars/ene_swat_hvh_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_swat_1/vars/ene_swat_hvh_1'" synchronous="true" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'hvh_fbi_swat'" once="true" triggable="true">		
 			<set_variables 		is_hvh_fbi_swat="1" />
-			<material_config 	name="'units/payday2/characters/ene_swat_1/vars/ene_fbi_swat_hvh_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_swat_1/vars/ene_fbi_swat_hvh_1'" synchronous="true" />
 		</sequence>
 
 		<sequence editable_state="true" name="'hvh_city_swat'" once="true" triggable="true">	
 			<set_variables 		is_hvh_city_swat="1" />
-			<material_config 	name="'units/payday2/characters/ene_swat_1/vars/ene_city_swat_hvh_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_swat_1/vars/ene_city_swat_hvh_1'" synchronous="true" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'swat_1'" once="true" triggable="true">

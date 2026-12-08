@@ -199,67 +199,67 @@
 
 		<sequence editable_state="true" name="'blackdozer'" once="true" triggable="true">
 			<set_variables 		is_blackdozer="1" />
-			<material_config 	name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_2'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_2'" synchronous="true" />
 		</sequence>		
 
 		<sequence editable_state="true" name="'skulldozer'" once="true" triggable="true">
 			<set_variables 		is_skulldozer="1" />
-			<material_config 	name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_3'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_3'" synchronous="true" />
 		</sequence>		
 
 		<sequence editable_state="true" name="'bendozer'" once="true" triggable="true">
 			<set_variables 		is_bendozer="1" />
-			<material_config 	name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_minigun_classic'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_minigun_classic'" synchronous="true" />
 		</sequence>			
 
 		<sequence editable_state="true" name="'medicdozer'" once="true" triggable="true">
 			<set_variables 		is_medicdozer="1" />
-			<material_config 	name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_medic_classic'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_medic_classic'" synchronous="true" />
 		</sequence>			
 
 		<sequence editable_state="true" name="'headless'" once="true" triggable="true">
 			<set_variables 		is_headless="1" />
-			<material_config 	name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_4'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_4'" synchronous="true" />
 		</sequence>		
 
 		<sequence editable_state="true" name="'headless_black'" once="true" triggable="true">
 			<set_variables 		is_headless_black="1" />
-			<material_config 	name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_2'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_2'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'piggydozer'" once="true" triggable="true">
 			<set_variables 		is_piggydozer="1" />
-			<material_config 	name="'units/payday2/characters/ene_bulldozer_1/vars/ene_dozer_piggy'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_bulldozer_1/vars/ene_dozer_piggy'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'snowman_boss'" once="true" triggable="true">
 			<set_variables 		is_snowman_boss="1" />
-			<material_config 	name="'units/payday2/characters/ene_bulldozer_1/vars/ene_snowman_boss'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_bulldozer_1/vars/ene_snowman_boss'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'hvh_greendozer'" once="true" triggable="true">
 			<set_variables 		is_greendozer="1" />
-			<material_config 	name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_hvh_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_hvh_1'" synchronous="true" />
 		</sequence>		
 
 		<sequence editable_state="true" name="'hvh_blackdozer'" once="true" triggable="true">
 			<set_variables 		is_blackdozer="1" />
-			<material_config 	name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_hvh_2'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_hvh_2'" synchronous="true" />
 		</sequence>		
 		
 		<sequence editable_state="true" name="'hvh_skulldozer'" once="true" triggable="true">
 			<set_variables 		is_skulldozer="1" />
-			<material_config 	name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_hvh_3'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_hvh_3'" synchronous="true" />
 		</sequence>		
 	
 		<sequence editable_state="true" name="'hvh_bendozer'" once="true" triggable="true">
 			<set_variables 		is_bendozer="1" />
-			<material_config 	name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_hvh_4'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_hvh_4'" synchronous="true" />
 		</sequence>		
 
 		<sequence editable_state="true" name="'hvh_medicdozer'" once="true" triggable="true">
 			<set_variables 		is_medicdozer="1" />
-			<material_config 	name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_medic_hvh'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_bulldozer_1/vars/ene_bulldozer_medic_hvh'" synchronous="true" />
 		</sequence>		
 		
 		<sequence editable_state="true" name="'bulldozer_1'" once="true" triggable="true">	

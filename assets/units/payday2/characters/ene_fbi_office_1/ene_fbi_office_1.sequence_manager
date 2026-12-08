@@ -12,8 +12,9 @@
 		
 		<sequence editable_state="true" name="'mat_fbi_office_1'" once="true" triggable="true" />
 		<sequence editable_state="true" name="'mat_fbi_office_2'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_fbi_office_1/vars/ene_fbi_office_2'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_fbi_office_1/vars/ene_fbi_office_2'" synchronous="true" />
 		</sequence>
+		
 		<sequence editable_state="true" name="'enable_pouches'" once="true" triggable="true">	
 			<object 			enabled="true" name="'g_pouches_left'" />
 			<object 			enabled="true" name="'g_pouches_left_lod1'" />

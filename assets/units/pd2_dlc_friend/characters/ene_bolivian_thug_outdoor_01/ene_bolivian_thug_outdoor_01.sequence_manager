@@ -30,16 +30,16 @@
 		</filter>
 		
 		<sequence editable_state="true" name="'mat_security_manager'" once="true" triggable="true">		
-			<material_config 	name="'units/pd2_dlc_friend/characters/ene_bolivian_thug_outdoor_01/vars/ene_security_manager'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_friend/characters/ene_bolivian_thug_outdoor_01/vars/ene_security_manager'" synchronous="true" />
 		</sequence>	
 		<sequence editable_state="true" name="'mat_mex_thug_outdoor'" once="true" triggable="true">		
-			<run_sequence 		name="'mat_mex_thug_outdoor_'..pick('1','2')" />
+			<run_sequence 		start_time="0.05" name="'mat_mex_thug_outdoor_'..pick('1','2')" />
 		</sequence>	
 		<sequence editable_state="true" name="'mat_mex_thug_outdoor_1'" once="true" triggable="true">		
-			<material_config 	name="'units/pd2_dlc_friend/characters/ene_bolivian_thug_outdoor_01/vars/ene_mex_thug_outdoor_01'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_friend/characters/ene_bolivian_thug_outdoor_01/vars/ene_mex_thug_outdoor_01'" synchronous="true" />
 		</sequence>	
 		<sequence editable_state="true" name="'mat_mex_thug_outdoor_2'" once="true" triggable="true">		
-			<material_config 	name="'units/pd2_dlc_friend/characters/ene_bolivian_thug_outdoor_01/vars/ene_mex_thug_outdoor_02'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_friend/characters/ene_bolivian_thug_outdoor_01/vars/ene_mex_thug_outdoor_02'" synchronous="true" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'thug_outdoor'" once="true" triggable="true">

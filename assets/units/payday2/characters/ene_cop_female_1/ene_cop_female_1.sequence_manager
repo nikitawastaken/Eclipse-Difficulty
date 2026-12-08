@@ -114,30 +114,30 @@
 		</sequence>
 		
 		<sequence editable_state="true" name="'security'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_security_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_security_1'" synchronous="true" />
 		</sequence>			
 
 		<sequence editable_state="true" name="'green_security'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_security_4'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_security_4'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'cop'" once="true" triggable="true">		
 		</sequence>	
 
 		<sequence editable_state="true" name="'nyc_security'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_nyc_security_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_nyc_security_1'" synchronous="true" />
 		</sequence>	
 		
 		<sequence editable_state="true" name="'nyc_cop'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_nyc_cop_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_nyc_cop_1'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'la_cop'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_la_cop_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_la_cop_1'" synchronous="true" />
 		</sequence>	
 		
 		<sequence editable_state="true" name="'prisonguard'" once="true" triggable="true">		
-			<material_config 	name="'units/payday2/characters/ene_cop_1/vars/ene_prisonguard_male_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_cop_1/vars/ene_prisonguard_male_1'" synchronous="true" />
 		</sequence>	
 		
 		<sequence editable_state="true" name="'badges_security'" once="true" triggable="true">			

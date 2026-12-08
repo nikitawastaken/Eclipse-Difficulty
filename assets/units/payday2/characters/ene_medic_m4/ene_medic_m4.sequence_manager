@@ -15,7 +15,7 @@
 		</filter>
 
 		<sequence editable_state="true" name="'hvh_medic'" once="true" triggable="true">	
-			<material_config 	name="'units/payday2/characters/ene_medic_m4/vars/ene_medic_hvh_m4'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_medic_m4/vars/ene_medic_hvh_m4'" synchronous="true" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'medic_1'" once="true" triggable="true">		

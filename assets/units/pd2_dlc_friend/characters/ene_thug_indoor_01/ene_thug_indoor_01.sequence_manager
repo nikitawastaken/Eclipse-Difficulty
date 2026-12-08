@@ -34,20 +34,20 @@
 		</sequence>	
 		<sequence editable_state="true" name="'mat_thug_indoor_1'" once="true" triggable="true" />
 		<sequence editable_state="true" name="'mat_thug_indoor_2'" once="true" triggable="true">		
-			<material_config 	name="'units/pd2_dlc_friend/characters/ene_thug_indoor_01/vars/ene_thug_indoor_02'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_friend/characters/ene_thug_indoor_01/vars/ene_thug_indoor_02'" synchronous="true" />
 		</sequence>	
 
 		<sequence editable_state="true" name="'mat_mex_security_guard'" once="true" triggable="true">		
 			<run_sequence 		name="'mat_mex_security_guard_'..pick('1','2','3')" />
 		</sequence>	
 		<sequence editable_state="true" name="'mat_mex_security_guard_1'" once="true" triggable="true">		
-			<material_config 	name="'units/pd2_dlc_friend/characters/ene_thug_indoor_01/vars/ene_mex_security_guard_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_friend/characters/ene_thug_indoor_01/vars/ene_mex_security_guard_1'" synchronous="true" />
 		</sequence>	
 		<sequence editable_state="true" name="'mat_mex_security_guard_2'" once="true" triggable="true">		
-			<material_config 	name="'units/pd2_dlc_friend/characters/ene_thug_indoor_01/vars/ene_mex_security_guard_2'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_friend/characters/ene_thug_indoor_01/vars/ene_mex_security_guard_2'" synchronous="true" />
 		</sequence>	
 		<sequence editable_state="true" name="'mat_mex_security_guard_3'" once="true" triggable="true">		
-			<material_config 	name="'units/pd2_dlc_friend/characters/ene_thug_indoor_01/vars/ene_mex_security_guard_3'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_friend/characters/ene_thug_indoor_01/vars/ene_mex_security_guard_3'" synchronous="true" />
 		</sequence>	
 		
 		<sequence editable_state="true" name="'thug_indoor'" once="true" triggable="true">

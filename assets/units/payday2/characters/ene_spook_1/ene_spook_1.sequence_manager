@@ -25,7 +25,7 @@
 			
 		<sequence editable_state="true" name="'hvh_spook'" once="true" triggable="true">	
 			<set_variables 		is_hvh_spook="1" />
-			<material_config 	name="'units/payday2/characters/ene_spook_1/vars/ene_spook_hvh_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_spook_1/vars/ene_spook_hvh_1'" synchronous="true" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'spook_1'" once="true" triggable="true">			

@@ -205,12 +205,12 @@
 				
 		<sequence editable_state="true" name="'fbi_swat'" once="true" triggable="true">		
 			<set_variables 		is_fbi_swat="1" />
-			<material_config 	name="'units/pd2_dlc_mad/characters/ene_akan_cs_swat_ak47_ass/vars/ene_akan_fbi_swat_ak47_ass'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_mad/characters/ene_akan_cs_swat_ak47_ass/vars/ene_akan_fbi_swat_ak47_ass'" synchronous="true" />
 		</sequence>
 
 		<sequence editable_state="true" name="'city_swat'" once="true" triggable="true">	
 			<set_variables 		is_city_swat="1" />
-			<material_config 	name="'units/pd2_dlc_mad/characters/ene_akan_cs_swat_ak47_ass/vars/ene_akan_city_swat_ak47_ass'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_mad/characters/ene_akan_cs_swat_ak47_ass/vars/ene_akan_city_swat_ak47_ass'" synchronous="true" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'swat_1'" once="true" triggable="true">

@@ -28,7 +28,7 @@
 
 		<sequence editable_state="true" name="'hvh_taser'" once="true" triggable="true">	
 			<set_variables 		is_hvh_city_swat="1" />
-			<material_config 	name="'units/payday2/characters/ene_tazer_1/vars/ene_tazer_hvh_1'" synchronous="true" />
+			<material_config 	start_time="0.05" name="'units/payday2/characters/ene_tazer_1/vars/ene_tazer_hvh_1'" synchronous="true" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'taser_1'" once="true" triggable="true">

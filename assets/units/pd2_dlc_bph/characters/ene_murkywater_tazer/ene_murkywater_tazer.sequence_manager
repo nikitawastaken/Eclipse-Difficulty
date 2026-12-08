@@ -25,12 +25,6 @@
 			<sound 				action="'play'" event="'swat_heavy_visor_shatter'" object="'e_visor_shatter'" />
 		</sequence>
 
-
-		<sequence editable_state="true" name="'hvh_taser'" once="true" triggable="true">	
-			<set_variables 		is_hvh_city_swat="1" />
-			<material_config 	name="'units/payday2/characters/ene_tazer_1/vars/ene_tazer_hvh_1'" synchronous="true" />
-		</sequence>
-		
 		<sequence editable_state="true" name="'taser_1'" once="true" triggable="true">
 			<set_variables 		has_visor="1" />
 			
@@ -60,16 +54,6 @@
 			<object 			enabled="true" name="'g_helmet_lod8'" />
 			
 			<decal_mesh 		enabled="true" name="'dm_visor2'" />
-		</sequence>
-
-		<sequence editable_state="true" name="'hvh_taser_1'" once="true" triggable="true">
-			<run_sequence 		name="'taser_1'" />
-			<run_sequence 		name="'hvh_taser'" />
-		</sequence>
-		
-		<sequence editable_state="true" name="'hvh_taser_2'" once="true" triggable="true">
-			<run_sequence 		name="'taser_2'" />
-			<run_sequence 		name="'hvh_taser'" />
 		</sequence>
 <!--CUSTOM SEQUENCES END-->
 		<sequence editable_state="true" name="'kill_tazer_headshot'" triggable="true">

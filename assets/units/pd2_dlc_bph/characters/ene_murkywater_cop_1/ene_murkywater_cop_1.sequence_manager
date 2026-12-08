@@ -137,7 +137,7 @@
 
 		<sequence editable_state="true" name="'security'" once="true" triggable="true">		
 			<set_variables 		is_security="1" />
-			<material_config 	name="'units/pd2_dlc_bph/characters/ene_murkywater_cop_1/vars/ene_murkywater_security_1'"/>
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_bph/characters/ene_murkywater_cop_1/vars/ene_murkywater_security_1'"/>
 		</sequence>	
 		
 		<sequence editable_state="true" name="'cop'" once="true" triggable="true">		
@@ -146,7 +146,7 @@
 		
 		<sequence editable_state="true" name="'fbi'" once="true" triggable="true">		
 			<set_variables 		is_fbi="1" />
-			<material_config 	name="'units/pd2_dlc_bph/characters/ene_murkywater_cop_1/vars/ene_murkywater_agent_1'"/>
+			<material_config 	start_time="0.05" name="'units/pd2_dlc_bph/characters/ene_murkywater_cop_1/vars/ene_murkywater_agent_1'"/>
 		</sequence>	
 
 		<sequence editable_state="true" name="'security_1'" once="true" triggable="true">
