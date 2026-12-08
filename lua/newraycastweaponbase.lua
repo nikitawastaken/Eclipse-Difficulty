@@ -246,7 +246,7 @@ function NewRaycastWeaponBase:_get_spread(user_unit)
 	end
 
 	local current_spread_value = spread_values[current_state:get_movement_state()]
-	current_spread_value = current_spread_value + self._spread_firing
+	current_spread_value = current_spread_value + (self._spread_firing or 0)
 
 	local spread_x, spread_y
 	if type(current_spread_value) == "number" then
@@ -292,43 +292,43 @@ function NewRaycastWeaponBase:fire(...)
 		self._shots_fired_consecutively = self._shots_fired_consecutively + 1
 		self._spray_grace_period = tweak_data.upgrades.spray_n_pray_values.grace_period
 		self._kick_pattern_shots_fired = self._kick_pattern_shots_fired + 1
-	end
 
-	local in_steelsight = user_unit and alive(user_unit) and user_unit:movement() and user_unit:movement()._current_state and user_unit:movement()._current_state:full_steelsight()
+		local in_steelsight = user_unit and alive(user_unit) and user_unit:movement() and user_unit:movement()._current_state and user_unit:movement()._current_state:full_steelsight()
 
-	if self._spread_bloom then
-		local spread_bloom_data = self._spread_bloom[self:fire_mode()] or self._spread_bloom
-		local spread_bloom_add = spread_bloom_data and (in_steelsight and spread_bloom_data.add_steelsight or spread_bloom_data.add)
+		if self._spread_bloom then
+			local spread_bloom_data = self._spread_bloom[self:fire_mode()] or self._spread_bloom
+			local spread_bloom_add = spread_bloom_data and (in_steelsight and spread_bloom_data.add_steelsight or spread_bloom_data.add)
 
-		self._spread_firing = math.min(self._spread_firing + spread_bloom_add, self._spread_bloom.max)
-		self._spread_last_shot_t = (self:weapon_tweak_data().fire_mode_data and self:weapon_tweak_data().fire_mode_data.fire_rate or 0)
-			/ self:fire_rate_multiplier()
-			* self._spread_bloom.recovery_wait_multiplier
-	end
+			self._spread_firing = math.min(self._spread_firing + spread_bloom_add, self._spread_bloom.max)
+			self._spread_last_shot_t = (self:weapon_tweak_data().fire_mode_data and self:weapon_tweak_data().fire_mode_data.fire_rate or 0)
+				/ self:fire_rate_multiplier()
+				* self._spread_bloom.recovery_wait_multiplier
+		end
 
-	local user_unit = self._setup and self._setup.user_unit
-	local kick_pattern = self._kick_pattern and self._kick_pattern[self:fire_mode()] and self._kick_pattern[self:fire_mode()][in_steelsight and "steelsight" or "standing"]
+		local user_unit = self._setup and self._setup.user_unit
+		local kick_pattern = self._kick_pattern and self._kick_pattern[self:fire_mode()] and self._kick_pattern[self:fire_mode()][in_steelsight and "steelsight" or "standing"]
 
-	--		Eclipse:log_chat("Shots Fired: " .. tostring(self._kick_pattern_shots_fired))
-	--		Eclipse:log_chat("Pattern Index: " .. tostring(self._kick_pattern_index))
+		--		Eclipse:log_chat("Shots Fired: " .. tostring(self._kick_pattern_shots_fired))
+		--		Eclipse:log_chat("Pattern Index: " .. tostring(self._kick_pattern_index))
 
-	if kick_pattern and kick_pattern[self._kick_pattern_index] then
-		if kick_pattern[self._kick_pattern_index][2] and kick_pattern[self._kick_pattern_index][2] <= self._kick_pattern_shots_fired then
-			self._kick_pattern_index = math.min(self._kick_pattern_index + 1, #kick_pattern)
-		elseif kick_pattern[self._kick_pattern_index].persist and not self._use_persist_pattern then
-			self._use_persist_pattern = true
+		if kick_pattern and kick_pattern[self._kick_pattern_index] then
+			if kick_pattern[self._kick_pattern_index][2] and kick_pattern[self._kick_pattern_index][2] <= self._kick_pattern_shots_fired then
+				self._kick_pattern_index = math.min(self._kick_pattern_index + 1, #kick_pattern)
+			elseif kick_pattern[self._kick_pattern_index].persist and not self._use_persist_pattern then
+				self._use_persist_pattern = true
 
-			if self._use_persist_pattern then
-				--				Eclipse:log_chat("Using persist pattern!")
+				if self._use_persist_pattern then
+					--				Eclipse:log_chat("Using persist pattern!")
+				end
 			end
 		end
-	end
 
-	if self:weapon_tweak_data().kick_pattern_reset_t then
-		self._kick_pattern_reset_t = self:weapon_tweak_data().kick_pattern_reset_t
+		if self:weapon_tweak_data().kick_pattern_reset_t then
+			self._kick_pattern_reset_t = self:weapon_tweak_data().kick_pattern_reset_t
 
-		if self._kick_pattern_reset_t == self:weapon_tweak_data().kick_pattern_reset_t then
-			--	Eclipse:log_chat("Kick pattern reset time: " .. tostring(self._kick_pattern_reset_t))
+			if self._kick_pattern_reset_t == self:weapon_tweak_data().kick_pattern_reset_t then
+				--	Eclipse:log_chat("Kick pattern reset time: " .. tostring(self._kick_pattern_reset_t))
+			end
 		end
 	end
 
