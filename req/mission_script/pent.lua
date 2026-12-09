@@ -1,7 +1,17 @@
+local scripted_enemy = Eclipse.scripted_enemy
 local preferred = Eclipse.preferred
 local disabled = {
 	values = {
 		enabled = false,
+	},
+}
+local green_security = {
+	enemy = {
+		[scripted_enemy.green_security_1] = 2,
+		[scripted_enemy.green_security_2] = 2,
+		[scripted_enemy.green_security_3] = 2,
+		[scripted_enemy.green_security_4] = 1,
+		[scripted_enemy.green_security_5] = 2,
 	},
 }
 local sniper_trigger_times = {
@@ -124,6 +134,19 @@ return {
 			},
 		},
 	},
+	-- Replace regular security with green security
+	[100670] = green_security,
+	[100671] = green_security,
+	[100672] = green_security,
+	[100673] = green_security,
+	[100674] = green_security,
+	[100675] = green_security,
+	[100676] = green_security,
+	[100677] = green_security,
+	[100678] = green_security,
+	[100679] = green_security,
+	[101750] = green_security,
+	[101948] = green_security,
 	--Fixed snipers being able to spawn only once
 	[100368] = sniper_trigger_times,
 	[100369] = sniper_trigger_times,

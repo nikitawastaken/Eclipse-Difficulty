@@ -737,6 +737,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	add_package(self.election_day_3_skip1, security_2_package)
 	add_package(self.election_day_3_skip2, security_2_package)
 	add_package(self.brb, security_2_package)
+	add_package(self.pent, security_2_package)
 	add_package(self.corp, security_2_package)
 
 	local us_army_package = "packages/custom/us_army"
