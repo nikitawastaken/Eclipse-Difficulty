@@ -1,17 +1,18 @@
 local scripted_enemy = Eclipse.scripted_enemy
 local preferred = Eclipse.preferred
-local mendoza = {
-	enemy = {
-		Idstring("units/payday2/characters/ene_gang_mexican_1/ene_gang_mexican_1"),
-		Idstring("units/payday2/characters/ene_gang_mexican_2/ene_gang_mexican_2"),
-		Idstring("units/payday2/characters/ene_gang_mexican_3/ene_gang_mexican_3"),
-		Idstring("units/payday2/characters/ene_gang_mexican_4/ene_gang_mexican_4"),
-	},
+local mendoza_enemy = {
+	Idstring("units/payday2/characters/ene_gang_mexican_1/ene_gang_mexican_1"),
+	Idstring("units/payday2/characters/ene_gang_mexican_2/ene_gang_mexican_2"),
+	Idstring("units/payday2/characters/ene_gang_mexican_3/ene_gang_mexican_3"),
+	Idstring("units/payday2/characters/ene_gang_mexican_4/ene_gang_mexican_4"),
+}
+local mendoza = { 
 	values = {
 		team = "law1",
 	},
+	enemy = mendoza_enemy,	
 }
-local fbi_agents = {
+local fbi_agent_enemy = {
 	Idstring("units/payday2/characters/ene_fbi_office_1/ene_fbi_office_1"),
 	Idstring("units/payday2/characters/ene_fbi_office_2/ene_fbi_office_2"),
 	Idstring("units/payday2/characters/ene_fbi_office_3/ene_fbi_office_3"),
@@ -21,21 +22,20 @@ local fbi_agents = {
 	Idstring("units/payday2/characters/ene_fbi_female_3/ene_fbi_female_3"),
 	Idstring("units/payday2/characters/ene_fbi_female_4/ene_fbi_female_4"),
 }
+local fbi_agent = {
+	enemy = fbi_agent_enemy,
+}
 local fbi_light = {
-	enemy = {
-		[scripted_enemy.fbi_2] = 2,
-		[scripted_enemy.fbi_1] = 1,
-	},
+	enemy = scripted_enemy.fbi_3,
 }
 local fbi_medium = {
 	enemy = {
-		[scripted_enemy.ready_team_1] = 2,
+		[scripted_enemy.ready_team_1] = 1,
 		[scripted_enemy.fbi_3] = 1,
 	},
 }
-local fbi_heavy = { enemy = scripted_enemy.ready_team_1 }
-local fbi_office = {
-	enemy = fbi_agents,
+local fbi_heavy = { 
+	enemy = scripted_enemy.ready_team_1,
 }
 local bridge_spawn = {
 	values = {
@@ -61,12 +61,12 @@ return {
 	},
 	-- Scripted FBI guys
 	-- "Office" FBI (ene_fbi_1 and 2 in vanilla)
-	[100865] = fbi_office,
-	[100866] = fbi_office,
-	[101112] = fbi_office,
-	[101118] = fbi_office,
-	[101126] = fbi_office,
-	[101134] = fbi_office,
+	[100865] = fbi_agent,
+	[100866] = fbi_agent,
+	[101112] = fbi_agent,
+	[101118] = fbi_agent,
+	[101126] = fbi_agent,
+	[101134] = fbi_agent,
 	-- "Light" FBI (ene_fbi_3 in vanilla)
 	[101091] = fbi_light,
 	[101092] = fbi_light,
@@ -118,7 +118,6 @@ return {
 	[100789] = mendoza,
 	[100790] = mendoza,
 	[100791] = mendoza,
-	[100792] = mendoza,
 	[100793] = mendoza,
 	[100794] = mendoza,
 	[100795] = mendoza,
