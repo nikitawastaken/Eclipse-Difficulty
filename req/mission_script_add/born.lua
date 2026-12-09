@@ -1,7 +1,6 @@
 ---@module Biker Heist Day 1
 local M = {}
 local scripted_enemy = Eclipse.scripted_enemy
-local cloaker = scripted_enemy.cloaker
 
 local get_hiding_cloaker_so_opts = Eclipse.utils.get_hiding_cloaker_so_opts
 
@@ -12,14 +11,14 @@ local opts_swat_group = {
 
 local optsBesiegeDummyCloaker_1 = {
 	trigger_times = 0,
-	enemy = cloaker,
+	enemy = scripted_enemy.cloaker,
 	participate_to_group_ai = true,
 	spawn_action = "e_sp_over_3m_fwd_2m_roll",
 	enabled = true,
 }
 local optsBesiegeDummyCloaker_2 = {
 	trigger_times = 0,
-	enemy = cloaker,
+	enemy = scripted_enemy.cloaker,
 	participate_to_group_ai = true,
 	spawn_action = "e_sp_crh_to_std_rifle",
 	enabled = true,

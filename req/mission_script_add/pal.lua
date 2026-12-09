@@ -9,8 +9,6 @@ local is_eclipse = Eclipse.utils.is_eclipse()
 local is_pro_job = Eclipse.utils.is_pro_job()
 local enabled_chance_elite_shield_blockade = math.random() <= 0.2 + (is_pro_job and 0.2 or 0)
 
-local elite_sniper = scripted_enemy.elite_sniper
-
 local optsSniper_1 = {
 	enemy = scripted_enemy.sniper,
 	on_executed = {

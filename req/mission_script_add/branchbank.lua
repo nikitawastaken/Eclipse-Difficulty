@@ -8,9 +8,6 @@ local scripted_enemy = Eclipse.scripted_enemy
 
 local ambush_event_chance = math.random() <= 0.5
 
-local cloaker = scripted_enemy.cloaker
-local taser = scripted_enemy.taser_1
-
 local random_dozers = {
 	scripted_enemy.bulldozer_1,
 	scripted_enemy.bulldozer_2,

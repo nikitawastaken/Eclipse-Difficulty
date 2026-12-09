@@ -9,36 +9,34 @@ local is_eclipse = Eclipse.utils.is_eclipse()
 local is_pro_job = Eclipse.utils.is_pro_job()
 local cloaker_amount = (is_eclipse and 3 or 2) + (is_pro_job and 1 or 0)
 
-local cloaker = scripted_enemy.cloaker
-
 local enabled_chance_cloakers = math.random() <= 0.4 + (is_pro_job and 0.2 or 0)
 
 local optsCloaker_1 = {
-	enemy = cloaker,
+	enemy = scripted_enemy.cloaker,
 	participate_to_group_ai = true,
 	on_executed = { { id = 400005, delay = 0 } },
 	enabled = overkill_and_above and enabled_chance_cloakers,
 }
 local optsCloaker_2 = {
-	enemy = cloaker,
+	enemy = scripted_enemy.cloaker,
 	participate_to_group_ai = true,
 	on_executed = { { id = 400006, delay = 0 } },
 	enabled = overkill_and_above and enabled_chance_cloakers,
 }
 local optsCloaker_3 = {
-	enemy = cloaker,
+	enemy = scripted_enemy.cloaker,
 	participate_to_group_ai = true,
 	on_executed = { { id = 400007, delay = 0 } },
 	enabled = overkill_and_above and enabled_chance_cloakers,
 }
 local optsCloaker_4 = {
-	enemy = cloaker,
+	enemy = scripted_enemy.cloaker,
 	participate_to_group_ai = true,
 	on_executed = { { id = 400008, delay = 0 } },
 	enabled = overkill_and_above and enabled_chance_cloakers,
 }
 local optsCloaker_5 = {
-	enemy = cloaker,
+	enemy = scripted_enemy.cloaker,
 	participate_to_group_ai = true,
 	on_executed = { { id = 400009, delay = 0 } },
 	enabled = overkill_and_above and enabled_chance_cloakers,

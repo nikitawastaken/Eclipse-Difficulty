@@ -4,18 +4,16 @@ local scripted_enemy = Eclipse.scripted_enemy
 
 local get_hiding_cloaker_so_opts = Eclipse.utils.get_hiding_cloaker_so_opts
 
-local cloaker = scripted_enemy.cloaker
-
 local optsBesiegeDummyCloaker_1 = {
 	trigger_times = 0,
-	enemy = cloaker,
+	enemy = scripted_enemy.cloaker,
 	participate_to_group_ai = true,
 	spawn_action = "e_sp_run_jump_far",
 	enabled = true,
 }
 local optsBesiegeDummyCloaker_2 = {
 	trigger_times = 0,
-	enemy = cloaker,
+	enemy = scripted_enemy.cloaker,
 	participate_to_group_ai = true,
 	enabled = true,
 }

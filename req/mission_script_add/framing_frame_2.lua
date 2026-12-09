@@ -8,14 +8,11 @@ local enabled_chance_dozer = math.random() <= 0.45
 
 local swat_1 = overkill_and_above and scripted_enemy.heavy_swat_1 or scripted_enemy.swat_1
 local swat_2 = overkill_and_above and scripted_enemy.heavy_swat_2 or scripted_enemy.swat_2
-local shield = is_eclipse and scripted_enemy.elite_shield or scripted_enemy.shield
-local taser = scripted_enemy.taser_1
-local black_bulldozer = scripted_enemy.bulldozer_2
 
 local swats = { [swat_1] = 2, [swat_2] = 1 }
 
 local optsBulldozer = {
-	enemy = black_bulldozer,
+	enemy = scripted_enemy.bulldozer_2,
 	spawn_action = "e_sp_armored_truck_1st",
 	on_executed = { { id = 400002, delay = 0 }, { id = 400010, delay = 0 } },
 	enabled = overkill_and_above and enabled_chance_dozer,
@@ -27,13 +24,13 @@ local optsSWAT = {
 	enabled = true,
 }
 local optsTaser = {
-	enemy = taser,
+	enemy = scripted_enemy.taser_1,
 	spawn_action = "e_sp_armored_truck_1st",
 	on_executed = { { id = 400010, delay = 0 } },
 	enabled = true,
 }
 local optsShield = {
-	enemy = shield,
+	enemy = is_eclipse and scripted_enemy.elite_shield or scripted_enemy.shield,
 	spawn_action = "e_sp_armored_truck_1st",
 	on_executed = { { id = 400010, delay = 0 } },
 	enabled = true,

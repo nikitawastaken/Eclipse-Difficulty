@@ -8,11 +8,8 @@ local normal_and_above, overkill_and_above = Eclipse.utils.diff_threshold()
 
 local enabled_chance_wall_cloaker = math.random() <= 0.4
 
-local cloaker = scripted_enemy.cloaker
-local sniper = scripted_enemy.sniper
-
 local optsCloaker = {
-	enemy = cloaker,
+	enemy = scripted_enemy.cloaker,
 	participate_to_group_ai = true,
 	enabled = enabled_chance_wall_cloaker,
 	on_executed = {
@@ -20,14 +17,14 @@ local optsCloaker = {
 	},
 }
 local optsSniper_1 = {
-	enemy = sniper,
+	enemy = scripted_enemy.sniper,
 	enabled = true,
 	on_executed = {
 		{ id = 400019, delay = 0 },
 	},
 }
 local optsSniper_2 = {
-	enemy = sniper,
+	enemy = scripted_enemy.sniper,
 	enabled = true,
 	spawn_action = "e_sp_up_ledge",
 	on_executed = {
@@ -35,7 +32,7 @@ local optsSniper_2 = {
 	},
 }
 local optsSniper_3 = {
-	enemy = sniper,
+	enemy = scripted_enemy.sniper,
 	enabled = true,
 	spawn_action = "e_sp_up_ledge",
 	on_executed = {

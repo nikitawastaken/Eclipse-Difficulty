@@ -14,29 +14,19 @@ local is_eclipse_pro = Eclipse.utils.is_eclipse_pro()
 local sniper_amount = normal and 2 or hard and 3 or 4
 local snipers_respawn = (is_eclipse and 120 or 180) - (is_pro_job and 30 or 0)
 
-local sniper = scripted_enemy.sniper
-local green_bulldozer = scripted_enemy.bulldozer_1
-local black_bulldozer = scripted_enemy.bulldozer_2
-local elite_ben_bulldozer = scripted_enemy.elite_bulldozer_1
-local elite_skull_bulldozer = scripted_enemy.elite_bulldozer_2
-local cloaker = scripted_enemy.cloaker
-local medic = scripted_enemy.medic_1
-local taser = scripted_enemy.taser_1
-local heavy_swat_sg = scripted_enemy.heavy_swat_2
-
 local random_dozers = {
-	green_bulldozer,
-	black_bulldozer,
+	scripted_enemy.bulldozer_1,
+	scripted_enemy.bulldozer_2,
 }
 local random_elite_dozers = {
-	elite_ben_bulldozer,
-	elite_skull_bulldozer,
+	scripted_enemy.elite_bulldozer_1,
+	scripted_enemy.elite_bulldozer_2,
 }
 local bulldozers = is_eclipse_pro and random_elite_dozers or random_dozers
 local specials = {
-	[taser] = 3,
-	[medic] = 2,
-	[cloaker] = 1,
+	[scripted_enemy.taser_1] = 3,
+	[scripted_enemy.medic_1] = 2,
+	[scripted_enemy.cloaker] = 1,
 }
 
 local chopper_delay = 300 - (diff_i_no_easy * 15) - (is_pro_job and 45 or 0)
@@ -51,7 +41,7 @@ local optsHuntSO = {
 }
 
 local optsSWAT_heli = {
-	enemy = heavy_swat_sg,
+	enemy = scripted_enemy.heavy_swat_2,
 	spawn_action = "e_sp_down_16m_right",
 	on_executed = { { id = 400050, delay = 0 } },
 	enabled = true,
@@ -127,7 +117,7 @@ local optsspawnswatchopper = {
 }
 
 local optsSniper_1 = {
-	enemy = sniper,
+	enemy = scripted_enemy.sniper,
 	spawn_action = "e_sp_clk_3_5m_dwn_vent_var2",
 	on_executed = {
 		{ id = 400005, delay = 0 },
@@ -135,7 +125,7 @@ local optsSniper_1 = {
 	enabled = true,
 }
 local optsSniper_2 = {
-	enemy = sniper,
+	enemy = scripted_enemy.sniper,
 	spawn_action = "e_sp_clk_3_5m_dwn_vent_var2",
 	on_executed = {
 		{ id = 400006, delay = 0 },
@@ -143,7 +133,7 @@ local optsSniper_2 = {
 	enabled = true,
 }
 local optsSniper_3 = {
-	enemy = sniper,
+	enemy = scripted_enemy.sniper,
 	spawn_action = "e_sp_clk_3_5m_dwn_vent_var2",
 	on_executed = {
 		{ id = 400008, delay = 0 },
@@ -151,7 +141,7 @@ local optsSniper_3 = {
 	enabled = true,
 }
 local optsSniper_4 = {
-	enemy = sniper,
+	enemy = scripted_enemy.sniper,
 	spawn_action = "e_sp_clk_3_5m_dwn_vent_var2",
 	on_executed = {
 		{ id = 400007, delay = 0 },
@@ -159,7 +149,7 @@ local optsSniper_4 = {
 	enabled = true,
 }
 local optsSniper_5 = {
-	enemy = sniper,
+	enemy = scripted_enemy.sniper,
 	spawn_action = "e_sp_dwn_5m",
 	on_executed = {
 		{ id = 400009, delay = 0 },

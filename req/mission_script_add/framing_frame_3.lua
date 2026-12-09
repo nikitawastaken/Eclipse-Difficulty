@@ -3,10 +3,9 @@ local M = {}
 local get_navlink_so_opts = Eclipse.utils.get_navlink_so_opts
 
 local scripted_enemy = Eclipse.scripted_enemy
-local sniper = scripted_enemy.sniper
 
 local optsSniper_1 = {
-	enemy = sniper,
+	enemy = scripted_enemy.sniper,
 	spawn_action = "e_sp_down_9_6m",
 	on_executed = {
 		{ id = 400005, delay = 0 },
@@ -14,7 +13,7 @@ local optsSniper_1 = {
 	enabled = true,
 }
 local optsSniper_2 = {
-	enemy = sniper,
+	enemy = scripted_enemy.sniper,
 	spawn_action = "e_sp_down_9_6m",
 	on_executed = {
 		{ id = 400006, delay = 0 },
@@ -22,14 +21,14 @@ local optsSniper_2 = {
 	enabled = true,
 }
 local optsSniper_3 = {
-	enemy = sniper,
+	enemy = scripted_enemy.sniper,
 	on_executed = {
 		{ id = 400007, delay = 0 },
 	},
 	enabled = true,
 }
 local optsSniper_4 = {
-	enemy = sniper,
+	enemy = scripted_enemy.sniper,
 	on_executed = {
 		{ id = 400008, delay = 0 },
 	},

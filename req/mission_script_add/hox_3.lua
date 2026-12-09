@@ -4,21 +4,16 @@ local scripted_enemy = Eclipse.scripted_enemy
 local is_eclipse = Eclipse.utils.is_eclipse()
 local is_pro_job = Eclipse.utils.is_pro_job()
 local is_eclipse_pro = Eclipse.utils.is_eclipse_pro()
-local elite_bulldozer_skull = scripted_enemy.elite_bulldozer_2
-local elite_bulldozer_neil = scripted_enemy.elite_bulldozer_1
-local green_bulldozer = scripted_enemy.bulldozer_1
-local black_bulldozer = scripted_enemy.bulldozer_2
-local cloaker = scripted_enemy.cloaker
 
 local get_hiding_cloaker_so_opts = Eclipse.utils.get_hiding_cloaker_so_opts
 
 local random_dozers = {
-	green_bulldozer,
-	black_bulldozer,
+	scripted_enemy.bulldozer_1,
+	scripted_enemy.bulldozer_2,
 }
 local random_elite_dozers = {
-	elite_bulldozer_neil,
-	elite_bulldozer_skull,
+	scripted_enemy.elite_bulldozer_1,
+	scripted_enemy.elite_bulldozer_2,
 }
 
 local optsBesiegeDummy = {
@@ -222,14 +217,14 @@ local spawn_dozers = {
 
 local optsBesiegeDummyCloaker_1 = {
 	trigger_times = 0,
-	enemy = cloaker,
+	enemy = scripted_enemy.cloaker,
 	participate_to_group_ai = true,
 	spawn_action = "e_sp_clk_up_water",
 	enabled = true,
 }
 local optsBesiegeDummyCloaker_2 = {
 	trigger_times = 0,
-	enemy = cloaker,
+	enemy = scripted_enemy.cloaker,
 	participate_to_group_ai = true,
 	enabled = true,
 }

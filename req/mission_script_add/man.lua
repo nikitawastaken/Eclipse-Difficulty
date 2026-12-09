@@ -13,26 +13,19 @@ local dozers_respawn = (is_eclipse and 300 or 360) - (is_pro_job and 60 or 0)
 local dozer_event = not normal or (is_pro_job and normal) and true or false
 local taser_roof_chance = math.random() <= 0.4
 
-local cloaker = scripted_enemy.cloaker
-local taser = scripted_enemy.taser_1
-local green_bulldozer = scripted_enemy.bulldozer_1
-local black_bulldozer = scripted_enemy.bulldozer_2
-local elite_ben_bulldozer = scripted_enemy.elite_bulldozer_1
-local elite_skull_bulldozer = scripted_enemy.elite_bulldozer_2
-
 local random_dozers = {
-	green_bulldozer,
-	black_bulldozer,
+	scripted_enemy.bulldozer_1,
+	scripted_enemy.bulldozer_2,
 }
 local random_elite_dozers = {
-	elite_ben_bulldozer,
-	elite_skull_bulldozer,
+	scripted_enemy.elite_bulldozer_1,
+	scripted_enemy.elite_bulldozer_2,
 }
 local bulldozer = is_eclipse_pro and random_elite_dozers or random_dozers
 
 local optsBesiegeDummyCloaker = {
 	trigger_times = 0,
-	enemy = cloaker,
+	enemy = scripted_enemy.cloaker,
 	participate_to_group_ai = true,
 	spawn_action = "e_sp_clk_exit_vent_1_5m",
 	enabled = true,
@@ -47,13 +40,13 @@ local optsPreferedCloakerAdd1 = {
 	enabled = true,
 }
 local optsTaser = {
-	enemy = taser,
+	enemy = scripted_enemy.taser_1,
 	spawn_action = "e_sp_down_16m_right",
 	on_executed = { { id = 400012, delay = 0 } },
 	enabled = true,
 }
 local optsTaser_Ambush = {
-	enemy = taser,
+	enemy = scripted_enemy.taser_1,
 	enabled = true,
 }
 local optsBulldozer = {
