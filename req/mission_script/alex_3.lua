@@ -7,6 +7,9 @@ local mendoza = {
 		Idstring("units/payday2/characters/ene_gang_mexican_3/ene_gang_mexican_3"),
 		Idstring("units/payday2/characters/ene_gang_mexican_4/ene_gang_mexican_4"),
 	},
+	values = {
+		team = "law1",
+	},
 }
 local fbi_agents = {
 	Idstring("units/payday2/characters/ene_fbi_office_1/ene_fbi_office_1"),
@@ -31,13 +34,8 @@ local fbi_medium = {
 	},
 }
 local fbi_heavy = { enemy = scripted_enemy.ready_team_1 }
-local fbi_agent = {
+local fbi_office = {
 	enemy = fbi_agents,
-}
-local gangster_team = {
-	values = {
-		team = "law1",
-	},
 }
 local bridge_spawn = {
 	values = {
@@ -61,61 +59,14 @@ return {
 	[101122] = { -- 75 (difficulty element)
 		hunt = true,
 	},
-	-- Set gangsters to law team (they are not supposed to shoot the cops)
-	[100506] = gangster_team,
-	[100507] = gangster_team,
-	[100788] = gangster_team,
-	[100789] = gangster_team,
-	[100790] = gangster_team,
-	[100791] = gangster_team,
-	[100793] = gangster_team,
-	[100794] = gangster_team,
-	[100796] = gangster_team,
-	[100797] = gangster_team,
-	[101124] = gangster_team,
-	[101130] = gangster_team,
-	[101132] = gangster_team,
-	[101138] = gangster_team,
-	[101140] = gangster_team,
-	[101178] = gangster_team,
-	[101179] = gangster_team,
-	[101180] = gangster_team,
-	[101181] = gangster_team,
-	[101182] = gangster_team,
-	[101183] = gangster_team,
-	[101184] = gangster_team,
-	-- Spawn Group delays
-	[101145] = bridge_spawn,
-	[101156] = bridge_spawn,
-	[101162] = bridge_spawn,
-	[101173] = bridge_spawn,
-	[100973] = cloaker_spawn,
-	[100976] = cloaker_spawn,
-	[100977] = cloaker_spawn,
-	[100978] = cloaker_spawn,
-	-- Scripted Mendozas
-	-- Rats (day 3)
-	[100506] = mendoza,
-	[100507] = mendoza,
-	[100508] = mendoza,
-	[100509] = mendoza,
-	[100510] = mendoza,
-	[100511] = mendoza,
-	-- Car 'Dozas
-	[101124] = mendoza,
-	[101130] = mendoza,
-	[101132] = mendoza,
-	[101138] = mendoza,
-	[101140] = mendoza,
-	[100511] = mendoza,
 	-- Scripted FBI guys
 	-- "Office" FBI (ene_fbi_1 and 2 in vanilla)
-	[100865] = fbi_agent,
-	[100866] = fbi_agent,
-	[101112] = fbi_agent,
-	[101118] = fbi_agent,
-	[101126] = fbi_agent,
-	[101134] = fbi_agent,
+	[100865] = fbi_office,
+	[100866] = fbi_office,
+	[101112] = fbi_office,
+	[101118] = fbi_office,
+	[101126] = fbi_office,
+	[101134] = fbi_office,
 	-- "Light" FBI (ene_fbi_3 in vanilla)
 	[101091] = fbi_light,
 	[101092] = fbi_light,
@@ -142,4 +93,44 @@ return {
 	[101120] = fbi_heavy,
 	[101128] = fbi_heavy,
 	[101136] = fbi_heavy,
+	-- Scripted Mendozas
+	-- Set gangsters to law team (they are not supposed to shoot the cops)
+	[100506] = mendoza,
+	[100507] = mendoza,
+	[100508] = mendoza,
+	[100509] = mendoza,
+	[100510] = mendoza,
+	[100511] = mendoza,
+	[101124] = mendoza,
+	[101130] = mendoza,
+	[101132] = mendoza,
+	[101138] = mendoza,
+	[101140] = mendoza,
+	[101177] = mendoza,
+	[101178] = mendoza,
+	[101179] = mendoza,
+	[101180] = mendoza,
+	[101181] = mendoza,
+	[101182] = mendoza,
+	[101183] = mendoza,
+	[101184] = mendoza,
+	[100788] = mendoza,
+	[100789] = mendoza,
+	[100790] = mendoza,
+	[100791] = mendoza,
+	[100792] = mendoza,
+	[100793] = mendoza,
+	[100794] = mendoza,
+	[100795] = mendoza,
+	[100796] = mendoza,
+	[100797] = mendoza,
+	-- Spawn Group delays
+	[101145] = bridge_spawn,
+	[101156] = bridge_spawn,
+	[101162] = bridge_spawn,
+	[101173] = bridge_spawn,
+	[100973] = cloaker_spawn,
+	[100976] = cloaker_spawn,
+	[100977] = cloaker_spawn,
+	[100978] = cloaker_spawn,
 }
