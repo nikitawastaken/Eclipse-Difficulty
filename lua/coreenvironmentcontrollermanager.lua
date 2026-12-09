@@ -267,6 +267,10 @@ Hooks:PostHook(CoreEnvironmentControllerManager, "init", "eclipse_init", functio
 	end
 end)
 
+function CoreEnvironmentControllerManager:modify_saturation(saturation)
+	self._default_saturation = saturation or self._GAME_DEFAULT_SATURATION
+end
+
 Hooks:OverrideFunction(CoreEnvironmentControllerManager, "hit_feedback_front", function(self)
 	if use_old_hitflash then
 		self._hit_front = math.min(self._hit_front + self._hit_amount, 1)

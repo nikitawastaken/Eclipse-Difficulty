@@ -620,6 +620,7 @@ function M.client_load_environment(level_tweak, environment_name, color_grading,
 	local saturation = environment_data.saturation_value
 	if environment_data.saturation_value then
 		Eclipse.saturation_value = saturation
+		managers.environment_controller:modify_saturation(saturation)
 	end
 
 	if environment_data.flashlights_on ~= nil then
