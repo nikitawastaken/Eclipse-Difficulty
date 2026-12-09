@@ -82,7 +82,7 @@ M.elements = {
 	Eclipse.mission_elements.gen_so(400008, "cloaker_hide_so_6", Vector3(1339, -1424, 1000), Rotation(180, 0, 0), optsCloaker_Hide_SpotSO_3),
 	Eclipse.mission_elements.gen_so(400009, "cloaker_hide_so_7", Vector3(-667.477, 1242.322, 1000), Rotation(135, 0, 0), optsCloaker_Hide_SpotSO_1),
 	Eclipse.mission_elements.gen_so(400010, "cloaker_hide_so_8", Vector3(1712, -1363, 400), Rotation(0, 0, 0), optsCloaker_Hide_SpotSO_3),
-	Eclipse.mission_elements.gen_so(400011, "cloaker_hide_so_9", Vector3(-2061, -1383, 0), Rotation(0, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(400011, "cloaker_hide_so_9", Vector3(-2061, -1383, 0), Rotation(0, 0, 0), optsCloaker_Hide_SpotSO_4),
 	Eclipse.mission_elements.gen_so(400012, "cloaker_hide_so_10", Vector3(-1242.360, -1297.438, 0), Rotation(-46, 0, 0), optsCloaker_Hide_SpotSO_3),
 	Eclipse.mission_elements.gen_so(400013, "cloaker_hide_so_11", Vector3(1402.970, -604.770, 0), Rotation(-137, 0, 0), optsCloaker_Hide_SpotSO_2),
 	Eclipse.mission_elements.gen_so(400014, "cloaker_hide_so_12", Vector3(-1530, 757, 1000), Rotation(90, 0, 0), optsCloaker_Hide_SpotSO_1),
