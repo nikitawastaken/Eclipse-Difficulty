@@ -6,11 +6,11 @@ local mendoza_enemy = {
 	Idstring("units/payday2/characters/ene_gang_mexican_3/ene_gang_mexican_3"),
 	Idstring("units/payday2/characters/ene_gang_mexican_4/ene_gang_mexican_4"),
 }
-local mendoza = { 
+local mendoza = {
 	values = {
 		team = "law1",
 	},
-	enemy = mendoza_enemy,	
+	enemy = mendoza_enemy,
 }
 local fbi_agent_enemy = {
 	Idstring("units/payday2/characters/ene_fbi_office_1/ene_fbi_office_1"),
@@ -34,7 +34,7 @@ local fbi_medium = {
 		[scripted_enemy.fbi_3] = 1,
 	},
 }
-local fbi_heavy = { 
+local fbi_heavy = {
 	enemy = scripted_enemy.ready_team_1,
 }
 local bridge_spawn = {
