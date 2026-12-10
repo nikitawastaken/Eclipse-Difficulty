@@ -1286,8 +1286,13 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["auc_05"] = 1,
 	}
 	self.vit.random_environments = {
-		["vit_cg"] = 3,
-		["vit_dawn"] = 1,
+		["vit_cg"] = 1,
+		["vit_dawn"] = 2,
+	}
+	self.pent.random_environments = {
+		["pent_1"] = 3,
+		["pent_2"] = 1,
+		["pent_3"] = 2,
 	}
 
 	-- Turn festive Hoxton Breakout, Breakin' Feds and Buluc's Mansion into separate levels
