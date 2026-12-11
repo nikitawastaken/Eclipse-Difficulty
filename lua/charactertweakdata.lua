@@ -876,13 +876,14 @@ function CharacterTweakData:_presets(tweak_data, ...)
 	presets.surrender.easy = {
 		base_chance = 0,
 		significant_chance = 0,
+		violence_timeout = 0,
 		reasons = {
 			pants_down = 1,
 			weapon_down = 0.5,
-			not_assault = 0.4,
-			flanked = 0.3,
-			unaware_of_aggressor = 0.15,
-			isolated = 0.1,
+			flanked = 0.35,
+			unaware_of_aggressor = 0.3,
+			not_assault = 0.25,
+			isolated = 0.2,
 		},
 		factors = {
 			health = {
@@ -890,7 +891,7 @@ function CharacterTweakData:_presets(tweak_data, ...)
 				[0.0] = 0.75,
 			},
 			aggressor_dis = {
-				[100] = 0.3,
+				[100] = 0.25,
 				[800] = 0,
 			},
 		},
@@ -900,12 +901,12 @@ function CharacterTweakData:_presets(tweak_data, ...)
 		significant_chance = 0,
 		violence_timeout = 1,
 		reasons = {
-			pants_down = 0.75,
+			pants_down = 0.9,
 			weapon_down = 0.4,
-			not_assault = 0.3,
-			flanked = 0.2,
-			unaware_of_aggressor = 0.1,
-			isolated = 0.05,
+			flanked = 0.25,
+			unaware_of_aggressor = 0.2,
+			not_assault = 0.15,
+			isolated = 0.1,
 		},
 		factors = {
 			health = {
@@ -913,7 +914,7 @@ function CharacterTweakData:_presets(tweak_data, ...)
 				[0.0] = 0.5,
 			},
 			aggressor_dis = {
-				[100] = 0.2,
+				[100] = 0.15,
 				[800] = 0,
 			},
 		},
@@ -923,11 +924,11 @@ function CharacterTweakData:_presets(tweak_data, ...)
 		significant_chance = 0,
 		violence_timeout = 2,
 		reasons = {
-			pants_down = 0.5,
+			pants_down = 0.8,
 			weapon_down = 0.3,
-			not_assault = 0.2,
-			flanked = 0.1,
-			unaware_of_aggressor = 0.05,
+			flanked = 0.15,
+			unaware_of_aggressor = 0.1,
+			not_assault = 0.05,
 			isolated = 0,
 		},
 		factors = {
@@ -936,7 +937,7 @@ function CharacterTweakData:_presets(tweak_data, ...)
 				[0.0] = 0.25,
 			},
 			aggressor_dis = {
-				[100] = 0.1,
+				[100] = 0.05,
 				[800] = 0,
 			},
 		},
@@ -948,10 +949,10 @@ function CharacterTweakData:_presets(tweak_data, ...)
 		significant_chance = 0,
 		reasons = {
 			pants_down = 0,
-			not_assault = 0.4,
 			weapon_down = 0,
 			flanked = 0,
 			unaware_of_aggressor = 0,
+			not_assault = 0.3,
 			isolated = 0,
 		},
 		factors = {
@@ -1328,8 +1329,8 @@ Hooks:PostHook(CharacterTweakData, "init", "eclipse_init", function(self, tweak_
 	self.city_swat.no_arrest = false
 
 	self.city_heavy_swat = deep_clone(self.fbi_heavy_swat)
-	self.city_heavy_swat.HEALTH_INIT = 28
-	self.city_heavy_swat.headshot_dmg_mul = 2.5 -- 112 head health
+	self.city_heavy_swat.HEALTH_INIT = 24
+	self.city_heavy_swat.headshot_dmg_mul = 2.5 -- 96 head health
 	self.city_heavy_swat.surrender = self.presets.surrender.no_assault
 	self.city_heavy_swat.suppression = self.presets.suppression.very_hard
 	table.insert(self._enemy_list, "city_heavy_swat")

@@ -414,7 +414,8 @@ CopLogicBase.surrender_chk_funcs = {
 
 	pants_down = function(data, aggressor_unit, surrender_data)
 		local not_cool_t = data.unit:movement():not_cool_t()
-		if (not not_cool_t or data.t - not_cool_t < 1.5) and not managers.groupai:state():enemy_weapons_hot() then
+		--	if (not not_cool_t or data.t - not_cool_t < 1.5) and not managers.groupai:state():enemy_weapons_hot() then
+		if (not not_cool_t or data.t - not_cool_t < 0.5) and not managers.groupai:state():enemy_weapons_hot() then
 			return 1 - surrender_data
 		end
 	end,
