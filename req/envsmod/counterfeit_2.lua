@@ -7,10 +7,11 @@ return {
 		"color_nice_classic",
 		"color_bhd_classic",
 		"color_xxxgen",
+		"color_pinky",
 	},
 	environment_override = {
 		["environments/pd2_pal_basement/pd2_pal_basement"] = tostring(Eclipse.mod_path) .. "assets/environments/custom/counterfeit_evening_basement.custom_xml",
-		["environments/pd2_pal_outdoor/pd2_pal_outdoor"] = tostring(Eclipse.mod_path) .. "assets/environments/custom/counterfeit_evening_outside.custom_xml",
+		["environments/pd2_pal_outdoor/pd2_pal_outdoor"] = tostring(Eclipse.mod_path) .. "assets/environments/custom/counterfeit_evening.custom_xml",
 		["environments/pd2_pal_indoor/pd2_pal_indoor"] = tostring(Eclipse.mod_path) .. "assets/environments/custom/counterfeit_evening_indoor.custom_xml",
 		["environments/suburbia_env/suburbia_env"] = tostring(Eclipse.mod_path) .. "assets/environments/custom/counterfeit_evening.custom_xml",
 	},

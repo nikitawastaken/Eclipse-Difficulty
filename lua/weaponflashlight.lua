@@ -13,7 +13,7 @@ function WeaponFlashLight:init(unit)
 		haunted_texture = "units/lights/spot_light_projection_textures/spotprojection_22_flashlight_df"
 	end
 	self._g_light = self._unit:get_object(Idstring("g_light"))
-	local texture = is_haunted and haunted_texture or "units/lights/spot_light_projection_textures/spotprojection_11_flashlight_df"
+	local texture = is_haunted and haunted_texture or "units/lights/spot_light_projection_textures/spotprojection_11_flashlight_hd_df"
 	self._light = World:create_light("spot|specular|plane_projection", texture)
 	self._light_multiplier = is_haunted and 2 or 0.64
 	self._current_light_multiplier = self._light_multiplier

@@ -255,7 +255,7 @@ function PostFogStartColorFeeder:apply(handler, viewport, scene)
 	local material = handler:_get_post_processor_modifier_material(viewport, scene, ids_apply_ambient_id, ids_deferred, ids_deferred_lighting, ids_apply_ambient)
 
 	mvector3.set(temp_vector3, self._current)
-	mvector3.multiply(temp_vector3)
+	mvector3.multiply(temp_vector3, platform_intensity_scale)
 	material:set_variable(ids_fog_start_color, temp_vector3)
 end
 

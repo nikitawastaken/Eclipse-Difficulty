@@ -457,6 +457,9 @@
 		<!-- Better rain ripples -->
 		<file name="core/textures/rain_ripples_nm.dds"/>
 
+		<!-- Higher quality flashlight cookie -->
+		<file name="units/lights/spot_light_projection_textures/spotprojection_11_flashlight_hd_df.texture"/>
+
 		<!-- Custom effects -->
 		<group name="effects/">
 			<group :name="textures/">

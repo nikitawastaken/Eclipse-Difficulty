@@ -10,6 +10,7 @@ return {
 		"color_bhd_classic",
 		"color_payday_classic",
 		"color_xgen_classic",
+		"color_pinky",
 	},
 	environment_override = { -- File override
 		["environments/pd2_hlm1/pd2_hlm1"] = tostring(Eclipse.mod_path) .. "assets/environments/custom/hotlinemiami_1_sunset2.custom_xml",

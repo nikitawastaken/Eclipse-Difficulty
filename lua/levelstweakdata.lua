@@ -889,6 +889,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["heat_street_2"] = 1,
 		["heat_street_3"] = 1,
 		["heat_street_4"] = 2,
+		["heat_street_5"] = 2,
 	}
 	self.des.random_environments = {
 		["des_cg"] = 69,
@@ -969,6 +970,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["counterfeit_2"] = 2,
 		["counterfeit_3"] = 1,
 		["counterfeit_4"] = 2,
+		["counterfeit_5"] = 2,
 	}
 	self.moon.random_environments = {
 		["stealingxmas_1"] = 3,
@@ -1078,7 +1080,8 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.flat.random_environments = {
 		["flat_1"] = 4,
 		["flat_2"] = 3,
-		["flat_3"] = 3,
+		["flat_3"] = 2,
+		["flat_4"] = 3,
 		["default"] = 1,
 	}
 	self.dinner.random_environments = {
@@ -1128,6 +1131,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.chas.random_environments = {
 		["chas_blue"] = 1,
 		["chas_cg"] = 2,
+		["chas_sunset"] = 3
 	}
 	self.sand.random_environments = {
 		["sand_rain"] = 1,
@@ -1205,6 +1209,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.rvd1.random_environments = {
 		["reservoir_1_1"] = 1,
 		["reservoir_1_2"] = 2,
+		["reservoir_1_3"] = 1,
 	}
 	self.rvd2.random_environments = {
 		["reservoir_2_1"] = 1,

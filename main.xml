@@ -53,6 +53,7 @@
 		<texture path="core/textures/cg_tasered"/>
 		<texture path="core/textures/cg_tequila"/>
 		<texture path="core/textures/cg_russia"/>
+		<texture path="core/textures/cg_pinky"/>
 
 		<!-- Compact-5 Drum Magazine animation by Zdann -->
 		<animation path="anims/fps/mp5/mp5_reload_drum" load="true"/>

@@ -7,6 +7,7 @@ return {
 		"color_payday_classic",
 		"color_bhd_classic",
 		"color_force",
+		"color_pinky",
 	},
 	environment_override = {
 		["environments/pd2_pal_basement/pd2_pal_basement"] = tostring(Eclipse.mod_path) .. "assets/environments/custom/counterfeit_basement.custom_xml",
