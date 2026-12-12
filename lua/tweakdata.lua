@@ -119,14 +119,15 @@ tweak_data.projectiles.crossbow_arrow = {
 
 tweak_data.projectiles.frankish_arrow = deep_clone(tweak_data.projectiles.crossbow_arrow)
 tweak_data.projectiles.frankish_arrow.damage = 12
+tweak_data.projectiles.frankish_arrow.launch_speed = 3500
 
 tweak_data.projectiles.arblast_arrow = deep_clone(tweak_data.projectiles.crossbow_arrow)
 tweak_data.projectiles.arblast_arrow.damage = 24
-tweak_data.projectiles.arblast_arrow.launch_speed = 3500
+tweak_data.projectiles.arblast_arrow.launch_speed = 4500
 
 tweak_data.projectiles.ecp_arrow = deep_clone(tweak_data.projectiles.crossbow_arrow)
 tweak_data.projectiles.ecp_arrow.damage = 8
-tweak_data.projectiles.ecp_arrow.launch_speed = 3500
+tweak_data.projectiles.ecp_arrow.launch_speed = 2500
 
 tweak_data.projectiles.crossbow_arrow_exp = create_explosive_arrow(tweak_data.projectiles.crossbow_arrow)
 tweak_data.projectiles.ecp_arrow_exp = create_explosive_arrow(tweak_data.projectiles.ecp_arrow)
@@ -185,6 +186,8 @@ tweak_data.projectiles.frag.range = 500
 -- HEF Grenade
 tweak_data.projectiles.frag_com = deep_clone(tweak_data.projectiles.frag)
 tweak_data.projectiles.frag_com.name_id = "bm_grenade_frag_com"
+
+tweak_data.weapon_disable_crit_for_damage.frag_com = { explosion = false, fire = false }
 
 -- Molotov Cocktail
 tweak_data.projectiles.molotov.damage = 4
