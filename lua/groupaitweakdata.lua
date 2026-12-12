@@ -1753,13 +1753,13 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 		taser_snk = {
 			"shield",
 			"flank",
-			"smoke_grenade",
+			"flash_grenade",
 			"murder",
 		},
 		taser_agg = {
 			"shield",
 			"charge",
-			"flash_grenade",
+			"smoke_grenade",
 			"murder",
 		},
 		taser_spt = {
@@ -1769,14 +1769,14 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 		},
 		bulldozer_def = {
 			"shield",
-			"flash_grenade",
+			"smoke_grenade",
 			"deathguard",
 			"murder",
 		},
 		bulldozer_agg = {
 			"shield",
 			"charge",
-			"smoke_grenade",
+			"flash_grenade",
 			"murder",
 		},
 		bulldozer_spt = {
@@ -1785,7 +1785,6 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			"murder",
 		},
 		cloaker_def = {
-			"flank",
 			"no_push",
 		},
 		cloaker_agg = {
@@ -1833,20 +1832,20 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 			swat_agg = 1,
 		},
 		shield = {
-			"shield_agg",
-			"shield_def",
+			shield_agg = 2,
+			shield_def = 3,
 		},
 		taser = {
-			"taser_agg",
-			"taser_snk",
+			taser_agg = 2,
+			taser_snk = 3,
 		},
 		cloaker = {
-			"cloaker_def",
-			"cloaker_agg",
+			cloaker_def = 2,
+			cloaker_agg = 3,
 		},
 		bulldozer = {
-			"bulldozer_def",
-			"bulldozer_agg",
+			bulldozer_def = 2,
+			bulldozer_agg = 3,
 		},
 	}
 
@@ -2135,7 +2134,7 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 				},
 				amount_max = 1,
 				rank = 1,
-				unit = "cs_cop_2", -- For Sonic
+				unit = "cs_cop_2_3", -- For Sonic
 				tactics = self._tactics.shield_spt,
 			},
 		},
@@ -2519,7 +2518,7 @@ Hooks:PostHook(GroupAITweakData, "_init_enemy_spawn_groups", "eclipse__init_enem
 				},
 				amount_max = 1,
 				rank = 1,
-				unit = "cs_cop_2", -- For Sonic
+				unit = "cs_cop_2_3", -- For Sonic
 				tactics = self._tactics.shield_spt,
 			},
 			{
