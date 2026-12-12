@@ -197,21 +197,6 @@
 			
 			<object 		enabled="false" name="'g_face_d'"/>
 			<object 		enabled="false" name="'g_face_d_lod1'"/>
-			
-			<object 		enabled="false" name="'g_face_e'"/>
-			<object 		enabled="false" name="'g_face_e_lod1'"/>
-			
-			<object 		enabled="false" name="'g_face_f'"/>
-			<object 		enabled="false" name="'g_face_f_lod1'"/>
-			
-			<object 		enabled="false" name="'g_face_g'"/>
-			<object 		enabled="false" name="'g_face_g_lod1'"/>
-			
-			<object 		enabled="false" name="'g_face_h'"/>
-			<object 		enabled="false" name="'g_face_h_lod1'"/>
-
-			<object 		enabled="false" name="'g_face_bo'"/>
-			<object 		enabled="false" name="'g_face_bo_lod1'"/>
 		</sequence>
 		
 		<sequence editable_state="true" name="'disable_head'" once="true" triggable="true">	
@@ -226,21 +211,6 @@
 			
 			<object 		enabled="false" name="'g_head_d'"/>
 			<object 		enabled="false" name="'g_head_d_lod1'"/>
-			
-			<object 		enabled="false" name="'g_head_e'"/>
-			<object 		enabled="false" name="'g_head_e_lod1'"/>
-			
-			<object 		enabled="false" name="'g_head_f'"/>
-			<object 		enabled="false" name="'g_head_f_lod1'"/>
-			
-			<object 		enabled="false" name="'g_head_g'"/>
-			<object 		enabled="false" name="'g_head_g_lod1'"/>
-			
-			<object 		enabled="false" name="'g_head_h'"/>
-			<object 		enabled="false" name="'g_head_h_lod1'"/>
-
-			<object 		enabled="false" name="'g_head_bo'"/>
-			<object 		enabled="false" name="'g_head_bo_lod1'"/>
 		</sequence>
 		
 		<sequence editable_state="true" name="'body_a_var1'" once="true" triggable="true">

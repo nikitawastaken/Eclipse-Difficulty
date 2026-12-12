@@ -28,15 +28,15 @@
 	
 	<material name="mtr_balaclava_cop" render_template="generic:DIFFUSE_TEXTURE:NORMALMAP:RL_COPS:SKINNED_3WEIGHTS" version="2">
 		<bump_normal_texture 	file="units/payday2/characters/shared_textures/police_nm" />
-		<diffuse_texture 		file="units/pd2_dlc_hvh/characters/ene_fbi_hvh_1/fbi_hvh_1_df" />
+		<diffuse_texture 		file="units/pd2_dlc_hvh/characters/shared_textures/fbi_hvh_1_df" />
 	</material>
 	<material name="mtr_balaclava_cop_lod_1" render_template="generic:DIFFUSE_TEXTURE:NORMALMAP:RL_COPS:SKINNED_3WEIGHTS" version="2">
 		<bump_normal_texture 	file="units/payday2/characters/shared_textures/police_nm" mip="1" />
-		<diffuse_texture 		file="units/pd2_dlc_hvh/characters/ene_fbi_hvh_1/fbi_hvh_1_df" mip="1" />
+		<diffuse_texture 		file="units/pd2_dlc_hvh/characters/shared_textures/fbi_hvh_1_df" mip="1" />
 	</material>
 	<material name="mtr_balaclava_cop_lod_2" render_template="generic:DIFFUSE_TEXTURE:NORMALMAP:RL_COPS:SKINNED_3WEIGHTS" version="2">
 		<bump_normal_texture 	file="units/payday2/characters/shared_textures/police_nm" mip="2" />
-		<diffuse_texture 		file="units/pd2_dlc_hvh/characters/ene_fbi_hvh_1/fbi_hvh_1_df" mip="2" />
+		<diffuse_texture 		file="units/pd2_dlc_hvh/characters/shared_textures/fbi_hvh_1_df" mip="2" />
 	</material>
 	
 	<material name="mtr_balaclava_swat" render_template="generic:DIFFUSE_TEXTURE:NORMALMAP:RL_COPS:SKINNED_3WEIGHTS" version="2">

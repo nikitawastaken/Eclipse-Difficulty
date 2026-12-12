@@ -876,7 +876,7 @@
 			<object 			enabled="true" name="'g_gear_fbi_a'" />
 			<object 			enabled="true" name="'g_gear_fbi_a_lod1'" />
 				
-			<run_sequence 		name="'hvh_fbi'" />
+			<run_sequence 		name="'fbi'" />
 			
 			<run_sequence 		name="'badges_fbi'" />
 			<run_sequence 		name="'belt'" />	
@@ -893,7 +893,7 @@
 			<object 			enabled="true" name="'g_gear_fbi_b'" />
 			<object 			enabled="true" name="'g_gear_fbi_b_lod1'" />
 		
-			<run_sequence 		name="'hvh_fbi'" />
+			<run_sequence 		name="'fbi'" />
 			
 			<run_sequence 		name="'badges_fbi_b'" />
 			<run_sequence 		name="'belt'" />
@@ -911,7 +911,7 @@
 			<object 			enabled="true" name="'g_gear_fbi_c'" />
 			<object 			enabled="true" name="'g_gear_fbi_c_lod1'" />
 			
-			<run_sequence 		name="'hvh_fbi'" />
+			<run_sequence 		name="'fbi'" />
 
 			<run_sequence 		name="'armor_body'" />
 			<run_sequence 		name="'armor_shoulders'" />		
