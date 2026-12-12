@@ -1131,7 +1131,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.chas.random_environments = {
 		["chas_blue"] = 1,
 		["chas_cg"] = 2,
-		["chas_sunset"] = 3
+		["chas_sunset"] = 3,
 	}
 	self.sand.random_environments = {
 		["sand_rain"] = 1,
