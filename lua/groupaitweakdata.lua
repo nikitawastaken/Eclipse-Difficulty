@@ -3694,8 +3694,8 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 		}
 	else
 		self.besiege.assault.groups = {
-			fbi_assault_light = { 12, 6, 0 },
-			elite_assault_light = { 24, 24, 24 },
+			fbi_assault_light = { 18, 6, 0 },
+			elite_assault_light = { 18, 24, 24 },
 			fbi_assault_heavy = { 12, 18, 24 },
 			fbi_assault_shield = shield_wgt,
 			elite_assault_marksman = elite_sniper_wgt,
