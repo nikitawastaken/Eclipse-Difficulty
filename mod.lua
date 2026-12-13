@@ -496,7 +496,7 @@ if not Eclipse then
 			menu_id = menu_id_team_ai,
 			priority = 100,
 		})
-		
+
 		function MenuCallbackHandler:eclipse_team_ai_hold_position_toggle(item)
 			local enabled = (item:value() == "on")
 			Eclipse.settings.team_ai.hold_position = enabled
@@ -526,7 +526,7 @@ if not Eclipse then
 			menu_id = menu_id_team_ai,
 			priority = 100,
 		})
-		
+
 		function MenuCallbackHandler:eclipse_team_ai_secure_loot_toggle(item)
 			local enabled = (item:value() == "on")
 			Eclipse.settings.team_ai.secure_loot = enabled
@@ -581,7 +581,7 @@ if not Eclipse then
 			local value = item:value()
 			Eclipse.settings.team_ai.revive_distance = value
 		end
-		
+
 		MenuHelper:AddSlider({
 			id = "team_ai_revive_distance",
 			title = "eclipse_menu_team_ai_revive_distance",
@@ -602,7 +602,7 @@ if not Eclipse then
 			local value = item:value()
 			Eclipse.settings.team_ai.drop_bag_percentage = value
 		end
-		
+
 		MenuHelper:AddSlider({
 			id = "team_ai_drop_bag_percentage",
 			title = "eclipse_menu_team_ai_drop_bag_percentage",
@@ -618,7 +618,7 @@ if not Eclipse then
 			display_precision = 0,
 			priority = 100,
 		})
-		
+
 		MenuHelper:AddDivider({
 			id = "divider_2",
 			size = 20,
