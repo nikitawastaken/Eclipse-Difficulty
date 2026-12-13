@@ -20,6 +20,7 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	end
 
 	-- Interaction sfx tweaks
+	self.gage_assignment.sound_event = "money_grab"
 	self.money_wrap.sound_done = "bar_bag_pour_money_finished"
 	self.money_wrap.sound_start = "bar_bag_pour_money"
 	self.money_wrap.sound_interupt = "bar_bag_pour_money_cancel"
@@ -76,7 +77,7 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	self.money_briefcase.sound_done = "bar_open_warhead_box_finished"
 	self.take_weapons.sound_start = "bar_bag_generic"
 	self.take_weapons.sound_interupt = "bar_bag_generic_cancel"
-	self.take_weapons.sound_done = "bar_bag_generic_finished"
+	self.take_weapons.sound_done = "bar_bag_pour_money_finished"
 	self.steal_methbag.sound_start = "bar_bag_generic"
 	self.steal_methbag.sound_interupt = "bar_bag_generic_cancel"
 	self.steal_methbag.sound_done = "ammo_bag_drop"
@@ -86,7 +87,7 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	self.taking_meth.sound_start = "bar_bag_pickup_meth"
 	self.taking_meth.sound_done = "bar_bag_generic_finished"
 	self.taking_meth_huge.sound_start = "bar_bag_pickup_meth"
-	self.taking_meth_huge.sound_done = "bar_bag_generic_finished"
+	self.taking_meth_huge.sound_done = "bar_bag_pour_money_finished"
 	self.c4_diffusible.sound_start = "bar_disarm_c4_loop_start"
 	self.c4_diffusible.sound_interupt = "bar_disarm_c4_loop_cancel"
 	self.c4_diffusible.sound_done = "bar_disarm_c4_loop_finished"
@@ -107,7 +108,7 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	self.burning_money.sound_done = "bar_thermal_lance_fix_finished"
 	self.gold_pile.sound_start = "bar_bag_generic"
 	self.gold_pile.sound_interupt = "bar_bag_money_cancel"
-	self.gold_pile.sound_done = "bar_bag_generic_finished"
+	self.gold_pile.sound_done = "bar_bag_pour_money_finished"
 	self.chas_tea_set.sound_start = "bar_bag_money"
 	self.chas_tea_set.sound_interupt = "bar_bag_money_cancel"
 	self.chas_tea_set.sound_done = "bar_bag_pour_money_finished"
