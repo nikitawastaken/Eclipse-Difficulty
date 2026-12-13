@@ -739,6 +739,11 @@ function GroupAIStateBase:_determine_objective_for_criminal_AI(unit, ...)
 		}
 	end
 
+	local objective = self:_determine_spawn_objective_for_criminal_AI()
+	if objective then
+		return objective
+	end
+
 	return _determine_objective_for_criminal_AI_original(self, unit, ...)
 end
 
@@ -784,7 +789,7 @@ Hooks:PreHook(GroupAIStateBase, "add_special_objective", "eclipse_add_special_ob
 	end
 
 	if bot_assist then
-		objective_data.search_dis_sq = 1500 ^ 2
+		objective_data.search_dis_sq = (Eclipse.settings.team_ai.revive_distance * 100) ^ 2
 	end
 
 	if objective_data.interval then
@@ -939,6 +944,47 @@ function GroupAIStateBase:upd_team_AI_distance(...)
 		return upd_team_AI_distance_original(self, ...)
 	end
 end
+
+-- Disable HopHUD's civilian alert icons
+if HopHUD and HopHUD.settings and HopHUD.settings.civilian_icons then
+	HopHUD.settings.civilian_icons = false
+end
+
+-- HopHUD subdued civilians icon port (into a skill)
+-- Thanks Hoppip :)
+Hooks:PreHook(GroupAIStateBase, "_upd_criminal_suspicion_progress", "eclipse__upd_criminal_suspicion_progress", function(self)
+	if not managers.player:has_category_upgrade("player", "civilian_subdued_indicator") then
+		return
+	end
+
+	if self._ai_enabled then
+		for obs_key, obs_susp_data in pairs(self._suspicion_hud_data or {}) do
+			local unit = obs_susp_data.u_observer
+			if managers.enemy:is_civilian(unit) then
+				local waypoint = managers.hud._hud.waypoints["susp1" .. tostring(obs_key)]
+				if waypoint and obs_susp_data.status ~= "called" then
+					if unit:anim_data().drop then
+						if not obs_susp_data._subdued_civ then
+							obs_susp_data._alerted_civ = nil
+							obs_susp_data._subdued_civ = true
+							waypoint.bitmap:set_image("guis/textures/pd2/wp_checkmark")
+							managers.hud:change_waypoint_arrow_color(obs_susp_data.icon_id, tweak_data.hud.suspicion_color)
+							waypoint.bitmap:set_color(tweak_data.hud.suspicion_color)
+						end
+					elseif obs_susp_data.alerted then
+						if not obs_susp_data._alerted_civ then
+							obs_susp_data._subdued_civ = nil
+							obs_susp_data._alerted_civ = true
+							managers.hud:change_waypoint_icon(obs_susp_data.icon_id, "wp_detected")
+							managers.hud:change_waypoint_arrow_color(obs_susp_data.icon_id, tweak_data.hud.detected_color)
+							waypoint.bitmap:set_color(tweak_data.hud.detected_color)
+						end
+					end
+				end
+			end
+		end
+	end
+end)
 
 -- Overhaul hiding Cloaker task
 -- Make it less prone to spamming Cloakers (tweakdata delay is applied on spawn, not when junk groups are found)
@@ -1480,6 +1526,31 @@ if not Network:is_server() then
 	return
 end
 
+---TODO: Remove after this gets fixed in vanilla
+---important_enemies is still checked by clients in _radio_chatter_clbk
+Hooks:PostHook(GroupAIStateBase, "register_criminal", "eclipse_register_criminal", function(self, unit)
+	if unit:base().sentry_gun then
+		return
+	end
+	-- not AI
+	if not unit:base()._tweak_table then
+		local u_key = unit:key()
+		local u_sighting = self._criminals[u_key]
+		u_sighting.important_enemies = {}
+
+		self._criminals[u_key] = u_sighting
+		self._player_criminals[u_key] = u_sighting
+		self._char_criminals[u_key] = u_sighting
+	end
+end)
+
+local chk_say_teamAI_combat_chatter_original = GroupAIStateBase.chk_say_teamAI_combat_chatter
+function GroupAIStateBase:chk_say_teamAI_combat_chatter(...)
+	if Eclipse.settings.team_ai.battle_cries then
+		return chk_say_teamAI_combat_chatter_original(self, ...)
+	end
+end
+
 -- more accurate distance check for team ai revive SO
 local _execute_so_original = GroupAIStateBase._execute_so
 function GroupAIStateBase:_execute_so(so_data, so_rooms, so_administered, ...)
@@ -1576,118 +1647,39 @@ function GroupAIStateBase:_execute_so(so_data, so_rooms, so_administered, ...)
 	return closest_u_data
 end
 
--- Increase bot revive distance
-Hooks:PreHook(GroupAIStateBase, "add_special_objective", "add_special_objective_ub", function(self, id, objective_data)
-	if type(id) ~= "string" then
-		return
-	end
-
-	local player_assist = id:match("^Playerrevive") or id:match("^PlayerHusk_revive")
-	local bot_assist = id:match("^TeamAIrevive") or id:match("^TeamAIDamage_assistance")
-	if not player_assist and not bot_assist then
-		return
-	end
-
-	if bot_assist then
-		objective_data.search_dis_sq = 1500 ^ 2
-	end
-
-	if objective_data.interval then
-		objective_data.interval = math.min(4, objective_data.interval)
-	end
-end)
-
 Hooks:PreHook(GroupAIStateBase, "unregister_criminal", "unregister_criminal_ub", function(self, unit)
 	Eclipse.utils.ub_unregister_unit(unit)
 end)
 
----TODO: Remove after this gets fixed in vanilla
----important_enemies is still checked by clients in _radio_chatter_clbk
-Hooks:PostHook(GroupAIStateBase, "register_criminal", "eclipse_register_criminal", function(self, unit)
-	if unit:base().sentry_gun then
-		return
-	end
-	-- not AI
-	if not unit:base()._tweak_table then
-		local u_key = unit:key()
-		local u_sighting = self._criminals[u_key]
-		u_sighting.important_enemies = {}
+-- Prefer picking players that don't have a bot following yet
+Hooks:OverrideFunction(GroupAIStateBase, "_determine_spawn_objective_for_criminal_AI", function(self)
+	local valid_criminals = {}
+	local preferred_criminals = {}
 
-		self._criminals[u_key] = u_sighting
-		self._player_criminals[u_key] = u_sighting
-		self._char_criminals[u_key] = u_sighting
+	for _, pl_record in pairs(self:all_player_criminals()) do
+		if pl_record.status ~= "dead" and managers.network:get_peer_by_unit_safe(pl_record.unit) then
+			if not Eclipse.utils.ub_get_assigned_bot(pl_record.unit) then 
+				table.insert(preferred_criminals, pl_record.unit)
+			else
+				table.insert(valid_criminals, pl_record.unit)
+			end
+		end
+	end
+
+	if #preferred_criminals + #valid_criminals > 0 then
+		return {
+			is_default = true,
+			scan = true,
+			type = "follow",
+			follow_unit = table.random(#preferred_criminals > 0 and preferred_criminals or valid_criminals)
+		}
 	end
 end)
-
--- Make bots return to their previous objective
-local _determine_objective_for_criminal_AI_original = GroupAIStateBase._determine_objective_for_criminal_AI
-function GroupAIStateBase:_determine_objective_for_criminal_AI(unit, ...)
-	local brain = unit:brain()
-	local movement = unit:movement()
-	if movement._should_stay and movement._should_stay_pos then
-		return {
-			type = "defend_area",
-			scan = true,
-			pos = movement._should_stay_pos,
-			nav_seg = managers.navigation:get_nav_seg_from_pos(movement._should_stay_pos),
-		}
-	elseif alive(brain._logic_data._latest_follow_unit) then
-		return {
-			type = "follow",
-			scan = true,
-			is_default = true,
-			follow_unit = brain._logic_data._latest_follow_unit,
-		}
-	end
-
-	return _determine_objective_for_criminal_AI_original(self, unit, ...)
-end
 
 Hooks:PostHook(GroupAIStateBase, "unregister_criminal", "unregister_criminal_ub", function(self)
 	if self:num_alive_players() == 0 then
 		for _, u_data in pairs(self._ai_criminals) do
 			u_data.unit:movement():set_should_stay(false)
-		end
-	end
-end)
-
--- Disable HopHUD's civilian alert icons
-if HopHUD and HopHUD.settings and HopHUD.settings.civilian_icons then
-	HopHUD.settings.civilian_icons = false
-end
-
--- HopHUD subdued civilians icon port (into a skill)
--- Thanks Hoppip :)
-Hooks:PreHook(GroupAIStateBase, "_upd_criminal_suspicion_progress", "eclipse__upd_criminal_suspicion_progress", function(self)
-	if not managers.player:has_category_upgrade("player", "civilian_subdued_indicator") then
-		return
-	end
-
-	if self._ai_enabled then
-		for obs_key, obs_susp_data in pairs(self._suspicion_hud_data or {}) do
-			local unit = obs_susp_data.u_observer
-			if managers.enemy:is_civilian(unit) then
-				local waypoint = managers.hud._hud.waypoints["susp1" .. tostring(obs_key)]
-				if waypoint and obs_susp_data.status ~= "called" then
-					if unit:anim_data().drop then
-						if not obs_susp_data._subdued_civ then
-							obs_susp_data._alerted_civ = nil
-							obs_susp_data._subdued_civ = true
-							waypoint.bitmap:set_image("guis/textures/pd2/wp_checkmark")
-							managers.hud:change_waypoint_arrow_color(obs_susp_data.icon_id, tweak_data.hud.suspicion_color)
-							waypoint.bitmap:set_color(tweak_data.hud.suspicion_color)
-						end
-					elseif obs_susp_data.alerted then
-						if not obs_susp_data._alerted_civ then
-							obs_susp_data._subdued_civ = nil
-							obs_susp_data._alerted_civ = true
-							managers.hud:change_waypoint_icon(obs_susp_data.icon_id, "wp_detected")
-							managers.hud:change_waypoint_arrow_color(obs_susp_data.icon_id, tweak_data.hud.detected_color)
-							waypoint.bitmap:set_color(tweak_data.hud.detected_color)
-						end
-					end
-				end
-			end
 		end
 	end
 end)

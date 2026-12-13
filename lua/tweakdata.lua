@@ -66,7 +66,6 @@ end
 
 -- Team AI settings
 tweak_data.team_ai.stop_action.distance = tweak_data.team_ai.stop_action.distance * 2 -- Increase the distance at which Team AI stop holding their position
-tweak_data.team_ai.rescue_throw_bag_threshold = 0.75 -- Bags with movement penalties above this threshold will not be thrown by bots coming to revive a player
 
 -- Security Cameras
 tweak_data.security_camera = {

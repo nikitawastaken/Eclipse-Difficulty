@@ -443,7 +443,7 @@ Hooks:PostHook(ReviveInteractionExt, "set_waypoint_paused", "set_waypoint_paused
 		return
 	end
 
-	local reviving_bot = Eclipse.utils.ub_get_reviving_bot(self._unit)
+	local reviving_bot = Eclipse.utils.ub_get_assigned_bot(self._unit, "revive")
 	if reviving_bot and self._reviving_unit ~= reviving_bot then
 		Eclipse.utils.ub_stop_revive_objective(reviving_bot, self._unit)
 	end

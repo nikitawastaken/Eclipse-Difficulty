@@ -31,7 +31,7 @@ function PlayerBleedOut:on_rescue_SO_administered(revive_SO_data, receiver_unit)
 	local movement = receiver_unit:movement()
 	local move_speed_modifier = movement._carry_speed_modifier or 1
 
-	if movement:carrying_bag() and move_speed_modifier < tweak_data.team_ai.rescue_throw_bag_threshold then
+	if movement:carrying_bag() and move_speed_modifier < 1 - Eclipse.settings.team_ai.drop_bag_percentage then
 		movement:throw_bag()
 	end
 end

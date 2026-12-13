@@ -21,11 +21,15 @@ if not Eclipse then
 				no_crouch = false,
 				block_slow_vehicles = true,
 				stop_at_player = false,
+				announce_low_hp = true,
 				hold_position = false,
+				battle_cries = true,
 				defend_reviving = true,
 				secure_loot = true,
 				combat_movement = false,
 				follow_behavior = 1,
+				revive_distance = 15,
+				drop_bag_percentage = 0.25,
 				targeting_priority = {
 					base_priority = 1,
 					player_aim = 1.5,
@@ -478,6 +482,21 @@ if not Eclipse then
 			priority = 100,
 		})
 
+		function MenuCallbackHandler:eclipse_team_ai_announce_low_hp_toggle(item)
+			local enabled = (item:value() == "on")
+			Eclipse.settings.team_ai.announce_low_hp = enabled
+		end
+
+		MenuHelper:AddToggle({
+			id = "team_ai_announce_low_hp",
+			title = "eclipse_menu_team_ai_announce_low_hp",
+			desc = "eclipse_menu_team_ai_announce_low_hp_desc",
+			callback = "eclipse_team_ai_announce_low_hp_toggle",
+			value = Eclipse.settings.team_ai.announce_low_hp,
+			menu_id = menu_id_team_ai,
+			priority = 100,
+		})
+		
 		function MenuCallbackHandler:eclipse_team_ai_hold_position_toggle(item)
 			local enabled = (item:value() == "on")
 			Eclipse.settings.team_ai.hold_position = enabled
@@ -493,13 +512,28 @@ if not Eclipse then
 			priority = 100,
 		})
 
+		function MenuCallbackHandler:eclipse_team_ai_battle_cries_toggle(item)
+			local enabled = (item:value() == "on")
+			Eclipse.settings.team_ai.battle_cries = enabled
+		end
+
+		MenuHelper:AddToggle({
+			id = "team_ai_battle_cries",
+			title = "eclipse_menu_team_ai_battle_cries",
+			desc = "eclipse_menu_team_ai_battle_cries_desc",
+			callback = "eclipse_team_ai_battle_cries_toggle",
+			value = Eclipse.settings.team_ai.battle_cries,
+			menu_id = menu_id_team_ai,
+			priority = 100,
+		})
+		
 		function MenuCallbackHandler:eclipse_team_ai_secure_loot_toggle(item)
 			local enabled = (item:value() == "on")
 			Eclipse.settings.team_ai.secure_loot = enabled
 		end
 
 		MenuHelper:AddToggle({
-			id = "team_ai_secure_loot ",
+			id = "team_ai_secure_loot",
 			title = "eclipse_menu_team_ai_secure_loot ",
 			desc = "eclipse_menu_team_ai_secure_loot_desc",
 			callback = "eclipse_team_ai_secure_loot_toggle",
@@ -529,7 +563,7 @@ if not Eclipse then
 		end
 
 		MenuHelper:AddMultipleChoice({
-			id = "follow_behavior",
+			id = "team_ai_follow_behavior",
 			title = "eclipse_menu_team_ai_follow_behavior",
 			desc = "eclipse_menu_team_ai_follow_behavior_desc",
 			callback = "eclipse_team_ai_follow_behavior_setting",
@@ -543,6 +577,48 @@ if not Eclipse then
 			priority = 100,
 		})
 
+		function MenuCallbackHandler:eclipse_team_ai_revive_distance_edit(item)
+			local value = item:value()
+			Eclipse.settings.team_ai.revive_distance = value
+		end
+		
+		MenuHelper:AddSlider({
+			id = "team_ai_revive_distance",
+			title = "eclipse_menu_team_ai_revive_distance",
+			desc = "eclipse_menu_team_ai_revive_distance_desc",
+			callback = "eclipse_team_ai_revive_distance_edit",
+			value = Eclipse.settings.team_ai.revive_distance,
+			menu_id = menu_id_team_ai,
+			is_percentage = false,
+			show_value = true,
+			min = 0,
+			max = 50,
+			step = 1,
+			display_precision = 0,
+			priority = 100,
+		})
+
+		function MenuCallbackHandler:eclipse_team_ai_drop_bag_percentage_edit(item)
+			local value = item:value()
+			Eclipse.settings.team_ai.drop_bag_percentage = value
+		end
+		
+		MenuHelper:AddSlider({
+			id = "team_ai_drop_bag_percentage",
+			title = "eclipse_menu_team_ai_drop_bag_percentage",
+			desc = "eclipse_menu_team_ai_drop_bag_percentage_desc",
+			callback = "eclipse_team_ai_drop_bag_percentage_edit",
+			value = Eclipse.settings.team_ai.drop_bag_percentage,
+			menu_id = menu_id_team_ai,
+			is_percentage = true,
+			show_value = true,
+			min = 0,
+			max = 1,
+			display_scale = 100,
+			display_precision = 0,
+			priority = 100,
+		})
+		
 		MenuHelper:AddDivider({
 			id = "divider_2",
 			size = 20,
@@ -555,43 +631,36 @@ if not Eclipse then
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_base_priority_setting(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.base_priority = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_player_aim_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.player_aim = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_critical_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.critical = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_marked_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.marked = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_domination_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.domination = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_defend_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.defend = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_turret_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.turret = value
 		end
 
@@ -714,61 +783,51 @@ if not Eclipse then
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_enemies_spooc_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.enemies.spooc = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_enemies_medic_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.enemies.medic = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_enemies_taser_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.enemies.taser = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_enemies_sniper_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.enemies.sniper = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_enemies_tank_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.enemies.tank = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_enemies_shield_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.enemies.shield = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_enemies_city_shield_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.enemies.city_shield = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_enemies_city_sniper_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.enemies.city_sniper = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_enemies_city_tank_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.enemies.city_tank = value
 		end
 
 		function MenuCallbackHandler:eclipse_team_ai_targeting_enemies_tank_medic_edit(item)
 			local value = item:value()
-
 			Eclipse.settings.team_ai.targeting_priority.enemies.tank_medic = value
 		end
 

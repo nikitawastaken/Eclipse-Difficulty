@@ -265,7 +265,7 @@ function TeamAILogicIdle._get_priority_attention(data, attention_objects, reacti
 					local falloff_data = get_shoot_falloff(nil, distance, w_usage.FALLOFF)
 					target_priority = (falloff_data.dmg_mul / w_usage.FALLOFF[1].dmg_mul) * falloff_data.acc[2]
 				else
-					target_priority = math.max(0, 1 - distance / 3000)
+					target_priority = math.map_range_clamped(distance, 0, 4000, 1, 0)
 				end
 
 				-- fine tune target priority
@@ -294,6 +294,7 @@ function TeamAILogicIdle._get_priority_attention(data, attention_objects, reacti
 					end
 
 					-- get target priority multipliers
+					target_priority = math.max(target_priority, 0.0001)
 					target_priority = target_priority * (should_intimidate and targeting_priority.domination or 1)
 					target_priority = target_priority * (high_priority and targeting_priority.critical or 1)
 					target_priority = target_priority * (marked_by_player and targeting_priority.marked or 1)
