@@ -1,3 +1,10 @@
+function WeaponFlashLight:is_haunted()
+	local job_id = managers.job and managers.job:current_job_id()
+	local tweak = job_id and tweak_data.narrative.jobs[job_id]
+
+	return tweak and tweak.is_halloween_level
+end
+
 function WeaponFlashLight:init(unit)
 	WeaponFlashLight.super.init(self, unit)
 
@@ -25,7 +32,7 @@ function WeaponFlashLight:init(unit)
 	self._light:set_rotation(Rotation(self._a_flashlight_obj:rotation():z(), -self._a_flashlight_obj:rotation():x(), -self._a_flashlight_obj:rotation():y()))
 	self._light:set_enable(false)
 
-	local effect_path = is_haunted and "effects/particles/weapons/flashlight_spooky/fp_flashlight" or "effects/particles/weapons/flashlight/fp_flashlight_multicolor"
+	local effect_path = is_haunted and "effects/particles/weapons/flashlight/flashlight_scary_player" or "effects/particles/weapons/flashlight/fp_flashlight_multicolor"
 	self._light_effect = World:effect_manager():spawn({
 		force_synch = true,
 		effect = Idstring(effect_path),

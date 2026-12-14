@@ -523,6 +523,8 @@
 					<file :name="grenade_trail_incendiary.effect"/>
 
 					<file :name="flashlight/flashlight.effect"/>
+					<file :name="flashlight/flashlight_scary_npc.effect"/>
+					<file :name="flashlight/flashlight_scary_player.effect"/>
 					<file :name="flashlight/flashlight_multicolor.effect"/>
 					<file :name="flashlight/fp_flashlight.effect"/>
 					<file :name="flashlight/fp_flashlight_multicolor.effect"/>
