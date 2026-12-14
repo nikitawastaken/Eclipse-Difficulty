@@ -36,6 +36,7 @@ Hooks:PostHook(RaycastWeaponBase, "init", "eclipse_init", function(self)
 
 	self._explosive_ammo = weapon_tweak.explosive_ammo
 	self._ignore_crit_damage = weapon_tweak.ignore_crit_damage
+	self._ignore_damage_upgrades = weapon_tweak.ignore_damage_upgrades
 	self._forbid_start_out_ammo = weapon_tweak.forbid_start_out_ammo
 
 	if self._ammo_data then
@@ -45,6 +46,10 @@ Hooks:PostHook(RaycastWeaponBase, "init", "eclipse_init", function(self)
 
 		if self._ammo_data.ignore_crit_damage ~= nil then
 			self._ignore_crit_damage = self._ammo_data.ignore_crit_damage
+		end
+		
+		if self._ammo_data.ignore_damage_upgrades ~= nil then
+			self._ignore_damage_upgrades = self._ammo_data.ignore_damage_upgrades
 		end
 
 		if self._ammo_data.forbid_start_out_ammo ~= nil then
@@ -59,6 +64,10 @@ end
 
 function RaycastWeaponBase:ignore_crit_damage()
 	return self._ignore_crit_damage
+end
+
+function RaycastWeaponBase:ignore_damage_upgrades()
+	return self._ignore_damage_upgrades
 end
 
 function RaycastWeaponBase:forbid_start_out_ammo()

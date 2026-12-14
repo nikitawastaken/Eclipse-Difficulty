@@ -1941,7 +1941,7 @@ function WeaponFactoryTweakData:_balance_shotgun_ammo(tweak_data)
 	}
 
 	self.parts.wpn_fps_upg_a_explosive.stats = {
-		damage = 144,
+		damage = 224,
 		total_ammo_mod = -8,
 		recoil = -2,
 		spread = 1,
@@ -1957,6 +1957,7 @@ function WeaponFactoryTweakData:_balance_shotgun_ammo(tweak_data)
 		ignore_statistic = true,
 		explosive_ammo = true,
 		ignore_crit_damage = true,
+		ignore_damage_upgrades = true,
 		bullet_class = "InstantExplosiveBulletBase",
 		muzzleflash = "effects/payday2/particles/weapons/big_762_auto_fps",
 		trail_effect = "effects/payday2/particles/weapons/streaks/traveling_streak",
@@ -2069,19 +2070,19 @@ function WeaponFactoryTweakData:_balance_shotgun_ammo(tweak_data)
 		},
 		wpn_fps_upg_a_explosive = {
 			very_heavy = {
-				stats = { damage = 216 },
+				stats = { damage = 336 },
 			},
 			heavy = {
-				stats = { damage = 180 },
+				stats = { damage = 280 },
 			},
 			medium = {
-				stats = { damage = 144 },
+				stats = { damage = 224 },
 			},
 			light = {
-				stats = { damage = 108 },
+				stats = { damage = 168 },
 			},
 			very_light = {
-				stats = { damage = 86 },
+				stats = { damage = 110 },
 			},
 		},
 		wpn_fps_upg_a_slug = {
@@ -2976,9 +2977,9 @@ function WeaponFactoryTweakData:_init_hornet_grenade()
 			moving_steelsight = 1.5,
 		},
 		is_explosive = false,
+		ignore_damage_upgrades = false,
 		can_shoot_through_shield = true,
 		can_shoot_through_enemy = true,
-		ignore_damage_upgrades = false,
 		sounds = { fire_single = "hornet_fire" },
 	}
 	local grenade_launchers = {

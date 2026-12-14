@@ -2045,23 +2045,11 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.mp9.stats.exit_run_speed = 9
 	self.mp9.fire_mode_data.fire_rate = 60 / 900
 
-	-- Cobra
-	self.scorpion.CLIP_AMMO_MAX = 20
-	self.scorpion.stats.damage = 16
-	self.scorpion.stats.spread = 11
-	self.scorpion.stats.recoil = 18
-	self.scorpion.stats.concealment = 28
-	self.scorpion.stats.swap_speed = 9
-	self.scorpion.stats.steelsight_speed = 9
-	self.scorpion.stats.exit_run_speed = 9
-	self.scorpion.fire_mode_data.fire_rate = 60 / 1000
-	self.scorpion.reload_speed_multiplier = 1.15
-
 	-- Blaster 9mm
 	self.tec9.CLIP_AMMO_MAX = 32
 	self.tec9.stats.damage = 16
 	self.tec9.stats.spread = 10
-	self.tec9.stats.recoil = 20
+	self.tec9.stats.recoil = 18
 	self.tec9.stats.concealment = 28
 	self.tec9.stats.swap_speed = 9
 	self.tec9.stats.steelsight_speed = 9
@@ -2124,11 +2112,35 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.new_mp5.stats.steelsight_speed = 9
 	self.new_mp5.stats.exit_run_speed = 9
 	self.new_mp5.fire_mode_data.fire_rate = 60 / 800
+	self.new_mp5.reload_empty_speed_multiplier = 1.15
 
 	-- Akimbo Compact-5
 	self.x_mp5.timers.reload_not_empty = 1.95
 	self.x_mp5.timers.reload_empty = 2.6
 
+	-- SpecOps
+	self.mp7.CLIP_AMMO_MAX = 20
+	self.mp7.stats.damage = 18
+	self.mp7.stats.spread = 13
+	self.mp7.stats.recoil = 16
+	self.mp7.stats.concealment = 27
+	self.mp7.stats.swap_speed = 9
+	self.mp7.stats.steelsight_speed = 9
+	self.mp7.stats.exit_run_speed = 9
+	self.mp7.fire_mode_data.fire_rate = 60 / 950
+
+	-- Cobra
+	self.scorpion.CLIP_AMMO_MAX = 20
+	self.scorpion.stats.damage = 18
+	self.scorpion.stats.spread = 12
+	self.scorpion.stats.recoil = 18
+	self.scorpion.stats.concealment = 28
+	self.scorpion.stats.swap_speed = 9
+	self.scorpion.stats.steelsight_speed = 9
+	self.scorpion.stats.exit_run_speed = 9
+	self.scorpion.fire_mode_data.fire_rate = 60 / 850
+	self.scorpion.reload_speed_multiplier = 1.15
+	
 	-- Jacket's Piece
 	self.cobray.use_data.selection_index = 2
 	self.cobray.CLIP_AMMO_MAX = 32
@@ -2167,19 +2179,6 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.shepheard.stats.steelsight_speed = 9
 	self.shepheard.stats.exit_run_speed = 9
 	self.shepheard.fire_mode_data.fire_rate = 60 / 800
-
-	-- SpecOps
-	self.mp7.CLIP_AMMO_MAX = 20
-	self.mp7.stats.damage = 20
-	self.mp7.stats.spread = 14
-	self.mp7.stats.recoil = 16
-	self.mp7.stats.concealment = 27
-	self.mp7.stats.swap_speed = 9
-	self.mp7.stats.steelsight_speed = 9
-	self.mp7.stats.exit_run_speed = 9
-	self.mp7.fire_mode_data.fire_rate = 60 / 950
-	self.mp7.reload_not_empty_speed_multiplier = 1.1
-	self.mp7.reload_empty_speed_multiplier = 1.15
 
 	-- Akimbo Mark 10
 	self.x_mac10.sounds.reload = {
@@ -2256,7 +2255,7 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.uzi.stats.swap_speed = 9
 	self.uzi.stats.steelsight_speed = 9
 	self.uzi.stats.exit_run_speed = 9
-	self.uzi.fire_mode_data.fire_rate = 60 / 600
+	self.uzi.fire_mode_data.fire_rate = 60 / 700
 	self.uzi.timers.reload_not_empty = 2
 
 	-- AK Gen 21 Tactical
@@ -2620,7 +2619,7 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.coach.fire_mode_data.fire_rate = 60 / 500
 	self.coach.timers.reload_not_empty = 1.60
 	self.coach.timers.reload_empty = self.coach.timers.reload_not_empty
-	self.coach.reload_speed_multiplier = 0.8
+	self.coach.reload_speed_multiplier = 0.9
 
 	-- LMGs
 

@@ -360,7 +360,7 @@ function PlayerStandard:_check_action_primary_attack(t, input, params)
 					local weapon_tweak_data = weap_base:weapon_tweak_data()
 					local primary_category = weapon_tweak_data.categories[1]
 
-					if not weapon_tweak_data.ignore_damage_multipliers then
+					if not weap_base:ignore_damage_upgrades() then
 						dmg_mul = dmg_mul * managers.player:temporary_upgrade_value("temporary", "dmg_multiplier_outnumbered", 1)
 
 						if self._overkill_all_weapons or weap_base:is_category("shotgun") then
