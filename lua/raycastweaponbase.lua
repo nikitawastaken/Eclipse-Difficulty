@@ -47,7 +47,7 @@ Hooks:PostHook(RaycastWeaponBase, "init", "eclipse_init", function(self)
 		if self._ammo_data.ignore_crit_damage ~= nil then
 			self._ignore_crit_damage = self._ammo_data.ignore_crit_damage
 		end
-		
+
 		if self._ammo_data.ignore_damage_upgrades ~= nil then
 			self._ignore_damage_upgrades = self._ammo_data.ignore_damage_upgrades
 		end

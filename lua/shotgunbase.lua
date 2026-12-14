@@ -37,7 +37,7 @@ function ShotgunBase:_update_stats_values()
 		if self._ammo_data.damage_far_mul ~= nil then
 			self._damage_far = self._damage_far * self._ammo_data.damage_far_mul
 		end
-		
+
 		if self._ammo_data.explosive_ammo ~= nil then
 			self._explosive_ammo = self._ammo_data.explosive_ammo
 		end
@@ -45,7 +45,7 @@ function ShotgunBase:_update_stats_values()
 		if self._ammo_data.ignore_crit_damage ~= nil then
 			self._ignore_crit_damage = self._ammo_data.ignore_crit_damage
 		end
-		
+
 		if self._ammo_data.ignore_damage_upgrades ~= nil then
 			self._ignore_damage_upgrades = self._ammo_data.ignore_damage_upgrades
 		end
