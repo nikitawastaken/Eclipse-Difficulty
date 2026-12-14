@@ -1101,7 +1101,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	}
 	self.help.random_environments = {
 		["prison_01"] = 4,
-		["prison_01"] = 3,
+		["prison_02"] = 3,
 		["prison_03"] = 2,
 	}
 	self.haunted.random_environments = {
