@@ -1090,9 +1090,9 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	}
 	self.friend.random_environments = {
 		["scarface_1"] = 4,
-		["default"] = 1,
 		["scarface_2"] = 2,
-		["scarface_3"] = 2,
+		["scarface_3"] = 1,
+		["scarface_4"] = 3,
 	}
 	self.nail.random_environments = {
 		["lab_rats_01"] = 3,
@@ -1101,7 +1101,8 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	}
 	self.help.random_environments = {
 		["prison_01"] = 4,
-		["prison_03"] = 1,
+		["prison_01"] = 3,
+		["prison_03"] = 2,
 	}
 	self.haunted.random_environments = {
 		["horrorhouse_01"] = 4,

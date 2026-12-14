@@ -334,6 +334,9 @@
 	"menu_color_e3nice": "E3 Nice",
 	"menu_color_force": "E3 BHD",
 	"menu_color_cgreyscale": "Greyscale",
+	"menu_color_force_plus": "Siberian Taiga",
+	"menu_color_tequila_sunrise": "Tequila Sunrise",
+	"menu_color_pinky": "1-800-REFERENCE",
 
 	"dialog_show_restart_game_message_offshore_restart": "Are you sure you want to restart current game? It will cost $OFFSHORE; offshore.",
 	"dialog_mp_restart_level_message_offshore_restart": "Are you sure you want to create a vote for restarting? Restart will cost $OFFSHORE; offshore.",

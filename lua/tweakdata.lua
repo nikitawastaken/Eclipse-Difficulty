@@ -553,6 +553,9 @@ table.insert(tweak_data.color_grading, { value = "color_force", text_id = "menu_
 table.insert(tweak_data.color_grading, { value = "color_e3nice", text_id = "menu_color_e3nice" })
 table.insert(tweak_data.color_grading, { value = "color_subzero", text_id = "menu_color_subzero" })
 table.insert(tweak_data.color_grading, { value = "color_cgreyscale", text_id = "menu_color_cgreyscale" })
+table.insert(tweak_data.color_grading, { value = "color_force_plus", text_id = "menu_color_force_plus" })
+table.insert(tweak_data.color_grading, { value = "color_tequila_sunrise", text_id = "menu_color_tequila_sunrise" })
+table.insert(tweak_data.color_grading, { value = "color_pinky", text_id = "menu_color_pinky" })
 
 -- Remove some of the special contracts from crime.net
 local function btn(tbl, name, class, index)
