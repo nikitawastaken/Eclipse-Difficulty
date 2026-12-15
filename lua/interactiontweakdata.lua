@@ -130,6 +130,9 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	self.corp_pickup_prototype.sound_start = "bar_bag_generic"
 	self.corp_pickup_prototype.sound_interupt = "bar_bag_generic_cancel"
 	self.corp_pickup_prototype.sound_done = "bar_bag_pour_money_finished"
+	self.pku_pills.sound_start = "bar_bag_pick_up_pills"
+	self.pku_pills.sound_interupt = "bar_bag_pick_up_pills_cancel"
+	self.pku_pills.sound_done = "bar_bag_pick_up_pills_finished"
 
 	self.hostage_trade.sound_start = "bar_rescue"
 	self.hostage_trade.sound_interupt = "bar_rescue_cancel"
