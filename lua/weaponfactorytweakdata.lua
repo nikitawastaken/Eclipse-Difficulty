@@ -1141,8 +1141,8 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 
 	-- LMG Mods
 	self.parts.wpn_fps_lmg_m249_b_long.stats.damage = 0
-	self.parts.wpn_fps_lmg_m249_b_long.stats.spread = 2
-	self.parts.wpn_fps_lmg_m249_b_long.stats.concealment = -2
+	self.parts.wpn_fps_lmg_m249_b_long.stats.spread = 1
+	self.parts.wpn_fps_lmg_m249_b_long.stats.concealment = -1
 
 	self.parts.wpn_fps_lmg_hk21_b_long.stats.damage = 0
 	self.parts.wpn_fps_lmg_hk21_b_long.stats.spread = 2
@@ -1153,6 +1153,11 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 	self.parts.wpn_fps_lmg_hk21_fg_short.stats.recoil = -1
 	self.parts.wpn_fps_lmg_hk21_fg_short.stats.concealment = 3
 
+	self.parts.wpn_fps_lmg_mg42_b_mg34.stats.damage = 0
+	self.parts.wpn_fps_lmg_mg42_b_mg34.stats.spread = 2
+	self.parts.wpn_fps_lmg_mg42_b_mg34.stats.recoil = 2
+	self.parts.wpn_fps_lmg_mg42_b_mg34.custom_stats = { fire_rate_multiplier = 900 / 1200 }
+	
 	self.parts.wpn_fps_lmg_par_m_standard.bullet_objects = {
 		amount = 5,
 		prefix = "g_bullet_",
