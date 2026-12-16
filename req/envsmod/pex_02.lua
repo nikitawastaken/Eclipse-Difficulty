@@ -9,6 +9,7 @@ return {
 		"color_bhd_classic",
 		"color_nice_classic",
 		"color_payday_classic",
+		"color_tequila_sunrise",
 	},
 	environment_override = { -- File override
 		["environments/pd2_env_pex/garage/pd2_env_garage_pex"] = tostring(Eclipse.mod_path) .. "assets/environments/custom/pex_red_evening_garage.custom_xml",

@@ -6,6 +6,7 @@ return {
 		"color_xxxgen",
 		"color_matrix_classic",
 		"color_payday_classic",
+		"color_pinky",
 	},
 	environment_override = { -- File override
 		["environments/pd2_res/pd2_res"] = tostring(Eclipse.mod_path) .. "assets/environments/custom/commissar_3.custom_xml",
