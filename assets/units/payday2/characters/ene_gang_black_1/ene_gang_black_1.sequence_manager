@@ -102,13 +102,13 @@
 		</sequence>
 
 		<sequence editable_state="true" name="'gang_black_4'" once="true" triggable="true">
+			<run_sequence 		name="'beanie_base'" />
 			<run_sequence 		name="'random_body_upper_d'" />
 			<run_sequence 		name="'random_body_lower_a'" />
 			<run_sequence 		name="'random_shoes_c'" />
 			<run_sequence 		name="'random_shades_common'" />
 			<run_sequence 		name="'random_bandana_waist'" />
 			<run_sequence 		name="'random_cigarette_common'" />
-			<run_sequence 		name="'beanie_base'" />
 		</sequence>
 	<!--BODY SEQUENCES -->
 	<!-- UPPER BODIES -->
