@@ -59,6 +59,22 @@ function PlayerStandard:_activate_mover(mover, velocity)
 	end
 end
 
+-- Reduce vanilla footstep frequency values to those similar from 2014 version of the game
+function PlayerStandard:_check_step(t)
+	if self._state_data.in_air then
+		return
+	end
+
+	self._last_step_pos = self._last_step_pos or Vector3()
+	local step_length = self._state_data.on_ladder and 165 or self._state_data.in_steelsight and (managers.player:has_category_upgrade("player", "steelsight_normal_movement_speed") and 100 or 135) or self._state_data.ducking and 110 or self._running and 175 or 150
+
+	if mvector3.distance_sq(self._last_step_pos, self._pos) > step_length * step_length then
+		mvector3.set(self._last_step_pos, self._pos)
+		self._unit:base():anim_data_clbk_footstep()
+		if self._running and self._setting_use_headbob then self._ext_camera:play_shaker("player_land", 0.2) else end
+	end
+end
+
 function PlayerStandard:_end_action_ladder(t, input)
 	if not self._state_data.on_ladder then
 		return
