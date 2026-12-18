@@ -2808,7 +2808,6 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.wa2000.stats_modifiers = nil
 
 	-- Rangehitter
---	self.sbl.use_data.selection_index = 1
 	self.sbl.CLIP_AMMO_MAX = 6
 	self.sbl.stats.damage = 80
 	self.sbl.stats.spread = 22
@@ -2874,6 +2873,23 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.scout.fire_mode_data.fire_rate = 60 / 60
 	self.scout.stats_modifiers = { damage = 5 }
 
+	-- Texel
+	self.perry.use_data.selection_index = 1
+	self.perry.CLIP_AMMO_MAX = 5
+	self.perry.stats.damage = 24
+	self.perry.stats.spread = 24
+	self.perry.stats.recoil = 4
+	self.perry.stats.concealment = 20
+	self.perry.stats.swap_speed = 9
+	self.perry.stats.steelsight_speed = 9
+	self.perry.stats.exit_run_speed = 9
+	self.perry.fire_mode_data.fire_rate = 60 / 60
+	self.perry.fire_rate_multiplier = 50 / 60
+	self.perry.timers.reload_not_empty = 3.1
+	self.perry.timers.reload_empty = 4.2
+	self.perry.reload_speed_multiplier = 0.9
+	self.perry.stats_modifiers = { damage = 5 }
+	
 	-- R93
 	self.r93.CLIP_AMMO_MAX = 5
 	self.r93.stats.damage = 24

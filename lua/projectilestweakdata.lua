@@ -21,6 +21,7 @@ Hooks:PostHook(BlackMarketTweakData, "_init_projectiles", "eclipse__init_project
 	self.projectiles.molotov.max_amount = 3
 	self.projectiles.poison_gas_grenade.max_amount = 3
 	self.projectiles.wpn_gre_electric.max_amount = 3
+	self.projectiles.no69.max_amount = 3
 
 	-- Give all hand grenades the community frag grenade's throw animation
 	self.projectiles.frag.animation = self.projectiles.frag_com.animation
@@ -55,7 +56,7 @@ Hooks:PostHook(BlackMarketTweakData, "_init_projectiles", "eclipse__init_project
 	self.projectiles.wpn_gre_electric.no_shouting = true
 	self.projectiles.poison_gas_grenade.no_shouting = true
 	self.projectiles.sticky_grenade.no_shouting = true
-	self.projectiles.sticky_grenade.client_authoritative = false
+	self.projectiles.no69.no_shouting = true
 
 	-- Different trails for projectiles/throwables
 	local trail_gas = "effects/particles/weapons/grenade_trail_gas"

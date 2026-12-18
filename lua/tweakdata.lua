@@ -230,12 +230,15 @@ tweak_data.projectiles.poison_gas_grenade.gas_player_damage = tweak_data.project
 tweak_data.projectiles.poison_gas_grenade.damage_tick_period = tweak_data.projectiles.cs_grenade_quick.damage_tick_period -- dmg tick period for player FF
 tweak_data.projectiles.poison_gas_grenade.radius_blurzone_multiplier = tweak_data.projectiles.cs_grenade_quick.radius_blurzone_multiplier -- Blurzone modifier
 
--- Impact Grenade (formerly the Adhesive Grenade)
-tweak_data.projectiles.sticky_grenade.damage = 24
-tweak_data.projectiles.sticky_grenade.curve_pow = 0.5
-tweak_data.projectiles.sticky_grenade.range = 200
-tweak_data.projectiles.sticky_grenade.detonate_timer = 0 -- Instant detonation on impact
-tweak_data.projectiles.sticky_grenade.warning_data = {} -- Dummy out beep sounds for this just in case
+-- Adhesive Grenade
+tweak_data.projectiles.sticky_grenade.damage = 36
+tweak_data.projectiles.sticky_grenade.curve_pow = 1
+tweak_data.projectiles.sticky_grenade.range = 350
+
+-- Impact Grenade
+tweak_data.projectiles.no69.damage = 36
+tweak_data.projectiles.no69.curve_pow = 1
+tweak_data.projectiles.no69.range = 350
 
 -- Launcher Grenades
 tweak_data.projectiles.launcher_frag.damage = 40

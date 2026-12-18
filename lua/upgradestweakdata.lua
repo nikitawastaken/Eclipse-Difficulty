@@ -600,6 +600,7 @@ function UpgradesTweakData:init(tweak_data)
 			upgrades = {
 				"deagle",
 				"sticky_grenade",
+				"no69",
 			},
 		},
 		{
@@ -636,6 +637,7 @@ function UpgradesTweakData:init(tweak_data)
 			name_id = "weapons",
 			upgrades = {
 				"scout",
+				"perry",
 			},
 		},
 		{
