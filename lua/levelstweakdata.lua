@@ -1351,7 +1351,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 			self.gallery.player_style = "sneak_suit"
 			self.kosugi.player_style = "sneak_suit"
 			self.tag.player_style = "sneak_suit"
-			self.tag_xmn.player_style = "sneak_suit"
+			self.tag_xmas.player_style = "sneak_suit"
 			self.dark.player_style = "sneak_suit"
 			self.mus.player_style = "sneak_suit"
 			self.hox_3.player_style = "sneak_suit"
@@ -1370,7 +1370,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 			self.sah.player_style = "tux"
 			self.chca.player_style = "tux"
 			self.fex.player_style = "tux"
-			self.fex_xmn.player_style = "tux"
+			self.fex_xmas.player_style = "tux"
 			self.skm_cas.player_style = "tux"
 
 			-- Murkywater Uniform

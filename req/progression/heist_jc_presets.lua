@@ -78,6 +78,7 @@ local M = {
 	sand = "rare",
 	tag = "rare",
 	tag_xmas = "rare",
+	tag_wrapper = "rare",
 	wwh = "rare",
 	chill_combat = "rare",
 
@@ -90,6 +91,7 @@ local M = {
 	dinner = "slightly_very_rare",
 	fex = "slightly_very_rare",
 	fex_xmas = "slightly_very_rare",
+	fex_wrapper = "slightly_very_rare",
 	fex_xmn = "slightly_very_rare",
 	flat = "slightly_very_rare",
 	friend = "slightly_very_rare",

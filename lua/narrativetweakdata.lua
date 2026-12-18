@@ -406,8 +406,6 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	for k, v in pairs(self.jobs) do
 		local heist_preset = self.heist_jc_presets[k]
 
-		if v.jc and heist_preset then
-			v.jc = self.jc_presets[heist_preset] or v.jc
-		end
+		v.jc = heist_preset and self.jc_presets[heist_preset] or v.jc or self.jc_presets.common
 	end
 end)
