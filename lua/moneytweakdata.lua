@@ -742,6 +742,10 @@ function MoneyTweakData:init(tweak_data)
 	if job_id == "arena" then
 		self.bag_values.money = 75000
 	end
+	if job_id == "tag" then
+		self.bag_values.coke = 90000
+		self.bag_values.money = 100000
+	end
 	if job_id == "dah" then
 		self.small_loot.diamondheist_vault_bust = 50000
 		self.small_loot.diamondheist_vault_diamond = 15000
