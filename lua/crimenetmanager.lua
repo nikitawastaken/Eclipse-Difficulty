@@ -138,7 +138,8 @@ function CrimeNetManager:_get_jobs_by_jc()
 		local is_not_wrapped = not tweak_data.narrative.jobs[job_id].wrapped_to_job
 		local dlc = tweak_data.narrative:job_data(job_id).dlc
 		local is_not_dlc_or_got = not dlc or managers.dlc:is_dlc_unlocked(dlc)
-		local pass_all_tests = is_cooldown_ok and is_not_wrapped and is_not_dlc_or_got
+		local is_not_variation_wrapper = tweak_data.narrative.jobs[job_id].job_wrapper or not tweak_data.narrative.jobs[job_id].variation_wrapper
+		local pass_all_tests = is_cooldown_ok and is_not_wrapped and is_not_dlc_or_got and is_not_variation_wrapper
 		pass_all_tests = pass_all_tests and not tweak_data.narrative:is_job_locked(job_id)
 
 		if pass_all_tests then

@@ -345,6 +345,13 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	self.jobs.arm_hcm.spawn_chance_multiplier = 0
 	self.jobs.arm_par.spawn_chance_multiplier = 0
 	self.jobs.arm_fac.spawn_chance_multiplier = 0
+	self.jobs.hox_wrapper.contact = "bain_no_variation"
+	self.jobs.hox_wrapper.spawn_chance_multiplier = 0
+	self.jobs.hox_wrapper.jc = self.jobs.hox.jc
+	self.jobs.fex_wrapper.contact = "bain_no_variation"
+	self.jobs.fex_wrapper.spawn_chance_multiplier = 0
+	self.jobs.tag_wrapper.contact = "bain_no_variation"
+	self.jobs.tag_wrapper.spawn_chance_multiplier = 0
 
 	-- Create wrappers for randomized heists to reduce crime.net clutter
 	table.insert(self._jobs_index, "branchbank")
@@ -418,6 +425,7 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	self.stages.hox_2_xmn.level_id = "hox_2_xmn"
 
 	self.jobs.hox_xmn = deep_clone(self.jobs.hox)
+	self.jobs.hox_xmn.variation = false
 	self.jobs.hox_xmn.name_id = "heist_hox_xmn"
 	self.jobs.hox_xmn.contact = "events_xmn"
 	self.jobs.hox_xmn.chain = {
@@ -432,6 +440,7 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	self.stages.tag_xmn.level_id = "tag_xmn"
 
 	self.jobs.tag_xmn = deep_clone(self.jobs.tag)
+	self.jobs.tag_xmn.variation = false
 	self.jobs.tag_xmn.name_id = "heist_tag_xmn"
 	self.jobs.tag_xmn.contact = "events_xmn"
 	self.jobs.tag_xmn.chain = {
@@ -445,6 +454,7 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	self.stages.fex_xmn.level_id = "fex_xmn"
 
 	self.jobs.fex_xmn = deep_clone(self.jobs.fex)
+	self.jobs.fex_xmn.variation = false
 	self.jobs.fex_xmn.name_id = "heist_fex_xmn"
 	self.jobs.fex_xmn.contact = "events_xmn"
 	self.jobs.fex_xmn.chain = {
