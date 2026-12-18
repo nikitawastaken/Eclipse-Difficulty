@@ -191,7 +191,7 @@ function CrimeNetContractGui:init(ws, fullscreen_ws, node)
 			wrap_word = true,
 			w = text_w,
 			text = managers.localization:to_upper_text("menu_ghostable_job", {
-				bonus = ghost_bonus_string
+				bonus = ghost_bonus_string,
 			}),
 			font = font,
 			font_size = font_size,
@@ -313,7 +313,7 @@ function CrimeNetContractGui:init(ws, fullscreen_ws, node)
 		word_wrap = true,
 		wrap = true,
 		text = managers.localization:to_upper_text("menu_ghost_bonus", {
-			exp_bonus = job_ghost_string
+			exp_bonus = job_ghost_string,
 		}),
 		font = font,
 		font_size = font_size,
@@ -1667,7 +1667,7 @@ function CrimeNetContractGui:set_job_wrapper(job_wrapper)
 		self._contact_text_header:set_text(managers.localization:to_upper_text("menu_smm_search_job") .. ": " .. managers.localization:to_upper_text(narrative.name_id))
 	else
 		self._contact_text_header:set_text(managers.localization:to_upper_text("menu_cn_contract_title", {
-			job = managers.localization:text(narrative.name_id)
+			job = managers.localization:text(narrative.name_id),
 		}))
 	end
 

@@ -964,7 +964,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["sanmartin_01"] = 3,
 		["sanmartin_02"] = 2,
 		["default"] = 1,
-	}	
+	}
 	self.fex_xmas.random_environments = {
 		["fex_1_xmn"] = 1,
 		["fex_2_xmn"] = 1,
@@ -1316,7 +1316,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 
 	-- Remove music overrides on Xmas Breakin' Feds
 	self.tag_xmas.music_overrides = nil
-	
+
 	for _, level_data in pairs(self) do
 		if level_data.world_name then
 			level_data.player_style = nil
