@@ -17,26 +17,6 @@ CopBrain._next_cover_grenade_chk_t = 0
 CopBrain._next_logic_upd_t = 0
 CopBrain._logic_upd_interval = 1 / 30
 
--- Helper functions
-function CopBrain:is_suppressed()
-	return self._logic_data.is_suppressed or false
-end
-
-function CopBrain:on_suppressed(state)
-	self._logic_data.is_suppressed = state or nil
-	self._unit:network():send("unit_suppressed", state or false)
-
-	if state == "panic" then
-		self._unit:sound():say("lk3b", true)
-	elseif self._logic_data.char_tweak.chatter.suppress then
-		self._unit:sound():say("hlp", true)
-	end
-
-	if self._current_logic.on_suppressed_state then
-		self._current_logic.on_suppressed_state(self._logic_data)
-	end
-end
-
 function CopBrain:set_focus_enemy_unit(focus_enemy)
 	self._logic_data.focus_enemy_unit = focus_enemy and focus_enemy.unit or nil
 
@@ -46,6 +26,21 @@ end
 function CopBrain:get_focus_enemy_unit()
 	return self._logic_data.focus_enemy_unit or nil
 end
+
+-- Handle suppressed chatter (say voiceline on start instead of start and end)
+Hooks:OverrideFunction(CopBrain, "on_suppressed", function(self, state)
+	self._logic_data.is_suppressed = state or nil
+
+	if state == "panic" then
+		self._unit:sound():say(math.random() < 0.5 and "lk3a" or "lk3b", true)
+	elseif state and self._logic_data.char_tweak.chatter and self._logic_data.char_tweak.chatter.suppress then
+		managers.groupai:state():chk_say_enemy_chatter(self._unit, self._logic_data.m_pos, "suppress")
+	end
+
+	if self._current_logic.on_suppressed_state then
+		self._current_logic.on_suppressed_state(self._logic_data)
+	end
+end)
 
 Hooks:PostHook(CopBrain, "on_intimidated", "on_intimidated_ub", function(self)
 	self._logic_data._next_intimidate_t = self._logic_data.t + tweak_data.player.movement_state.interaction_delay
