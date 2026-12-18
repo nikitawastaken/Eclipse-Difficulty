@@ -964,6 +964,10 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["sanmartin_01"] = 3,
 		["sanmartin_02"] = 2,
 		["default"] = 1,
+	}	
+	self.fex_xmas.random_environments = {
+		["fex_1_xmn"] = 1,
+		["fex_2_xmn"] = 1,
 	}
 	self.pal.random_environments = {
 		["counterfeit_1"] = 3,
@@ -1074,8 +1078,17 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["hox_1_2"] = 2,
 		["default"] = 1,
 	}
+	self.hox_1_xmas.random_environments = {
+		["hox_1_xmn_1"] = 2,
+		["hox_1_xmn_2"] = 3,
+		["hox_1_xmn_3"] = 1,
+	}
 	self.hox_2.random_environments = {
 		["hox_2_cg"] = 69,
+	}
+	self.hox_2_xmas.random_environments = {
+		["hox_2_xmn_1"] = 1,
+		["hox_2_xmn_2"] = 2,
 	}
 	self.flat.random_environments = {
 		["flat_1"] = 4,
@@ -1301,45 +1314,9 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["pent_3"] = 2,
 	}
 
-	-- Turn festive Hoxton Breakout, Breakin' Feds and Buluc's Mansion into separate levels
-	self.hox_1_xmn = deep_clone(self.hox_1)
-	self.hox_1_xmn.world_name = "narratives/dentist/hox/stage_1_xmn"
-	self.hox_1_xmn.load_screen = "guis/dlcs/xmn/textures/loading/job_hox_1_xmn_df"
-	self.hox_1_xmn.random_environments = {
-		["hox_1_xmn_1"] = 2,
-		["hox_1_xmn_2"] = 3,
-		["hox_1_xmn_3"] = 1,
-	}
-	self.hox_1_xmn.is_christmas_heist = true
-	table.insert(self._level_index, "hox_1_xmn")
-
-	self.hox_2_xmn = deep_clone(self.hox_2)
-	self.hox_2_xmn.world_name = "narratives/dentist/hox/stage_2_xmn"
-	self.hox_2_xmn.load_screen = "guis/dlcs/xmn/textures/loading/job_hox_2_xmn_df"
-	self.hox_2_xmn.random_environments = {
-		["hox_2_xmn_1"] = 1,
-		["hox_2_xmn_2"] = 2,
-	}
-	self.hox_2_xmn.is_christmas_heist = true
-	table.insert(self._level_index, "hox_2_xmn")
-
-	self.tag_xmn = deep_clone(self.tag)
-	self.tag_xmn.world_name = "narratives/locke/tag_xmn"
-	self.tag_xmn.load_screen = "guis/dlcs/xmn/textures/loading/job_tag_xmn_df"
-	self.tag_xmn.is_christmas_heist = true
-	self.tag_xmn.random_environments = nil
-	table.insert(self._level_index, "tag_xmn")
-
-	self.fex_xmn = deep_clone(self.fex)
-	self.fex_xmn.world_name = "narratives/vlad/fex_xmas"
-	self.fex_xmn.load_screen = "guis/dlcs/fex/textures/loading/job_fex_01_df"
-	self.fex_xmn.is_christmas_heist = true
-	self.fex_xmn.random_environments = {
-		["fex_1_xmn"] = 1,
-		["fex_2_xmn"] = 1,
-	}
-	table.insert(self._level_index, "fex_xmn")
-
+	-- Remove music overrides on Xmas Breakin' Feds
+	self.tag_xmas.music_overrides = nil
+	
 	for _, level_data in pairs(self) do
 		if level_data.world_name then
 			level_data.player_style = nil

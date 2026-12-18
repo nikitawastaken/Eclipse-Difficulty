@@ -243,8 +243,8 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	self.jobs.big.contract_cost = { 125000, 150000, 175000, 200000, 225000, 250000, 275000 }
 	self.jobs.roberts.payout = { 12500 }
 	self.jobs.roberts.contract_cost = { 50000, 75000, 90000, 125000, 140000, 160000, 180000 }
-	self.jobs.hox.payout = { 550000 }
-	self.jobs.hox.contract_cost = { 125000, 150000, 175000, 200000, 225000, 250000, 275000 }
+	self.jobs.hox_wrapper.payout = { 550000 }
+	self.jobs.hox_wrapper.contract_cost = { 125000, 150000, 175000, 200000, 225000, 250000, 275000 }
 	self.jobs.hox_3.payout = { 175000 }
 	self.jobs.hox_3.contract_cost = { 50000, 75000, 90000, 125000, 140000, 160000, 180000 }
 	self.jobs.crojob1.payout = { 60000 }
@@ -291,7 +291,7 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	self.jobs.brb.payout = { 24000 }
 	self.jobs.hvh.payout = { 2017 }
 	self.jobs.wwh.payout = { 90000 }
-	self.jobs.tag.payout = { 125000 }
+	self.jobs.tag_wrapper.payout = { 125000 }
 	self.jobs.des.payout = { 550000 }
 	self.jobs.vit.payout = { 900000 }
 	self.jobs.bph.payout = { 750000 }
@@ -299,7 +299,7 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	self.jobs.mex_cooking.payout = { 35000 }
 	self.jobs.bex.payout = { 90000 }
 	self.jobs.pex.payout = { 115000 }
-	self.jobs.fex.payout = { 300000 }
+	self.jobs.fex_wrapper.payout = { 300000 }
 	self.jobs.chas.payout = { 45000 }
 	self.jobs.sand.payout = { 250000 }
 	self.jobs.chca.payout = { 30000 }
@@ -345,13 +345,6 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	self.jobs.arm_hcm.spawn_chance_multiplier = 0
 	self.jobs.arm_par.spawn_chance_multiplier = 0
 	self.jobs.arm_fac.spawn_chance_multiplier = 0
-	self.jobs.hox_wrapper.contact = "bain_no_variation"
-	self.jobs.hox_wrapper.spawn_chance_multiplier = 0
-	self.jobs.hox_wrapper.jc = self.jobs.hox.jc
-	self.jobs.fex_wrapper.contact = "bain_no_variation"
-	self.jobs.fex_wrapper.spawn_chance_multiplier = 0
-	self.jobs.tag_wrapper.contact = "bain_no_variation"
-	self.jobs.tag_wrapper.spawn_chance_multiplier = 0
 
 	-- Create wrappers for randomized heists to reduce crime.net clutter
 	table.insert(self._jobs_index, "branchbank")
@@ -409,59 +402,6 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 
 	--fix Ukrainian Prisoner using Vlad's codex for some reason
 	self.jobs.sand.crimenet_videos = { "codex/jiufeng1" }
-
-	-- Add festive Hoxton Breakout, Breakin' Feds and Buluc's Mansion to the contract broker during the event
-	self.xmn_spawn_chance_mul = 0.5
-
-	-- Add a hidden new contact for the event reskins
-	self.contacts.events_xmn = deep_clone(self.contacts.events)
-	self.contacts.events_xmn.hidden = true
-
-	-- Hoxton Breakout
-	self.stages.hox_1_xmn = deep_clone(self.stages.hox_1)
-	self.stages.hox_1_xmn.level_id = "hox_1_xmn"
-
-	self.stages.hox_2_xmn = deep_clone(self.stages.hox_2)
-	self.stages.hox_2_xmn.level_id = "hox_2_xmn"
-
-	self.jobs.hox_xmn = deep_clone(self.jobs.hox)
-	self.jobs.hox_xmn.variation = false
-	self.jobs.hox_xmn.name_id = "heist_hox_xmn"
-	self.jobs.hox_xmn.contact = "events_xmn"
-	self.jobs.hox_xmn.chain = {
-		self.stages.hox_1_xmn,
-		self.stages.hox_2_xmn,
-	}
-	self.jobs.hox_xmn.spawn_chance_multiplier = 0
-	table.insert(self._jobs_index, "hox_xmn")
-
-	-- Breakin' Feds
-	self.stages.tag_xmn = deep_clone(self.stages.tag)
-	self.stages.tag_xmn.level_id = "tag_xmn"
-
-	self.jobs.tag_xmn = deep_clone(self.jobs.tag)
-	self.jobs.tag_xmn.variation = false
-	self.jobs.tag_xmn.name_id = "heist_tag_xmn"
-	self.jobs.tag_xmn.contact = "events_xmn"
-	self.jobs.tag_xmn.chain = {
-		self.stages.tag_xmn,
-	}
-	self.jobs.tag_xmn.spawn_chance_multiplier = 0
-	table.insert(self._jobs_index, "tag_xmn")
-
-	-- Buluc's Mansion
-	self.stages.fex_xmn = deep_clone(self.stages.fex)
-	self.stages.fex_xmn.level_id = "fex_xmn"
-
-	self.jobs.fex_xmn = deep_clone(self.jobs.fex)
-	self.jobs.fex_xmn.variation = false
-	self.jobs.fex_xmn.name_id = "heist_fex_xmn"
-	self.jobs.fex_xmn.contact = "events_xmn"
-	self.jobs.fex_xmn.chain = {
-		self.stages.fex_xmn,
-	}
-	self.jobs.fex_xmn.spawn_chance_multiplier = 0
-	table.insert(self._jobs_index, "fex_xmn")
 
 	for k, v in pairs(self.jobs) do
 		local heist_preset = self.heist_jc_presets[k]
