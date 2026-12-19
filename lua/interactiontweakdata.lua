@@ -117,7 +117,7 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	self.hold_take_expensive_wine.sound_done = "bar_pick_up_box_wine_finish"
 	self.hold_take_diamond_necklace.sound_done = "bar_pick_up_box_finish"
 	self.hold_take_vr_headset.sound_done = "bar_pick_up_box_finish"
-	self.take_pardons.sound_event = "money_grab"
+	self.take_pardons.sound_done = "money_grab"
 	self.pex_hook_car.sound_start = "bar_attach_money_stack"
 	self.pex_hook_car.sound_interupt = "bar_attach_money_stack_cancel"
 	self.pex_hook_car.sound_done = "bar_attach_money_stack_finished"
