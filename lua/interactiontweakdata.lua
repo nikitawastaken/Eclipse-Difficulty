@@ -178,15 +178,6 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 		self.diamond_single_pickup_axis.sound_event = "money_collect_large"
 	end
 
-	-- Play voicelines upon interaction
-	local is_whisper_mode = managers.groupai and managers.groupai:state():whisper_mode()
-	if not is_whisper_mode then
-		self.gen_pku_crowbar.say_waiting = "v57"
-		self.gen_pku_crowbar_stack.say_waiting = "v57"
-		self.apartment_key.say_waiting = "v04"
-		self.c4_mission_door.say_waiting = "v13"
-	end
-
 	self.hostage_trade.contour_preset = "hostage_trade_uncustody"
 	self.hostage_trade.contour_flash_interval = 0.5
 	self.hostage_trade_resources = deep_clone(self.hostage_trade)
