@@ -558,6 +558,12 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		"levels/narratives/h_alex_must_die/stage_1/world_sounds",
 	}
 
+	-- load some of the PD:TH voicelines for Diamond Heist
+	self.dah.package = {
+		"packages/lvl_dah",
+		"levels/narratives/vlad/jewelry_store/world_sounds",
+	}
+
 	-- load required gangster vo to heists where it actually needs
 	-- for reference: Rats day 1 has regular latin vo,
 	-- Rats day 2 has cobra vo,

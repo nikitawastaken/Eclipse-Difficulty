@@ -20,7 +20,7 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	end
 
 	-- Interaction sfx tweaks
-	self.gage_assignment.sound_event = "money_grab"
+	self.gage_assignment.sound_done = "money_grab"
 	self.money_wrap.sound_done = "bar_bag_pour_money_finished"
 	self.money_wrap.sound_start = "bar_bag_pour_money"
 	self.money_wrap.sound_interupt = "bar_bag_pour_money_cancel"
@@ -134,9 +134,9 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	self.pku_pills.sound_interupt = "bar_bag_pick_up_pills_cancel"
 	self.pku_pills.sound_done = "bar_bag_pick_up_pills_finished"
 
-	self.hostage_trade.sound_start = "bar_rescue"
-	self.hostage_trade.sound_interupt = "bar_rescue_cancel"
-	self.hostage_trade.sound_done = "bar_rescue_finished"
+	self.hostage_trade.sound_start = "bar_untie_hostage_start_02"
+	self.hostage_trade.sound_interupt = "bar_untie_hostage_cancel_02"
+	self.hostage_trade.sound_done = "bar_untie_hostage_finish_02"
 
 	-- PDTH references
 	if level_id == "pal" or level_id == "dah" or level_id == "flat" then
@@ -158,10 +158,14 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 		self.hack_suburbia_jammed_y.sound_start = "bar_drill_fix"
 		self.hack_suburbia_jammed_y.sound_interupt = "bar_drill_fix_cancel"
 		self.hack_suburbia_jammed_y.sound_done = "bar_drill_fix_finished"
+		self.panic_room_key.sound_done = "pickup_key"
+		self.apartment_key.sound_done = "bar_unlock_grate_door_finished"
 
 		self.diamond_pickup.sound_event = "money_collect_medium"
+		self.diamond_pickup_axis.sound_event = "money_collect_medium"
 		self.diamond_pickup_pal.sound_event = "money_collect_medium"
 		self.diamond_single_pickup_axis.sound_event = "money_collect_large"
+		self.diamond_single_pickup_axis.say_waiting = "Play_rbr_knk_jwl_b_dia_23"
 		self.money_wrap_single_bundle.sound_event = "money_collect_small"
 		self.safe_loot_pickup.sound_event = "money_collect_large"
 		self.suburbia_necklace_pickup.sound_event = "money_collect_large"
@@ -172,6 +176,15 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 		self.money_wrap_single_bundle.sound_event = "money_collect_small"
 		self.safe_loot_pickup.sound_event = "money_collect_large"
 		self.diamond_single_pickup_axis.sound_event = "money_collect_large"
+	end
+
+	-- Play voicelines upon interaction
+	local is_whisper_mode = managers.groupai and managers.groupai:state():whisper_mode()
+	if not is_whisper_mode then
+		self.gen_pku_crowbar.say_waiting = "v57"
+		self.gen_pku_crowbar_stack.say_waiting = "v57"
+		self.apartment_key.say_waiting = "v04"
+		self.c4_mission_door.say_waiting = "v13"
 	end
 
 	self.hostage_trade.contour_preset = "hostage_trade_uncustody"
