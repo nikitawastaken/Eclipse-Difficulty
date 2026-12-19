@@ -267,7 +267,7 @@ Hooks:PostHook(NarrativeTweakData, "init", "eclipse_init", function(self)
 	self.jobs.pal.payout = { 125000 }
 	self.jobs.cane.payout = { 10000 }
 	self.jobs.nail.payout = { 2015 }
-	self.jobs.peta.payout = { 2016 }
+	self.jobs.peta.payout = { 620000 }
 	self.jobs.man.payout = { 1250000 }
 	self.jobs.man.contract_cost = { 31000, 62000, 155000, 310000, 400000, 400000, 400000 }
 	self.jobs.dark.payout = { 65000 }
