@@ -17,6 +17,7 @@ CopBrain._next_cover_grenade_chk_t = 0
 CopBrain._next_logic_upd_t = 0
 CopBrain._logic_upd_interval = 1 / 30
 
+-- New helper functions
 function CopBrain:set_focus_enemy_unit(focus_enemy)
 	self._logic_data.focus_enemy_unit = focus_enemy and focus_enemy.unit or nil
 

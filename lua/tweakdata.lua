@@ -76,7 +76,7 @@ tweak_data.security_camera = {
 	turn_rate = 24, -- degrees/s
 }
 
--- Tear Gas damage is now a percentage of total HP
+-- Increase Tear Gas damage
 tweak_data.projectiles.cs_grenade_quick.damage_per_tick = tweak_data.projectiles.cs_grenade_quick.damage_per_tick * 2
 
 -- Arrows
