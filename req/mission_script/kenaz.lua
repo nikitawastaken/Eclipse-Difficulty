@@ -39,6 +39,13 @@ return {
 			{ 199, 186 },
 		},
 	},
+	[100185] = { -- output_vault_mandatory_loot_pickedup
+		values = {
+			callback = function()
+				managers.groupai:state():enable_timed_spawngroup("murky_scripted_group1") -- The Loot is picked up, call the Murkywater
+			end,
+		},
+	},
 	[100379] = {
 		ponr = {
 			length = 240,

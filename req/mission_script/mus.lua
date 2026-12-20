@@ -72,6 +72,13 @@ return {
 			{ 123, 124 },
 		},
 	},
+	[101733] = { -- opened_diamond_door
+		values = {
+			callback = function()
+				managers.groupai:state():enable_timed_spawngroup("murky_scripted_group1") -- The Diamond Room is open, call the Murkywater
+			end,
+		},
+	},
 	-- Add new reinforce
 	[100109] = { -- Police arrived
 		reinforce = {
