@@ -53,6 +53,7 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	self.hold_grab_goat.sound_done = "goat_says_meh"
 	self.cas_take_usb_key.sound_event = "money_grab"
 	self.pour_spiked_drink.sound_event = "liquid_pour"
+	self.pour_spiked_drink.sound_done = "liquid_pour_stop"
 	self.hold_unlock_car.sound_start = "bar_unlock_grate_door"
 	self.hold_unlock_car.sound_interupt = "bar_unlock_grate_door_cancel"
 	self.hold_unlock_car.sound_done = "bar_unlock_grate_door_finished"
