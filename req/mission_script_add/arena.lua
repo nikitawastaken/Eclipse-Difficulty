@@ -3,9 +3,10 @@ local M = {}
 
 local get_difficulty_specific_value = Eclipse.utils.get_difficulty_specific_value
 
+local is_eclipse = Eclipse.utils.is_eclipse()
 local is_pro_job = Eclipse.utils.is_pro_job()
 
-local bags_required = 4 + (is_pro_job and 2 or 0)
+local bags_required = (is_eclipse and 6 or 4) + (is_pro_job and 2 or 0)
 
 local optsinstance_bag_requirment = {
 	instance = "obj_link_009",

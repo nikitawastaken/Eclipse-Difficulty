@@ -1,5 +1,6 @@
 local preferred = Eclipse.preferred
 local normal, hard, eclipse = Eclipse.utils.diff_groups()
+local is_eclipse = Eclipse.utils.is_eclipse()
 local is_pro_job = Eclipse.utils.is_pro_job()
 local disabled = {
 	values = {
@@ -37,7 +38,7 @@ local cloaker_spawn = {
 }
 local bags_required = {
 	values = {
-		counter_target = 4 + (is_pro_job and 2 or 0),
+		counter_target = (is_eclipse and 6 or 4) + (is_pro_job and 2 or 0),
 	},
 }
 return {
