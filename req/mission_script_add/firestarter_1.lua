@@ -106,16 +106,16 @@ M.elements = {
 	-- fix up snipers
 	Eclipse.mission_elements.gen_element_random(400001, "choose_sniper_spot_1", choose_sniper_spot_1),
 	Eclipse.mission_elements.gen_element_random(400002, "choose_sniper_spot_2", choose_sniper_spot_2),
-	
+
 	Eclipse.mission_elements.gen_dummy(400021, "new_sniper_1", Vector3(3275, -975, 700), Rotation(0, 0, 0), optsSniper_1),
 	Eclipse.mission_elements.gen_dummy(400022, "new_sniper_2", Vector3(2350, -647, 850), Rotation(-90, 0, 0), optsSniper_2),
-	
+
 	-- outside the tower
 	Eclipse.mission_elements.gen_so(400023, "new_sniper_spot_so_1", Vector3(1675, 1000, 700), Rotation(0, 0, 0), optsSniper_SO),
 	Eclipse.mission_elements.gen_so(400024, "new_sniper_spot_so_2", Vector3(2725, 975, 700), Rotation(0, 0, 0), optsSniper_SO),
 	Eclipse.mission_elements.gen_so(400025, "new_sniper_spot_so_3", Vector3(1325, 675, 700), Rotation(90, 0, 0), optsSniper_SO),
 	Eclipse.mission_elements.gen_so(400026, "new_sniper_spot_so_4", Vector3(1325, -225, 700), Rotation(90, 0, 0), optsSniper_SO),
-	
+
 	-- in tower
 	Eclipse.mission_elements.gen_so(400027, "new_sniper_spot_so_5", Vector3(2459.380, 172.695, 1820), Rotation(-1.520, 0, 0), optsSniper_SO),
 	Eclipse.mission_elements.gen_so(400028, "new_sniper_spot_so_6", Vector3(-2262.210, 46.542, 1820.020), Rotation(56.574, 0, 0), optsSniper_SO),
