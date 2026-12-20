@@ -710,8 +710,6 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	add_package(self.friend, la_cops_package)
 
 	local murkywater_package = "packages/custom/murkywater"
-	add_package(self.mus, murkywater_package)
-	add_package(self.kenaz, murkywater_package)
 	add_package(self.dah, murkywater_package)
 	add_package(self.brb, murkywater_package)
 

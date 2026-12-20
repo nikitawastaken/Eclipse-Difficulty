@@ -3067,8 +3067,6 @@ GroupAITweakData.murky_response_heists = table.list_to_set({
 	"dinner",
 })
 GroupAITweakData.murky_response_heists_scripted = table.list_to_set({
-	"mus",
-	"kenaz",
 	"dah",
 	"brb",
 })
