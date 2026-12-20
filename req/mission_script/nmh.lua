@@ -152,6 +152,13 @@ return {
 			{ id = 400077, delay = 1 },
 		},
 	},
+	-- open the elevator doors when you reach the top
+	-- yes, they forgot to make it open for some reason
+	[103586] = {
+		on_executed = {
+			{ id = 102876, delay = 3 },
+		},
+	},
 	-- enable 2 more cloaker spawns when the ICU doors is open
 	[102325] = {
 		on_executed = {
