@@ -5,19 +5,45 @@ local scripted_enemy = Eclipse.scripted_enemy
 local choose_sniper_spot_1 = {
 	amount = 1,
 	on_executed = {
-		{ id = 100163, delay = 0 },
-		{ id = 100168, delay = 0 },
-		{ id = 101906, delay = 0 },
-		{ id = 101908, delay = 0 },
+		{ id = 400023, delay = 0 },
+		{ id = 400024, delay = 0 },
+		{ id = 400025, delay = 0 },
+		{ id = 400026, delay = 0 },
 	},
 }
 local choose_sniper_spot_2 = {
 	amount = 1,
 	on_executed = {
-		{ id = 100160, delay = 0 },
-		{ id = 100161, delay = 0 },
+		{ id = 400027, delay = 0 },
+		{ id = 400028, delay = 0 },
+		{ id = 400029, delay = 0 },
+		{ id = 400030, delay = 0 },
 	},
 }
+local optsSniper_1 = {
+	enemy = scripted_enemy.sniper,
+	on_executed = {
+		{ id = 400001, delay = 0 },
+	},
+	enabled = true,
+}
+local optsSniper_2 = {
+	enemy = scripted_enemy.sniper,
+	on_executed = {
+		{ id = 400002, delay = 0 },
+	},
+	enabled = true,
+}
+local optsSniper_SO = {
+	scan = true,
+	align_position = true,
+	needs_pos_rsrv = true,
+	align_rotation = true,
+	use_instigator = true,
+	interval = 2,
+	so_action = "AI_sniper",
+}
+
 local forest_group = {
 	enabled = false,
 }
@@ -77,9 +103,24 @@ local optsEnable_fbichopper = {
 }
 
 M.elements = {
-	-- improve SO sniper spot select
+	-- fix up snipers
 	Eclipse.mission_elements.gen_element_random(400001, "choose_sniper_spot_1", choose_sniper_spot_1),
 	Eclipse.mission_elements.gen_element_random(400002, "choose_sniper_spot_2", choose_sniper_spot_2),
+	
+	Eclipse.mission_elements.gen_dummy(400021, "new_sniper_1", Vector3(3275, -975, 700), Rotation(0, 0, 0), optsSniper_1),
+	Eclipse.mission_elements.gen_dummy(400022, "new_sniper_2", Vector3(2350, -647, 850), Rotation(-90, 0, 0), optsSniper_2),
+	
+	-- outside the tower
+	Eclipse.mission_elements.gen_so(400023, "new_sniper_spot_so_1", Vector3(1675, 1000, 700), Rotation(0, 0, 0), optsSniper_SO),
+	Eclipse.mission_elements.gen_so(400024, "new_sniper_spot_so_2", Vector3(2725, 975, 700), Rotation(0, 0, 0), optsSniper_SO),
+	Eclipse.mission_elements.gen_so(400025, "new_sniper_spot_so_3", Vector3(1325, 675, 700), Rotation(90, 0, 0), optsSniper_SO),
+	Eclipse.mission_elements.gen_so(400026, "new_sniper_spot_so_4", Vector3(1325, -225, 700), Rotation(90, 0, 0), optsSniper_SO),
+	
+	-- in tower
+	Eclipse.mission_elements.gen_so(400027, "new_sniper_spot_so_5", Vector3(2459.380, 172.695, 1820), Rotation(-1.520, 0, 0), optsSniper_SO),
+	Eclipse.mission_elements.gen_so(400028, "new_sniper_spot_so_6", Vector3(-2262.210, 46.542, 1820.020), Rotation(56.574, 0, 0), optsSniper_SO),
+	Eclipse.mission_elements.gen_so(400029, "new_sniper_spot_so_7", Vector3(2784.270, 164.077, 1820), Rotation(-1.520, 0, 0), optsSniper_SO),
+	Eclipse.mission_elements.gen_so(400030, "new_sniper_spot_so_8", Vector3(2100, -225, 1825), Rotation(60.394, 0, 0), optsSniper_SO),
 
 	Eclipse.mission_elements.gen_spawngroup(400003, "firestarter_1_forest_group", { 102570 }, 0, forest_group),
 	Eclipse.mission_elements.gen_toggleelement(400004, "enable_forest_group", enable_forest_group),
