@@ -504,7 +504,7 @@ function CopLogicBase._chk_alert_obstructed(listen_pos, alert_data)
 	end
 
 	local my_dis_sq = mvector3.distance_sq(listen_pos, alert_epicenter)
-	local effective_dis_sq = (alert_data[3] * math.map_range_clamped(alert_data[3], 0, 10000, 0.75, 1)) ^ 2
+	local effective_dis_sq = (alert_data[3] * math.map_range_clamped(alert_data[3], 0, 5000, 0.75, 1)) ^ 2
 
 	return my_dis_sq > effective_dis_sq
 end
