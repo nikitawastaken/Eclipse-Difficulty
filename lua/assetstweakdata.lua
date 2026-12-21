@@ -1,4 +1,4 @@
-Hooks:PostHook(AssetsTweakData, "_init_risk_assets", "eclipse_init_risk_assets", function(self, tweak_data)
+Hooks:PostHook(AssetsTweakData, "_init_risk_assets", "eclipse_init__risk_assets", function(self, tweak_data)
 	local non_america_faction_heists = {
 		-- Vanilla exclude_stages list
 		"safehouse",
@@ -183,4 +183,27 @@ Hooks:PostHook(AssetsTweakData, "_init_risk_assets", "eclipse_init_risk_assets",
 
 	-- Remove vanilla Reapers assets from Boiling Point
 	self.mad_russian_merc_cameras.stages = {}
+end)
+
+-- Make sure level variants inherit the regular level's assets
+AssetsTweakData.stage_variant_map = {
+	["hox_1"] = "hox_1_xmas",
+	["hox_2"] = "hox_1_xmas",
+	["tag"] = "tag_xmas",
+	["fex"] = "fex_xmas",
+}
+
+Hooks:PostHook(AssetsTweakData, "_init_assets", "eclipse__init_assets", function(self)
+	for asset, asset_data in pairs(self) do
+		if asset_data.stages then
+			local stage_variant 
+			for _, stage in pairs(asset_data.stages) do
+				stage_variant = self.stage_variant_map[stage]
+				
+				if stage_variant and not table.contains(asset_data.stages, stage_variant) then
+					table.insert(asset_data.stages, stage_variant)
+				end
+			end
+		end
+	end
 end)
