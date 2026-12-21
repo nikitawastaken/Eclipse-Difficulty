@@ -188,7 +188,7 @@ end)
 -- Make sure level variants inherit the regular level's assets
 AssetsTweakData.stage_variant_map = {
 	["hox_1"] = "hox_1_xmas",
-	["hox_2"] = "hox_1_xmas",
+	["hox_2"] = "hox_2_xmas",
 	["tag"] = "tag_xmas",
 	["fex"] = "fex_xmas",
 }
