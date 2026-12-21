@@ -196,10 +196,10 @@ AssetsTweakData.stage_variant_map = {
 Hooks:PostHook(AssetsTweakData, "_init_assets", "eclipse__init_assets", function(self)
 	for asset, asset_data in pairs(self) do
 		if asset_data.stages then
-			local stage_variant 
+			local stage_variant
 			for _, stage in pairs(asset_data.stages) do
 				stage_variant = self.stage_variant_map[stage]
-				
+
 				if stage_variant and not table.contains(asset_data.stages, stage_variant) then
 					table.insert(asset_data.stages, stage_variant)
 				end
