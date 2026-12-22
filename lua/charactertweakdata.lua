@@ -200,7 +200,7 @@ function CharacterTweakData:_presets(tweak_data, ...)
 	presets.weapon.eclipse_normal.is_shotgun_pump.RELOAD_SPEED = 1.5
 	presets.weapon.eclipse_normal.is_shotgun_pump.range = { close = 500, optimal = 1000, far = 2000 }
 	presets.weapon.eclipse_normal.is_shotgun_pump.FALLOFF = {
-		{ dmg_mul = 7.5, r = 0, acc = { 0.7, 0.8 }, recoil = { 0.8, 1 }, mode = { 1, 0, 0, 0 } },
+		{ dmg_mul = 8, r = 0, acc = { 0.7, 0.8 }, recoil = { 0.8, 1 }, mode = { 1, 0, 0, 0 } },
 		{ dmg_mul = 6, r = 1000, acc = { 0.6, 0.7 }, recoil = { 1, 1.4 }, mode = { 1, 0, 0, 0 } },
 		{ dmg_mul = 1, r = 2000, acc = { 0.5, 0.6 }, recoil = { 1.2, 1.8 }, mode = { 1, 0, 0, 0 } },
 	}
@@ -283,18 +283,17 @@ function CharacterTweakData:_presets(tweak_data, ...)
 	accuracy_addition(presets.weapon.eclipse_security, -0.1)
 
 	presets.weapon.eclipse_fat = based_on(presets.weapon.eclipse_normal, {
-		melee_dmg = 15,
+		melee_dmg = 14,
 		melee_force = 500,
 	})
-	damage_multiplier(presets.weapon.eclipse_fat, 1.2)
+	damage_multiplier(presets.weapon.eclipse_fat, 6 / 5)
 	recoil_multiplier(presets.weapon.eclipse_fat, 1.1)
 
 	presets.weapon.eclipse_gangster = based_on(presets.weapon.eclipse_normal, {
-		emlee_dmg = 15,
+		melee_dmg = 14,
 		stance_acc_mul = nil_value,
 	})
-
-	damage_multiplier(presets.weapon.eclipse_gangster, 1.5)
+	damage_multiplier(presets.weapon.eclipse_gangster, 4 / 3)
 	accuracy_addition(presets.weapon.eclipse_gangster, -0.15)
 	recoil_multiplier(presets.weapon.eclipse_gangster, 0.7)
 	burst_multiplier(presets.weapon.eclipse_gangster, 1.5)
@@ -302,53 +301,52 @@ function CharacterTweakData:_presets(tweak_data, ...)
 	presets.weapon.eclipse_good = based_on(presets.weapon.eclipse_normal, {
 		aim_delay = { 0, 0.75 },
 		focus_delay = 0.4,
-		melee_dmg = 15,
+		melee_dmg = 14,
 	})
-	damage_multiplier(presets.weapon.eclipse_good, 1.2)
+	damage_multiplier(presets.weapon.eclipse_good, 6 / 5)
 	reload_speed_multiplier(presets.weapon.eclipse_good, 1.1)
 	accuracy_addition(presets.weapon.eclipse_good, 0.1)
 
-	set_usage_damage(presets.weapon.eclipse_good, "is_rifle", 3)
-	set_usage_damage(presets.weapon.eclipse_good, "is_smg", 2.5)
-	set_usage_damage(presets.weapon.eclipse_good, "is_shotgun_pump", { 10, 8, 1.5 })
+	presets.weapon.eclipse_hrt = based_on(presets.weapon.eclipse_good)
+	damage_multiplier(presets.weapon.eclipse_hrt, 4 / 3)
+	accuracy_addition(presets.weapon.eclipse_hrt, 0.1)
+	recoil_multiplier(presets.weapon.eclipse_hrt, 1.2)
+	burst_multiplier(presets.weapon.eclipse_hrt, 0.6)
 
-	presets.weapon.eclipse_fbi = based_on(presets.weapon.eclipse_good)
-	damage_multiplier(presets.weapon.eclipse_fbi, 1.25)
-
+	for usage, usage_data in pairs(presets.weapon.eclipse_hrt) do
+		if usage_data.range then
+			for k, v in pairs(usage_data.range) do
+				usage_data.range[k] = v * 0.6
+			end
+		end
+	end
+	
 	presets.weapon.eclipse_expert = based_on(presets.weapon.eclipse_normal, {
 		aim_delay = { 0, 0.5 },
 		focus_delay = 0.3,
-		melee_dmg = 18,
+		melee_dmg = 16,
 	})
-	damage_multiplier(presets.weapon.eclipse_expert, 1.4)
+	damage_multiplier(presets.weapon.eclipse_expert, 8 / 5)
 	reload_speed_multiplier(presets.weapon.eclipse_expert, 1.2)
 	accuracy_addition(presets.weapon.eclipse_expert, 0.2)
-
-	set_usage_damage(presets.weapon.eclipse_expert, "is_rifle", 4)
-	set_usage_damage(presets.weapon.eclipse_expert, "is_smg", 3)
-	set_usage_damage(presets.weapon.eclipse_expert, "is_shotgun_pump", { 12.5, 10, 2 })
 
 	presets.weapon.eclipse_deathwish = based_on(presets.weapon.eclipse_normal, {
 		aim_delay = { 0, 0.25 },
 		focus_delay = 0.2,
-		melee_dmg = 21,
+		melee_dmg = 18,
 	})
-	damage_multiplier(presets.weapon.eclipse_deathwish, 1.6)
+	damage_multiplier(presets.weapon.eclipse_deathwish, 11 / 5)
 	reload_speed_multiplier(presets.weapon.eclipse_deathwish, 1.3)
 	accuracy_addition(presets.weapon.eclipse_deathwish, 0.3)
 
-	set_usage_damage(presets.weapon.eclipse_deathwish, "is_rifle", 5.5)
-	set_usage_damage(presets.weapon.eclipse_deathwish, "is_smg", 4)
-	set_usage_damage(presets.weapon.eclipse_deathwish, "is_shotgun_pump", { 15, 12, 2.5 })
-
 	presets.weapon.eclipse_murky = based_on(presets.weapon.eclipse_good)
-	damage_multiplier(presets.weapon.eclipse_murky, 1.25)
+	damage_multiplier(presets.weapon.eclipse_murky, 4 / 3)
 	accuracy_addition(presets.weapon.eclipse_murky, 0.1)
-	recoil_multiplier(presets.weapon.eclipse_murky, 1.25)
+	recoil_multiplier(presets.weapon.eclipse_murky, 1.2)
 	burst_multiplier(presets.weapon.eclipse_murky, 0.6)
 
 	presets.weapon.eclipse_shield = based_on(presets.weapon.eclipse_good, {
-		melee_dmg = 9,
+		melee_dmg = 8,
 		melee_range = 150,
 		melee_force = 500,
 		melee_retry_delay = { 1, 2 },
@@ -356,7 +354,8 @@ function CharacterTweakData:_presets(tweak_data, ...)
 		stance_acc_mul = nil_value,
 		range = { close = 500, optimal = 1000, far = 2000 },
 	})
-	damage_multiplier(presets.weapon.eclipse_shield, 4 / 5)
+	set_usage_damage(presets.weapon.eclipse_shield, "is_pistol", 2.5)
+	set_usage_damage(presets.weapon.eclipse_shield, "is_smg", 2)
 
 	presets.weapon.eclipse_elite_shield = based_on(presets.weapon.eclipse_shield, {
 		melee_range = 175,
@@ -365,9 +364,9 @@ function CharacterTweakData:_presets(tweak_data, ...)
 	presets.weapon.eclipse_elite_shield.is_revolver.RELOAD_SPEED = 0.9
 	presets.weapon.eclipse_elite_shield.is_revolver.FALLOFF = {
 		{ dmg_mul = 6, r = 0, acc = { 0.8, 1 }, recoil = { 0.75, 1 }, mode = { 1, 0, 0, 0 } },
-		{ dmg_mul = 6, r = 3000, acc = { 0.3, 0.6 }, recoil = { 1, 1.5 }, mode = { 1, 0, 0, 0 } },
+		{ dmg_mul = 6, r = 4000, acc = { 0.3, 0.6 }, recoil = { 1, 1.5 }, mode = { 1, 0, 0, 0 } },
 	}
-	presets.weapon.eclipse_elite_shield.is_shotgun_mag.melee_dmg = 15
+	presets.weapon.eclipse_elite_shield.is_shotgun_mag.melee_dmg = 14
 	presets.weapon.eclipse_elite_shield.is_shotgun_mag.melee_range = 125
 	presets.weapon.eclipse_elite_shield.is_shotgun_mag.melee_force = 400
 	presets.weapon.eclipse_elite_shield.is_shotgun_mag.melee_retry_delay = { 2, 3 }
@@ -434,10 +433,10 @@ function CharacterTweakData:_presets(tweak_data, ...)
 	}
 
 	presets.weapon.eclipse_medic = based_on(presets.weapon.eclipse_good, {
-		melee_dmg = 12,
+		melee_dmg = 10,
 	})
-
-	damage_multiplier(presets.weapon.eclipse_medic, 4 / 5)
+	set_usage_damage(presets.weapon.eclipse_medic, "is_shotgun_pump", { 7.5, 6, 1 })
+	set_usage_damage(presets.weapon.eclipse_medic, "is_smg", 2)
 
 	for usage, usage_data in pairs(presets.weapon.eclipse_medic) do
 		if usage_data.range then
@@ -2244,8 +2243,8 @@ CharacterTweakData.access_hs_mul = {
 CharacterTweakData.tweak_table_weapon = {
 	bolivian = "eclipse_gangster",
 	bolivian_indoors = "eclipse_gangster",
-	hrt = "eclipse_fbi",
-	fbi_office_mex = "eclipse_fbi",
+	hrt = "eclipse_hrt",
+	fbi_office_mex = "eclipse_hrt",
 	fbi_swat = "eclipse_good",
 	fbi_heavy_swat = "eclipse_good",
 	city_swat = "eclipse_expert",
@@ -2276,7 +2275,7 @@ CharacterTweakData.tweak_table_weapon = {
 	auctioneer_boss = "eclipse_boss",
 }
 CharacterTweakData.access_weapon = {
-	fbi = "eclipse_fbi",
+	fbi = "eclipse_hrt",
 	gangster = "eclipse_gangster",
 	security = "eclipse_security",
 	shield = "eclipse_shield",
