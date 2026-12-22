@@ -12,6 +12,7 @@ return {
 		"color_payday_classic",
 		"color_plus",
 		"color_force",
+		"color_pinky",
 	},
 	environment_override = { -- File override
 		["environments/pd2_env_rat_night/pd2_env_rat_night"] = tostring(Eclipse.mod_path) .. "assets/environments/custom/rats_1_5.custom_xml",

@@ -64,6 +64,7 @@ Hooks:Add("BeardLibPreProcessScriptData", "CreateEnvironment", function(PackMana
 			"units/pd2_dlc_pent/architecture/cubemaps/sky_pent_dusk_0065/sky_pent_dusk_0065",
 			"units/pd2_dlc_corp/cubemaps/sky_corp_deep_blue/sky_corp_deep_blue",
 			"units/pd2_dlc_vit/environments/sky_vit_thunderstorm/sky_vit_thunderstorm",
+			"core/environments/skies/sky_csgo_de_bank_cs15_daylight02/sky_csgo_de_bank_cs15_daylight02",
 		}
 		for _, sky in ipairs(skies) do
 			if not managers.dyn_resource:has_resource(ids_scene, Idstring(sky), managers.dyn_resource.DYN_RESOURCES_PACKAGE) then

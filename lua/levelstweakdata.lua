@@ -876,8 +876,9 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	}
 	self.watchdogs_1_night.random_environments = {
 		["watchdogs_night1_1"] = 2,
-		["watchdogs_night1_2"] = 2,
-		["watchdogs_night1_3"] = 2,
+		["watchdogs_night1_2"] = 1,
+		["watchdogs_night1_3"] = 1,
+		["watchdogs_night1_4"] = 2,
 	}
 	self.watchdogs_2.random_environments = {
 		["watchdogs2_02_night_prebeta"] = 4,
@@ -1301,7 +1302,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	}
 	self.bph.random_environments = {
 		["bph_01"] = 3,
-		["bph_dwpj"] = additive_weight_value,
+		["bph_dwpj"] = 1,
 	}
 	self.auc.random_environments = {
 		["auc_01"] = 2,
