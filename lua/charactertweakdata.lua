@@ -320,7 +320,7 @@ function CharacterTweakData:_presets(tweak_data, ...)
 			end
 		end
 	end
-	
+
 	presets.weapon.eclipse_expert = based_on(presets.weapon.eclipse_normal, {
 		aim_delay = { 0, 0.5 },
 		focus_delay = 0.3,
