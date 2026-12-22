@@ -8,7 +8,7 @@ MutatorGraceTroll.desc_id = "mutator_gracetroll_desc"
 MutatorGraceTroll.has_options = true
 MutatorGraceTroll.categories = { "gameplay" }
 MutatorGraceTroll.icon_coords = {
-	1, --2
+	2,
 	1,
 }
 
