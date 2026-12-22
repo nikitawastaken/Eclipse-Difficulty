@@ -966,7 +966,7 @@ function UpgradesTweakData:init(tweak_data)
 	self.skill_descs.stockholm_syndrome.multipro2 = "4"
 
 	-- Partnerns in Crime
-	self.values.player.passive_convert_enemies_health_multiplier[1] = 0.25
+	self.values.player.passive_convert_enemies_health_multiplier[1] = 0.1
 	self.definitions.player_convert_camouflage_mul = {
 		name_id = "menu_player_convert_camouflage_mul",
 		category = "feature",
@@ -987,7 +987,7 @@ function UpgradesTweakData:init(tweak_data)
 	}
 	self.values.player.convert_camouflage_mul = { 1.20 }
 	self.values.player.convert_counts_as_hostage = { true }
-	self.skill_descs.control_freak.multibasic = "75%"
+	self.skill_descs.control_freak.multibasic = "90%"
 	self.skill_descs.control_freak.multipro = "20%"
 	self.skill_descs.control_freak.multipro2 = "65%"
 
