@@ -12,6 +12,7 @@ Hooks:PostHook(AssetsTweakData, "_init_risk_assets", "eclipse_init__risk_assets"
 		"fish",
 		-- New heists to exclude_stages
 		"tag", -- In vanilla Breakin Feds have risk assets :xdd:
+		"tag_xmas",
 		-- Akan mercs
 		"pines",
 		-- Murkywater
