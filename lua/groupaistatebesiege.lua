@@ -46,6 +46,9 @@ function GroupAIStateBase:_get_balancing_multiplier_players_only(balance_multipl
 	return balance_multipliers[math.clamp(table.size(self._player_criminals), 1, #balance_multipliers)]
 end
 
+-- Disable Captain Winters
+function GroupAIStateBesiege:_check_spawn_phalanx() end
+
 -- Move the hostage hesitation delay to control instead of anticipation
 local _begin_assault_task_original = GroupAIStateBesiege._begin_assault_task
 function GroupAIStateBesiege:_begin_assault_task(...)
@@ -1616,6 +1619,72 @@ function GroupAIStateBesiege:_chk_say_group(group, chatter_type)
 		end
 	end
 end
+
+-- Redistribute enemies that lost their shielding unit to shield tactic groups with free spots
+Hooks:PreHook(GroupAIStateBesiege, "_upd_groups", "eclipse__upd_groups", function(self)
+	local function needs_shield(group)
+		if not group.has_spawned then
+			return false
+		end
+		local want_shield = false
+		for _, u_data in pairs(group.units) do
+			if not u_data.tactics_map then
+			elseif u_data.tactics_map.shield then
+				return false
+			elseif u_data.tactics_map.shield_cover then
+				want_shield = true
+			end
+		end
+		return want_shield
+	end
+
+	local function is_valid_shield_group(group, team, objective, area)
+		if not group.has_spawned or group.size >= math.max(group.initial_size, 3) then
+			return false
+		elseif team and group.team.id ~= team.id and not group.team.friends[team.id] and not team.friends[group.team.id] then
+			return false
+		elseif objective and group.objective and objective.type ~= group.objective.type then
+			return false
+		end
+		for _, s_data in pairs(group.units) do
+			if s_data.tactics_map and s_data.tactics_map.shield then
+				local nav_seg = s_data.unit:movement():nav_tracker():nav_segment()
+				if area.nav_segs[nav_seg] then
+					return true
+				end
+				for _, v in pairs(area.neighbours) do
+					if v.nav_segs[nav_seg] then
+						return true
+					end
+				end
+			end
+		end
+	end
+
+	local function get_shield_group(u_data, objective)
+		local area = self:get_area_from_nav_seg_id(u_data.unit:movement():nav_tracker():nav_segment())
+		local team = u_data.unit:movement():team()
+		for _, group in pairs(self._groups) do
+			if is_valid_shield_group(group, team, objective, area) then
+				return group
+			end
+		end
+	end
+
+	for _, group in pairs(self._groups) do
+		if needs_shield(group) then
+			for u_key, u_data in pairs(group.units) do
+				if u_data.tactics_map and u_data.tactics_map.shield_cover then
+					local shield_group = get_shield_group(u_data, group.objective)
+					if shield_group then
+						self:_remove_group_member(group, u_key, false)
+						self:_add_group_member(shield_group, u_key)
+					end
+				end
+			end
+		end
+	end
+end)
 
 -- When scripted spawns are assigned to group ai, use a generic group type instead of using their category as type
 -- This ensures they are not retired immediatley cause they are not part of assault/recon group types

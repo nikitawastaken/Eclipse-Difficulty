@@ -1,5 +1,5 @@
 -- if Global.editor_mode then
--- 	Eclipse:log("Editor mode is active, mission script changes disabled")
+-- 	Eclipse:log_console("Editor mode is active, mission script changes disabled")
 -- 	return
 -- end
 
@@ -258,7 +258,7 @@ function MissionManager.mission_script_patch_funcs.flashlight(self, element, dat
 	end
 	Hooks:PostHook(element, "on_executed", "eclipse_on_executed_flashlight_" .. element:id(), set_flashlights)
 	Hooks:PostHook(element, "client_on_executed", "eclipse_client_on_executed_flashlight_" .. element:id(), set_flashlights)
-	Eclipse:log("%s hooked as flashlight state trigger", element:editor_name())
+	Eclipse:log_console("%s hooked as flashlight state trigger", element:editor_name())
 end
 
 function MissionManager.mission_script_patch_funcs.groups(self, element, data)
@@ -302,7 +302,7 @@ end
 
 function MissionManager.mission_script_patch_funcs.spawn(self, element, data)
 	Hooks:PostHook(element, "on_executed", "sh_on_executed_spawn_unit_" .. element:id(), function()
-		Eclipse:log("%s executed, spawning %d unit(s)", element:editor_name(), #data)
+		Eclipse:log_console("%s executed, spawning %d unit(s)", element:editor_name(), #data)
 		for _, u_data in ipairs(data) do
 			local unit = World:spawn_unit(u_data.name, u_data.pos or Vector3(), u_data.rot or Rotation())
 			if u_data.visible ~= nil then
@@ -310,7 +310,7 @@ function MissionManager.mission_script_patch_funcs.spawn(self, element, data)
 			end
 		end
 	end)
-	Eclipse:log("%s hooked as unit spawn trigger", element:editor_name())
+	Eclipse:log_console("%s hooked as unit spawn trigger", element:editor_name())
 end
 
 function MissionManager.mission_script_patch_funcs.flee_point(self, element, data)
@@ -319,7 +319,7 @@ function MissionManager.mission_script_patch_funcs.flee_point(self, element, dat
 	end
 
 	Hooks:PostHook(element, "on_executed", "eclipse_on_executed_flee_point_" .. element:id(), function()
-		Eclipse:log("%s executed, toggled %u flee point(s)", element:editor_name(), #data)
+		Eclipse:log_console("%s executed, toggled %u flee point(s)", element:editor_name(), #data)
 		for _, v in pairs(data) do
 			if v.position then
 				managers.groupai:state():add_flee_point(v.name, v.position)
@@ -328,7 +328,26 @@ function MissionManager.mission_script_patch_funcs.flee_point(self, element, dat
 			end
 		end
 	end)
-	Eclipse:log("%s hooked as flee point trigger for %u area(s)", element:editor_name(), #data)
+	Eclipse:log_console("%s hooked as flee point trigger for %u area(s)", element:editor_name(), #data)
+end
+
+
+function MissionManager.mission_script_patch_funcs.suspicion_area(self, element, data)
+	Hooks:PostHook(element, "on_executed", "sh_on_executed_detection_" .. element:id(), function()
+		Eclipse:log_console("%s executed, setting %d suspicion area(s)", element:editor_name(), #data)
+		for mul, nav_segs in pairs(data) do
+			for _, nav_seg_id in ipairs(nav_segs) do
+				local nav_seg = managers.navigation._nav_segments[nav_seg_id]
+				if not nav_seg then
+					Eclipse:error_console("Nav segment %u could not be found", nav_seg_id)
+					return
+				end
+				managers.navigation:set_detection_multiplier(nav_seg.unique_id or nav_seg_id, 1 / mul)
+				managers.navigation:set_suspicion_multiplier(nav_seg.unique_id or nav_seg_id, mul)
+			end
+		end
+	end)
+	Eclipse:log_console("%s hooked as suspicion area trigger", element:editor_name())
 end
 
 function MissionManager.mission_script_patch_funcs.loot_drop(self, element, data)

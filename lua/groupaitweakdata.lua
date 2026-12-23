@@ -4011,15 +4011,6 @@ Hooks:PostHook(GroupAITweakData, "_init_task_data", "eclipse__init_task_data", f
 	add_groups_as_empty(self.besiege.recon.groups, junk_groups)
 	add_groups_as_empty(self.ponr.recon.groups, junk_groups)
 
-	-- Get rid of Captain Winters
-	self.phalanx.spawn_chance = {
-		decrease = 0,
-		start = 0,
-		respawn_delay = 300000,
-		increase = 0,
-		max = 1,
-	}
-
 	self.street = deep_clone(self.besiege)
 	self.safehouse = deep_clone(self.besiege)
 end)
