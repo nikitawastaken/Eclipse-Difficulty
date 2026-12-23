@@ -331,7 +331,6 @@ function MissionManager.mission_script_patch_funcs.flee_point(self, element, dat
 	Eclipse:log_console("%s hooked as flee point trigger for %u area(s)", element:editor_name(), #data)
 end
 
-
 function MissionManager.mission_script_patch_funcs.suspicion_area(self, element, data)
 	Hooks:PostHook(element, "on_executed", "sh_on_executed_detection_" .. element:id(), function()
 		Eclipse:log_console("%s executed, setting %d suspicion area(s)", element:editor_name(), #data)
