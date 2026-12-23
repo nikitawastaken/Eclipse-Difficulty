@@ -294,7 +294,7 @@ function CharacterTweakData:_presets(tweak_data, ...)
 		stance_acc_mul = nil_value,
 	})
 	damage_multiplier(presets.weapon.eclipse_gangster, 4 / 3)
-	accuracy_addition(presets.weapon.eclipse_gangster, -0.15)
+	accuracy_addition(presets.weapon.eclipse_gangster, -0.2)
 	recoil_multiplier(presets.weapon.eclipse_gangster, 0.7)
 	burst_multiplier(presets.weapon.eclipse_gangster, 1.5)
 
@@ -309,7 +309,7 @@ function CharacterTweakData:_presets(tweak_data, ...)
 
 	presets.weapon.eclipse_hrt = based_on(presets.weapon.eclipse_good)
 	damage_multiplier(presets.weapon.eclipse_hrt, 4 / 3)
-	accuracy_addition(presets.weapon.eclipse_hrt, 0.1)
+	accuracy_addition(presets.weapon.eclipse_hrt, 0.15)
 	recoil_multiplier(presets.weapon.eclipse_hrt, 1.2)
 	burst_multiplier(presets.weapon.eclipse_hrt, 0.6)
 
@@ -341,7 +341,7 @@ function CharacterTweakData:_presets(tweak_data, ...)
 
 	presets.weapon.eclipse_murky = based_on(presets.weapon.eclipse_good)
 	damage_multiplier(presets.weapon.eclipse_murky, 4 / 3)
-	accuracy_addition(presets.weapon.eclipse_murky, 0.1)
+	accuracy_addition(presets.weapon.eclipse_murky, 0.15)
 	recoil_multiplier(presets.weapon.eclipse_murky, 1.2)
 	burst_multiplier(presets.weapon.eclipse_murky, 0.6)
 
