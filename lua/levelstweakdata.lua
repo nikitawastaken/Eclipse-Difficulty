@@ -888,8 +888,11 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["watchdogs2_02_night_matrix"] = 1,
 	}
 	self.watchdogs_2_day.random_environments = {
-		["watchdogs2_01_day"] = 3,
-		["watchdogs2_02_day"] = 3,
+		["watchdogs2_01_day"] = 2,
+		["watchdogs2_02_day"] = 1,
+		["watchdogs2_03_day_docks"] = 1,
+		["watchdogs2_03_day_docks"] = 3,
+		["watchdogs2_03_day_docks"] = 2,
 	}
 	self.run.random_environments = {
 		["heat_street_1"] = 3,
