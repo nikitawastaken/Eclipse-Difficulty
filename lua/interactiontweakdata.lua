@@ -174,11 +174,11 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 		self.money_wrap_single_bundle.sound_done = "money_collect_small"
 		self.safe_loot_pickup.sound_done = "money_collect_large"
 		self.suburbia_necklace_pickup.sound_done = "money_collect_large"
-		
+
 		self.panic_room_key.sound_done = "pickup_key"
 		self.apartment_key.sound_done = "bar_unlock_grate_door_finished"
 	end
-	
+
 	if level_id == "dah" then
 		self.diamond_pickup.sound_done = "money_collect_medium"
 		self.diamond_pickup_axis.sound_done = "money_collect_medium"
@@ -199,7 +199,7 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	if level_id == "red2" or level_id == "dinner" then
 		self.money_wrap_single_bundle.sound_done = "money_collect_small"
 	end
-	
+
 	self.hold_take_sample_valid.sound_done = "money_grab"
 	self.hold_take_sample_valid.say_waiting = "v05"
 
