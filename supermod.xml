@@ -458,6 +458,10 @@
 
 		<!-- Higher quality flashlight cookie -->
 		<file name="units/lights/spot_light_projection_textures/spotprojection_11_flashlight_hd_df.texture"/>
+		
+		<!-- Fix cubemap reflections and water on transport park -->
+		<file name="units/payday2/architecture/hcm_d/hcm_d.material_config"/>
+		<file name="units/pd2_dlc1/architecture/str_ext_park/str_ext_park_water.material_config"/>
 
 		<!-- Custom effects -->
 		<group name="effects/">

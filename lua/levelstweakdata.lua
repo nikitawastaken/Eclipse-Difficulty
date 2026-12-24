@@ -1021,6 +1021,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.arm_par.random_environments = {
 		["arm_par_1"] = 3,
 		["arm_par_2"] = 3,
+		["arm_par_3"] = 2,
 		["arm_par_night"] = 1,
 		["default"] = 1,
 	}
@@ -1081,8 +1082,9 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["brb_3"] = 3,
 	}
 	self.hox_1.random_environments = {
-		["hox_1_1"] = 3,
+		["hox_1_1"] = 2,
 		["hox_1_2"] = 2,
+		["hox_1_3"] = 3,
 		["default"] = 1,
 	}
 	self.hox_1_xmas.random_environments = {
@@ -1096,6 +1098,12 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.hox_2_xmas.random_environments = {
 		["hox_2_xmn_1"] = 1,
 		["hox_2_xmn_2"] = 2,
+	}
+	self.hox_3.random_environments = {
+		["hox_3_1"] = 3,
+		["hox_3_2"] = 2,
+		["hox_3_3"] = 2,
+		["default"] = 1,
 	}
 	self.flat.random_environments = {
 		["flat_1"] = 4,

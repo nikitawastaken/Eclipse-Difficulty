@@ -331,4 +331,10 @@ return {
 	[102039] = swat_harasser,
 	[102041] = swat_harasser,
 	[102043] = swat_harasser,
+	-- Change alarm sound effect to match one from trailer
+	[100211] = {
+        values = {
+            sound_event = "alarm_kosugi_on_slow_fade",
+        },
+    },
 }

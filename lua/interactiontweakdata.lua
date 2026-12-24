@@ -87,9 +87,11 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	self.mex_pickup_meth_bag.sound_interupt = "bar_bag_generic_cancel"
 	self.mex_pickup_meth_bag.sound_done = "ammo_bag_drop"
 	self.taking_meth.sound_start = "bar_bag_pickup_meth"
-	self.taking_meth.sound_done = "bar_bag_generic_finished"
+	self.taking_meth.sound_interupt = "bar_bag_pickup_meth_cancel"
+	self.taking_meth.sound_done = "bar_bag_pickup_meth_finished"
 	self.taking_meth_huge.sound_start = "bar_bag_pickup_meth"
-	self.taking_meth_huge.sound_done = "bar_bag_pour_money_finished"
+	self.taking_meth_huge.sound_interupt = "bar_bag_pickup_meth_cancel"
+	self.taking_meth_huge.sound_done = "bar_bag_pickup_meth_finished"
 	self.c4_diffusible.sound_start = "bar_disarm_c4_loop_start"
 	self.c4_diffusible.sound_interupt = "bar_disarm_c4_loop_cancel"
 	self.c4_diffusible.sound_done = "bar_disarm_c4_loop_finished"
@@ -102,6 +104,7 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	self.gen_pku_artifact_painting.sound_done = "bar_bag_pour_money_finished"
 	self.gen_pku_jewelry.sound_done = "bar_bag_pour_money_finished"
 	self.gen_pku_evidence_bag.sound_done = "bar_bag_pour_money_finished"
+	self.gen_pku_evidence_bag_axis.sound_done = "bar_bag_pour_money_finished"
 	self.hold_place_gps_tracker.sound_start = "bar_disarm_c4_loop_start"
 	self.hold_place_gps_tracker.sound_interupt = "bar_disarm_c4_loop_cancel"
 	self.hold_place_gps_tracker.sound_done = "bar_disarm_c4_loop_finished"
@@ -135,13 +138,16 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 	self.pku_pills.sound_start = "bar_bag_pick_up_pills"
 	self.pku_pills.sound_interupt = "bar_bag_pick_up_pills_cancel"
 	self.pku_pills.sound_done = "bar_bag_pick_up_pills_finished"
+	self.hold_take_hand.sound_done = "money_grab"
+	self.sand_take_paddles.sound_done = "money_grab"
+	self.chas_pickup_keychain_forklift.sound_done = "pickup_key"
 
 	self.hostage_trade.sound_start = "bar_untie_hostage_start_02"
 	self.hostage_trade.sound_interupt = "bar_untie_hostage_cancel_02"
 	self.hostage_trade.sound_done = "bar_untie_hostage_finish_02"
 
 	-- PDTH references
-	if level_id == "pal" or level_id == "dah" or level_id == "flat" then
+	if level_id == "pal" or level_id == "flat" then
 		self.hack_suburbia_jammed.sound_start = "bar_drill_fix"
 		self.hack_suburbia_jammed.sound_interupt = "bar_drill_fix_cancel"
 		self.hack_suburbia_jammed.sound_done = "bar_drill_fix_finished"
@@ -160,25 +166,42 @@ Hooks:PostHook(InteractionTweakData, "init", "eclipse_init", function(self)
 		self.hack_suburbia_jammed_y.sound_start = "bar_drill_fix"
 		self.hack_suburbia_jammed_y.sound_interupt = "bar_drill_fix_cancel"
 		self.hack_suburbia_jammed_y.sound_done = "bar_drill_fix_finished"
+
+		self.diamond_pickup.sound_done = "money_collect_medium"
+		self.diamond_pickup_axis.sound_done = "money_collect_medium"
+		self.diamond_pickup_pal.sound_done = "money_collect_medium"
+		self.diamond_single_pickup_axis.sound_done = "money_collect_large"
+		self.money_wrap_single_bundle.sound_done = "money_collect_small"
+		self.safe_loot_pickup.sound_done = "money_collect_large"
+		self.suburbia_necklace_pickup.sound_done = "money_collect_large"
+		
 		self.panic_room_key.sound_done = "pickup_key"
 		self.apartment_key.sound_done = "bar_unlock_grate_door_finished"
-
-		self.diamond_pickup.sound_event = "money_collect_medium"
-		self.diamond_pickup_axis.sound_event = "money_collect_medium"
-		self.diamond_pickup_pal.sound_event = "money_collect_medium"
-		self.diamond_single_pickup_axis.sound_event = "money_collect_large"
+	end
+	
+	if level_id == "dah" then
+		self.diamond_pickup.sound_done = "money_collect_medium"
+		self.diamond_pickup_axis.sound_done = "money_collect_medium"
+		self.diamond_pickup_pal.sound_done = "money_collect_medium"
+		self.diamond_single_pickup_axis.sound_done = "money_collect_large"
 		self.diamond_single_pickup_axis.say_waiting = "Play_rbr_knk_jwl_b_dia_23"
-		self.money_wrap_single_bundle.sound_event = "money_collect_small"
-		self.safe_loot_pickup.sound_event = "money_collect_large"
-		self.suburbia_necklace_pickup.sound_event = "money_collect_large"
+		self.diamonds_pickup.sound_start = "bar_bag_armor"
+		self.diamonds_pickup.sound_interupt = "bar_bag_armor_cancel"
+		self.diamonds_pickup.sound_done = "bar_bag_armor_finished"
+		self.diamonds_pickup_full.sound_start = "bar_bag_armor"
+		self.diamonds_pickup_full.sound_interupt = "bar_bag_armor_cancel"
+		self.diamonds_pickup_full.sound_done = "bar_bag_armor_finished"
+		self.hack_dah_jammed_x.sound_start = "bar_drill_fix"
+		self.hack_dah_jammed_x.sound_interupt = "bar_drill_fix_cancel"
+		self.hack_dah_jammed_x.sound_done = "bar_drill_fix_finished"
 	end
 
-	if level_id == "red2" or level_id == "flat" or level_id == "dinner" then
-		self.diamond_pickup.sound_event = "money_collect_medium"
-		self.money_wrap_single_bundle.sound_event = "money_collect_small"
-		self.safe_loot_pickup.sound_event = "money_collect_large"
-		self.diamond_single_pickup_axis.sound_event = "money_collect_large"
+	if level_id == "red2" or level_id == "dinner" then
+		self.money_wrap_single_bundle.sound_done = "money_collect_small"
 	end
+	
+	self.hold_take_sample_valid.sound_done = "money_grab"
+	self.hold_take_sample_valid.say_waiting = "v05"
 
 	self.hostage_trade.contour_preset = "hostage_trade_uncustody"
 	self.hostage_trade.contour_flash_interval = 0.5
