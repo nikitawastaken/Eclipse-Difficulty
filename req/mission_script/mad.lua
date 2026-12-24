@@ -65,6 +65,11 @@ return {
 			length = 60,
 			length_balance_mul = { 2, 1.5, 1, 0.75 },
 		},
+		-- disable hiding cloaker and sniper spawns
+		on_executed = {
+			{ id = 400063, delay = 0 },
+			{ id = 400030, delay = 0 },
+		},
 	},
 	[100524] = disabled,
 	-- Disable instant difficulty increase
@@ -98,6 +103,18 @@ return {
 	[100335] = {
 		on_executed = {
 			{ id = 101053, delay = 0 },
+		},
+	},
+	-- enable hiding cloakers when entering the lab for the first time
+	[101583] = {
+		on_executed = {
+			{ id = 400060, delay = 0 },
+		},
+	},
+	-- the power in the lab is back, start spawning snipers
+	[101583] = {
+		on_executed = {
+			{ id = 400028, delay = 30 },
 		},
 	},
 	-- disable single dozer mission scripts on Death Wish
