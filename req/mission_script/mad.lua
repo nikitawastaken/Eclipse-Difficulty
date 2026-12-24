@@ -112,7 +112,7 @@ return {
 		},
 	},
 	-- the power in the lab is back, start spawning snipers
-	[101583] = {
+	[100705] = {
 		on_executed = {
 			{ id = 400028, delay = 30 },
 		},
