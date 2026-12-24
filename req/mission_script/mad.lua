@@ -69,6 +69,12 @@ return {
 	[100524] = disabled,
 	-- Disable instant difficulty increase
 	[101980] = disabled,
+	-- restore unused alarm sound that was probably meant to use when the EMP kicked in
+	[100227] = {
+		on_executed = {
+			{ id = 400004, delay = 2.5 },
+		},
+	},
 	-- use unused lab spawn as random dozer unit
 	-- first remove him from element toggle so he actually spawns in
 	[101813] = {

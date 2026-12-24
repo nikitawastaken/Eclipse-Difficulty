@@ -17,10 +17,17 @@ local optsDifficultyAddend01 = {
 	enabled = true,
 }
 
+local optsLabAlarmSound = {
+	enabled = true,
+	sound_event = "alarm_mad_on_slow_fade",
+}
+
 M.elements = {
 	Eclipse.mission_elements.gen_difficulty(400001, "mad_difficulty_addend01", Vector3(0, 0, 0), Rotation(0, 0, 0), optsDifficultyAddend01),
 	Eclipse.mission_elements.gen_difficulty(400002, "mad_difficulty_addend02", Vector3(0, 0, 0), Rotation(0, 0, 0), optsDifficultyAddend01),
 	Eclipse.mission_elements.gen_difficulty(400003, "mad_difficulty_addend03", Vector3(0, 0, 0), Rotation(0, 0, 0), optsDifficultyAddend01),
+	
+	Eclipse.mission_elements.gen_play_sound(400004, "lab_alarm_sfx", Vector3(2039, 1833, -363.576), Rotation(0, 0, 0), optsLabAlarmSound),
 }
 
 return M
