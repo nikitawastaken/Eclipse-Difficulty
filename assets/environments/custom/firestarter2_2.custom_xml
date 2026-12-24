@@ -39,12 +39,12 @@
 			<shadow_processor>
 				<shadow_rendering>
 					<shadow_modifier>
-						<param key="slice3" value="14999 50000 0"/>
-						<param key="shadow_slice_depths" value="634 2367 15000"/>
-						<param key="slice0" value="0 634 0"/>
-						<param key="slice1" value="533 2367 0"/>
-						<param key="slice2" value="1566 15000 0"/>
-						<param key="shadow_slice_overlap" value="101 801 1"/>
+						<param key="slice3" value="9999 50000 0"/>
+						<param key="shadow_slice_depths" value="1301 3034 10000"/>
+						<param key="slice0" value="0 1301 0"/>
+						<param key="slice1" value="1300 3034 0"/>
+						<param key="slice2" value="3033 10000 0"/>
+						<param key="shadow_slice_overlap" value="1 1 1"/>
 					</shadow_modifier>
 				</shadow_rendering>
 			</shadow_processor>
