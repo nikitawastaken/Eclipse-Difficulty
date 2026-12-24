@@ -4,7 +4,6 @@ local M = {}
 local get_difficulty_specific_value = Eclipse.utils.get_difficulty_specific_value
 local scripted_enemy = Eclipse.scripted_enemy
 
-
 local get_hiding_cloaker_so_opts = Eclipse.utils.get_hiding_cloaker_so_opts
 
 local optsDifficultyAddend01 = {
@@ -213,7 +212,7 @@ M.elements = {
 	Eclipse.mission_elements.gen_difficulty(400003, "mad_difficulty_addend03", Vector3(0, 0, 0), Rotation(0, 0, 0), optsDifficultyAddend01),
 
 	Eclipse.mission_elements.gen_play_sound(400004, "lab_alarm_sfx", Vector3(2039, 1833, -363.576), Rotation(0, 0, 0), optsLabAlarmSound),
-	
+
 	--Snipers
 	Eclipse.mission_elements.gen_dummy(400010, "sniper_1", Vector3(-230, 3181, -409.296), Rotation(-90, 0, 0), optsSniper_1),
 	Eclipse.mission_elements.gen_dummy(400011, "sniper_2", Vector3(-230, 21, -409.296), Rotation(-90, 0, 0), optsSniper_2),
@@ -221,25 +220,25 @@ M.elements = {
 	Eclipse.mission_elements.gen_dummy(400013, "sniper_4", Vector3(860, -83.001, -495.660), Rotation(-180, 0, 0), optsSniper_4),
 	Eclipse.mission_elements.gen_dummy(400014, "sniper_5", Vector3(2332, 2884, 0), Rotation(90, 0, 0), optsSniper_5),
 	Eclipse.mission_elements.gen_dummy(400015, "sniper_6", Vector3(2332, 2884, 0), Rotation(90, 0, 0), optsSniper_6),
-	
+
 	Eclipse.mission_elements.gen_so(400016, "sniper_spot_so_1", Vector3(270, 2581, -409.296), Rotation(-137, 0, 0), optsSniper_SO),
 	Eclipse.mission_elements.gen_so(400017, "sniper_spot_so_2", Vector3(-79, 721, -409.296), Rotation(-40, 0, 0), optsSniper_SO),
 	Eclipse.mission_elements.gen_so(400018, "sniper_spot_so_3", Vector3(2343, -483, -495.660), Rotation(34, 0, 0), optsSniper_SO),
 	Eclipse.mission_elements.gen_so(400019, "sniper_spot_so_4", Vector3(1189, -483, -495.660), Rotation(-26, 0, 0), optsSniper_SO),
 	Eclipse.mission_elements.gen_so(400020, "sniper_spot_so_5", Vector3(2513, 1559, -399.691), Rotation(82, 0, 0), optsSniper_SO),
 	Eclipse.mission_elements.gen_so(400021, "sniper_spot_so_6", Vector3(1649.707, 2176.827, -399.691), Rotation(-134, 0, 0), optsSniper_SO),
-	
+
 	Eclipse.mission_elements.gen_dummytrigger(400022, "respawn_sniper_1", Vector3(0, 0, 0), Rotation(0, 0, 0), optssniperdied_1),
 	Eclipse.mission_elements.gen_dummytrigger(400023, "respawn_sniper_2", Vector3(0, 0, 0), Rotation(0, 0, 0), optssniperdied_2),
 	Eclipse.mission_elements.gen_dummytrigger(400024, "respawn_sniper_3", Vector3(0, 0, 0), Rotation(0, 0, 0), optssniperdied_3),
 	Eclipse.mission_elements.gen_dummytrigger(400025, "respawn_sniper_4", Vector3(0, 0, 0), Rotation(0, 0, 0), optssniperdied_4),
 	Eclipse.mission_elements.gen_dummytrigger(400026, "respawn_sniper_5", Vector3(0, 0, 0), Rotation(0, 0, 0), optssniperdied_5),
 	Eclipse.mission_elements.gen_dummytrigger(400027, "respawn_sniper_6", Vector3(0, 0, 0), Rotation(0, 0, 0), optssniperdied_6),
-	
+
 	Eclipse.mission_elements.gen_missionscript(400028, "mad_spawn_snipers", optsSpawnSnipers),
 	Eclipse.mission_elements.gen_dialogue(400029, "they_sending_snipers", Bain_sendsnipers),
 	Eclipse.mission_elements.gen_toggleelement(400030, "disable_sniper_spawns", optsdisable_sniper_spawns),
-	
+
 	-- New Cloakers and their hiding spots
 	-- hiding spots
 	Eclipse.mission_elements.gen_so(400040, "cloaker_hide_so_1", Vector3(1784, 738, -799.999), Rotation(-90, 0, 0), optsCloaker_Hide_SpotSO_1),
