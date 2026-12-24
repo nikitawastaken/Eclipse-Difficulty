@@ -111,12 +111,6 @@ return {
 			{ id = 400060, delay = 0 },
 		},
 	},
-	-- the power in the lab is back, start spawning snipers
-	[100705] = {
-		on_executed = {
-			{ id = 400028, delay = 30 },
-		},
-	},
 	-- disable single dozer mission scripts on Death Wish
 	[101733] = double_dozers,
 	[101734] = double_dozers,
@@ -134,6 +128,9 @@ return {
 	},
 	[100705] = { -- start_lamp_reset
 		flashlight = false,
+		on_executed = {
+			{ id = 400028, delay = 30 }, -- the power in the lab is back, start spawning snipers
+		},
 	},
 	-- Scripted difficulty scaling
 	[100997] = { -- complete_obj016 (Wall blown up)
