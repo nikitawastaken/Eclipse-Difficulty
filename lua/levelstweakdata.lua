@@ -706,6 +706,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 
 	local la_cops_package = "packages/custom/la_cops"
 	add_package(self.kenaz, la_cops_package)
+	add_package(self.jolly, la_cops_package)
 	add_package(self.pal, la_cops_package)
 	add_package(self.friend, la_cops_package)
 
