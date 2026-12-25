@@ -37,7 +37,7 @@ return {
 	-- change alarm sfx
 	[100695] = {
 		values = {
-			sound_event = "expensive_alarm_on_slow_fade",
+			sound_event = "alarm_museum_on_slow_fade",
 		},
 	},
 	-- Combine some navigation areas

@@ -53,6 +53,12 @@ local green_security = {
 	},
 }
 return {
+	-- change alarm sfx (it's supposed to be in the diamond, not in hox revenge)
+	[100695] = {
+		values = {
+			sound_event = "alarm_museum_on_slow_fade",
+		},
+	},
 	[102425] = {
 		ponr = {
 			length = 240,

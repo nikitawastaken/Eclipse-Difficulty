@@ -64,6 +64,12 @@ local scripted_swat_van_spawn = {
 }
 
 return {
+	-- change alarm sfx
+	[100695] = {
+		values = {
+			sound_event = "expensive_alarm_on_slow_fade",
+		},
+	},
 	[101735] = {
 		ponr = {
 			length = 180,
