@@ -118,7 +118,7 @@ M.elements = {
 
 	-- in tower
 	Eclipse.mission_elements.gen_so(400027, "new_sniper_spot_so_5", Vector3(2459.380, 172.695, 1820), Rotation(-1.520, 0, 0), optsSniper_SO),
-	Eclipse.mission_elements.gen_so(400028, "new_sniper_spot_so_6", Vector3(-2262.210, 46.542, 1820.020), Rotation(56.574, 0, 0), optsSniper_SO),
+	Eclipse.mission_elements.gen_so(400028, "new_sniper_spot_so_6", Vector3(2262.210, 46.542, 1820.020), Rotation(56.574, 0, 0), optsSniper_SO),
 	Eclipse.mission_elements.gen_so(400029, "new_sniper_spot_so_7", Vector3(2784.270, 164.077, 1820), Rotation(-1.520, 0, 0), optsSniper_SO),
 	Eclipse.mission_elements.gen_so(400030, "new_sniper_spot_so_8", Vector3(2100, -225, 1825), Rotation(60.394, 0, 0), optsSniper_SO),
 
