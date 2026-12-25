@@ -144,6 +144,9 @@ local optsdisable_sniper_spawns = {
 		400027,
 	},
 }
+local Bain_sendsnipers = {
+	dialogue = "play_pln_gen_snip_06",
+}
 local optsSpawnSnipers = {
 	enabled = true,
 	on_executed = {
