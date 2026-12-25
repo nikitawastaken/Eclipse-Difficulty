@@ -68,6 +68,12 @@ return {
 			length_balance_mul = { 2.5, 1.5, 1, 1 },
 		},
 	},
+	-- change alarm sfx
+	[101818] = {
+		values = {
+			sound_event = "hitec_lotec_alarm_slow_fade",
+		},
+	},
 	[102375] = {
 		ai_area = { -- Combine some navigation areas
 			{ 6, 53, 56, 69, 70 },

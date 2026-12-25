@@ -37,6 +37,12 @@ local forest_navlink = {
 }
 
 return {
+	-- change alarm sfx
+	[103871] = {
+		values = {
+			sound_event = "expensive_alarm_on_slow_fade",
+		},
+	},
 	-- Add power cut SO delay
 	[100313] = {
 		values = {

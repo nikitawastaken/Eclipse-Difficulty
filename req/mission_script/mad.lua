@@ -58,6 +58,12 @@ local lumber_upper_spawn = {
 	},
 	groups = preferred.no_cops_agents_shields_bulldozers,
 }
+local cloaker_spawn = {
+	values = {
+		interval = 90,
+	},
+	groups = preferred.only_cloakers_single,
+}
 return {
 	-- Start FFO when grabbing the server
 	[100176] = {
@@ -149,6 +155,12 @@ return {
 		},
 	},
 	-- Spawn group intervals
+	[400054] = cloaker_spawn,
+	[400055] = cloaker_spawn,
+	[400056] = cloaker_spawn,
+	[400057] = cloaker_spawn,
+	[400058] = cloaker_spawn,
+	[400059] = cloaker_spawn,
 	[100052] = wall_far_spawn,
 	[100286] = wall_far_spawn,
 	[100317] = lab_lower_spawn,

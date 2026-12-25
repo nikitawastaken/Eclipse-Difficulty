@@ -153,6 +153,12 @@ return {
 			length_balance_mul = { 1.5, 1.25, 1.125, 1 },
 		},
 	},
+	-- change alarm sfx
+	[103709] = {
+		values = {
+			sound_event = "art_galley_alarm_on_slow_fade", -- galley, what a typo
+		},
+	},
 	-- Add new reinforce
 	[100901] = { -- SWAT incoming
 		reinforce = {

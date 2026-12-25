@@ -63,6 +63,12 @@ local filter_disable = {
 }
 
 return {
+	-- change alarm sfx
+	[100695] = {
+		values = {
+			sound_event = "bank_alarm_on_slow_fade",
+		},
+	},
 	-- change ATMs brandings to generic
 	[100018] = {
 		on_executed = {

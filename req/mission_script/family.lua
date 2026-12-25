@@ -33,6 +33,12 @@ return {
 			enabled = false,
 		},
 	},
+	-- change alarm sfx to Jewerly Store/Ukrainian Job one
+	[100695] = {
+		values = {
+			sound_event = "jewelry_alarm_on_slow_fade",
+		},
+	},
 	-- add custom reinforce from ASS
 	[100324] = disabled, -- reenforce
 	[100022] = {

@@ -34,6 +34,12 @@ local storage_window_spawn = {
 }
 
 return {
+	-- change alarm sfx
+	[100695] = {
+		values = {
+			sound_event = "expensive_alarm_on_slow_fade",
+		},
+	},
 	-- Combine some navigation areas
 	[100017] = {
 		ai_area = {

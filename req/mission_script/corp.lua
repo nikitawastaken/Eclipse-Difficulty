@@ -57,6 +57,12 @@ local staircase_spawn = {
 }
 
 return {
+	-- change alarm sfx
+	[100695] = {
+		values = {
+			sound_event = "expensive_alarm_on_slow_fade",
+		},
+	},
 	-- A bunch of reinforce spots to fill up this pretty large level
 	[100115] = {
 		reinforce = {

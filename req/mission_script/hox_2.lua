@@ -141,6 +141,12 @@ return {
 			},
 		},
 	},
+	-- change alarm sfx to day 1 one that got replaced
+	[102199] = {
+		values = {
+			sound_event = "hitec_lotec_alarm_slow_fade",
+		},
+	},
 	-- Combine some navigation areas
 	[100017] = {
 		ai_area = {
@@ -159,11 +165,9 @@ return {
 		},
 	},
 	-- potential cloaker ambush at the start of the heist
-	-- begin dozer spam
 	[100107] = {
 		on_executed = {
 			{ id = 400047, delay = 0 },
-			--{ id = 400102, delay = 300, delay_rand = 60 },
 		},
 	},
 	-- add unused snipers to atrium section

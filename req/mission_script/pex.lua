@@ -79,6 +79,12 @@ return {
 			{ id = 400049, delay = 0 }, -- enable parking hiding spots when Almor has been found
 		},
 	},
+	-- change alarm sfx
+	[100695] = {
+		values = {
+			sound_event = "hitec_lotec_alarm_slow_fade",
+		},
+	},
 	-- Add new reinforce
 	[100109] = { -- Police arrived
 		reinforce = {

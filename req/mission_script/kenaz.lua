@@ -21,6 +21,12 @@ local cloaker_spawn = {
 	},
 }
 return {
+	-- change alarm sfx
+	[101028] = {
+		values = {
+			sound_event = "expensive_alarm_on_slow_fade",
+		},
+	},
 	-- Combine some navigation areas
 	[100000] = {
 		ai_area = {

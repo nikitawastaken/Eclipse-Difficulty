@@ -61,6 +61,12 @@ local cloaker_spawn = {
 	},
 }
 return {
+	-- change alarm sfx
+	[100695] = {
+		values = {
+			sound_event = "hitec_lotec_alarm_slow_fade",
+		},
+	},
 	[100109] = { -- police
 		reinforce = {
 			{

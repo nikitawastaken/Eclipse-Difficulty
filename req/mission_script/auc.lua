@@ -44,6 +44,12 @@ return {
 			length_balance_mul = { 1.25, 1.125, 1, 1 },
 		},
 	},
+	-- change alarm sfx
+	[106254] = {
+		values = {
+			sound_event = "expensive_alarm_on_slow_fade",
+		},
+	},
 	-- Combine some navigation areas
 	[101204] = { -- link_startup
 		ai_area = {
