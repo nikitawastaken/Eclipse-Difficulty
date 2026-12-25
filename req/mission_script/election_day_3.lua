@@ -195,17 +195,18 @@ return {
 			{ id = 400064, delay = 0 },
 		},
 	},
-	-- Add elevator groups when the drill is placed
-	[103528] = { -- drill_placed1
-		on_executed = {
-			{ id = 400077, delay = 0 },
+	--[[ Add elevator groups when the drill is placed
+		[103528] = { -- drill_placed1
+			on_executed = {
+				{ id = 400077, delay = 0 },
+			},
 		},
-	},
-	[103529] = { -- drill_placed2
-		on_executed = {
-			{ id = 400077, delay = 0 },
+		[103529] = { -- drill_placed2
+			on_executed = {
+				{ id = 400077, delay = 0 },
+			},
 		},
-	},
+	]]
 	-- Spawn group intervals
 	[100439] = atrium_spawn,
 	[100431] = atrium_spawn,
