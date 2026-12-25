@@ -1332,6 +1332,13 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["pent_2"] = 1,
 		["pent_3"] = 2,
 	}
+	self.kenaz.random_environments = {
+		["kenaz_1"] = 2,
+		["kenaz_2"] = 1,
+		["kenaz_3"] = 2,
+		["kenaz_4"] = 1,
+		["kenaz_5"] = 1,
+	}
 
 	-- Remove music overrides on Xmas Breakin' Feds
 	self.tag_xmas.music_overrides = nil
