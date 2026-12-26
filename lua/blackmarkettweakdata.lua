@@ -75,7 +75,7 @@ function BlackMarketTweakData:_init_weapon_mods(tweak_data)
 			is_a_unlockable = nil,
 			unatainable = data.unatainable,
 			inaccessible = data.inaccessible,
-			sort_number = data.sort_number
+			sort_number = data.sort_number,
 		}
 
 		if data.steelsight_parent then
