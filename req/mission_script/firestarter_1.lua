@@ -126,12 +126,8 @@ return {
 		},
 	},
 	-- Add missing light cones to lamp posts
-	-- disable fbi chopper
 	[100984] = {
 		spawn = lampposts_effect,
-		on_executed = {
-			{ id = 400020, delay = 1 },
-		},
 	},
 	-- Add missing hangar reinforce spots
 	[103162] = {
@@ -192,13 +188,15 @@ return {
 	[101352] = hangar_reinforce_amount,
 	[101347] = hangar_reinforce_amount,
 	[101349] = hangar_reinforce_amount,
-	-- adjust FBI chopper ambush
-	-- fix the chopper leaving too early
-	[103386] = {
+	-- restore unused snipers
+	-- deploy fbi chopper after 5-6 minutes
+	[102569] = {
 		on_executed = {
-			{ id = 103387, delay = 14 },
+			{ id = 101907, delay = 120 },
+			{ id = 103437, delay = 300, delay_rand = 60 }, -- STG broke this chopper btw
 		},
 	},
+	-- don't trigger the chopper when you destroy the weapons
 	[103432] = {
 		on_executed = {
 			{ id = 103437, remove = true },
@@ -219,12 +217,7 @@ return {
 			{ id = 103437, remove = true },
 		},
 	},
-	-- STG broke this chopper btw
-	[103136] = {
-		on_executed = {
-			{ id = 103437, delay = 0 },
-		},
-	},
+	-- change up enemies
 	[103422] = heli_enemy1,
 	[103422] = heli_enemy4,
 	[103424] = heli_enemy2,
@@ -232,14 +225,6 @@ return {
 	[103455] = swat_shield_dozer_filter,
 	[103456] = swat_shield_dozer_filter,
 	[103457] = swat_shield_dozer_filter,
-	-- restore unused snipers
-	-- enable fbi chopper
-	[102569] = {
-		on_executed = {
-			{ id = 101907, delay = 120 },
-			{ id = 400019, delay = 0 },
-		},
-	},
 	-- Fix snipers
 	-- add new snipers since vanilla ones are a bit broken
 	[101904] = {

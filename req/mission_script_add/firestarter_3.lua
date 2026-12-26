@@ -250,7 +250,7 @@ local optsrespawn_harasser_3 = {
 		{ id = 400092, delay = is_eclipse and 60 or 90, delay_rand = 30 },
 	},
 	elements = {
-		400093,
+		400092,
 	},
 	event = "death",
 }
