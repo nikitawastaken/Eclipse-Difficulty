@@ -190,7 +190,7 @@ Hooks:PostHook(AssetsTweakData, "_init_risk_assets", "eclipse_init__risk_assets"
 	self.firestarter_2_ammo.name_id = "menu_asset_ammo"
 	self.firestarter_2_ammo.texture = "guis/textures/pd2/mission_briefing/assets/watch_dogs/day1/asset01"
 	self.firestarter_2_ammo.stages = {
-		"firestarter_2"
+		"firestarter_2",
 	}
 	self.firestarter_2_ammo.visible_if_locked = true
 	self.firestarter_2_ammo.unlock_desc_id = "menu_asset_ammo_desc"
