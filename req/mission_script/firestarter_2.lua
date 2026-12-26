@@ -131,4 +131,11 @@ return {
 	[103973] = cloaker_group,
 	[103974] = cloaker_group,
 	[103975] = cloaker_group,
+	-- Ammo asset
+	[107375] = { 
+	values = {
+		position = Vector3(-2732, 854, -3),
+		rotation = Rotation(158, 0, 0),
+		},
+	},
 }

@@ -184,6 +184,18 @@ Hooks:PostHook(AssetsTweakData, "_init_risk_assets", "eclipse_init__risk_assets"
 
 	-- Remove vanilla Reapers assets from Boiling Point
 	self.mad_russian_merc_cameras.stages = {}
+
+	-- Restore some assets that are unused in basegame
+	self.firestarter_2_ammo = {}
+	self.firestarter_2_ammo.name_id = "menu_asset_ammo"
+	self.firestarter_2_ammo.texture = "guis/textures/pd2/mission_briefing/assets/watch_dogs/day1/asset01"
+	self.firestarter_2_ammo.stages = {
+		"firestarter_2"
+	}
+	self.firestarter_2_ammo.visible_if_locked = true
+	self.firestarter_2_ammo.unlock_desc_id = "menu_asset_ammo_desc"
+	self.firestarter_2_ammo.no_mystery = true
+	self.firestarter_2_ammo.money_lock = tweak_data:get_value("money_manager", "mission_asset_cost_small", 3)
 end)
 
 -- Make sure level variants inherit the regular level's assets
