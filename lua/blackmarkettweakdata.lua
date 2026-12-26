@@ -43,7 +43,7 @@ function BlackMarketTweakData:_init_deployables(tweak_data)
 	self:_add_desc_from_name_macro(self.deployables)
 end
 
--- Fix some items being shown as 'unavailable' because they have no unlock assigned
+-- Fix some items being shown as 'unavailable' because they have no unlock requirement assigned
 function BlackMarketTweakData:_init_weapon_mods(tweak_data)
 	if self.weapon_skins then
 		tweak_data.weapon.factory:create_bonuses(tweak_data, self.weapon_skins)
@@ -55,10 +55,6 @@ function BlackMarketTweakData:_init_weapon_mods(tweak_data)
 	local steelsight_parts = {}
 
 	for id, data in pairs(tweak_data.weapon.factory.parts) do
-		if is_nextgen_console then
-			data.is_a_unlockable = nil
-		end
-
 		self.weapon_mods[id] = {
 			max_in_inventory = data.is_a_unlockable and 1 or 2,
 			pc = data.pc,
