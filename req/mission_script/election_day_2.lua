@@ -62,7 +62,31 @@ return {
 			{ 36, 104 },
 			{ 35, 103 },
 			{ 34, 102 },
-			{ 33, 101 },
+			{ 33, 101 },		
+			{ 3, 2, 116, 10 },
+			{ 52, 16, 25, 105, 17, 18 },
+			{ 90, 8, 11, 12 },
+			{ 13, 5, 20, 76 },
+		},
+	},
+	-- Add reinforce
+	[100127] = { -- default_preferreds
+		reinforce = {
+			{
+				name = "gate",
+				force = 3,
+				position = Vector3(500, 550, 0),
+			},
+			{
+				name = "left_door",
+				force = 2,
+				position = Vector3(2725, -750, 100),
+			},
+			{
+				name = "right_door",
+				force = 2,
+				position = Vector3(-1750, -750, 100),
+			},
 		},
 	},
 	-- Fix harasser respawn delay

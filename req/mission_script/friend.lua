@@ -15,6 +15,9 @@ local wall_spawn_action = {
 		so_action = "e_sp_over_3_35m",
 	},
 }
+local helicopter_spawn = {
+	groups = preferred.no_cops_agents_shields_bulldozers,
+}
 local cloaker_spawn = {
 	values = {
 		interval = 90,
@@ -240,6 +243,10 @@ return {
 	[102581] = mobster_team,
 	[102583] = mobster_team,
 	-- Spawn group intervals
+	[101920] = helicopter_spawn,
+	[100719] = helicopter_spawn,
+	[100810] = helicopter_spawn,
+	[100921] = helicopter_spawn,
 	[400035] = cloaker_spawn,
 	[400036] = cloaker_spawn,
 	[400037] = cloaker_spawn,

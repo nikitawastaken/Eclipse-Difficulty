@@ -50,6 +50,9 @@ local big_vault_door = {
 		},
 	},
 }
+local firestarter_2_drill = {
+	timer = 240,
+}
 local ranc_cage_door = {
 	[100024] = {
 		drill = {
@@ -486,6 +489,12 @@ local M = {
 				can_jam = true,
 			},
 		},
+	},
+	["firestarter_2"] = {
+		[101032] = firestarter_2_drill,
+		[101028] = firestarter_2_drill,
+		[101244] = firestarter_2_drill,
+		[101864] = firestarter_2_drill,
 	},
 	["glace"] = {
 		[105077] = { -- SWAT van saw at the end

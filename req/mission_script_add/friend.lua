@@ -156,9 +156,9 @@ M.elements = {
 	Eclipse.mission_elements.gen_dummy(400027, "friend_cloaker_spawn01", Vector3(-5750, -3400, -160), Rotation(0, 0, 0), optsBesiegeDummyCloaker05),
 	Eclipse.mission_elements.gen_dummy(400028, "friend_cloaker_spawn02", Vector3(-7025, -2075, -160), Rotation(-90, 0, 0), optsBesiegeDummyCloaker05),
 	Eclipse.mission_elements.gen_dummy(400029, "friend_cloaker_spawn03", Vector3(3550, -6150, -150), Rotation(0, 0, 0), optsBesiegeDummyCloaker01),
-	Eclipse.mission_elements.gen_dummy(400030, "friend_cloaker_spawn04", Vector3(4025, 2550, -150), Rotation(0, 0, 0), optsBesiegeDummyCloaker01),
+	Eclipse.mission_elements.gen_dummy(400030, "friend_cloaker_spawn04", Vector3(4025, 2550, -150), Rotation(90, 0, 0), optsBesiegeDummyCloaker01),
 	Eclipse.mission_elements.gen_dummy(400031, "friend_cloaker_spawn05", Vector3(-575, -5725, -50), Rotation(-45, 0, 0), optsBesiegeDummyCloaker02),
-	Eclipse.mission_elements.gen_dummy(400032, "friend_cloaker_spawn06", Vector3(-125, 3050, -150), Rotation(135, 0, 0), optsBesiegeDummyCloaker03),
+	Eclipse.mission_elements.gen_dummy(400032, "friend_cloaker_spawn06", Vector3(-125, 3050, -150), Rotation(-135, 0, 0), optsBesiegeDummyCloaker03),
 	Eclipse.mission_elements.gen_dummy(400033, "friend_cloaker_spawn07", Vector3(9575, -3700, -800), Rotation(90, 0, 0), optsBesiegeDummyCloaker04),
 	Eclipse.mission_elements.gen_dummy(400034, "friend_cloaker_spawn08", Vector3(9575, -2550, -800), Rotation(90, 0, 0), optsBesiegeDummyCloaker04),
 
