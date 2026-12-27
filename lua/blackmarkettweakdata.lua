@@ -19,9 +19,10 @@ function BlackMarketTweakData:_init_deployables(tweak_data)
 	self.deployables.trip_mine = {
 		name_id = "bm_equipment_trip_mine",
 	}
-	self.deployables.armor_kit = {
-		name_id = "bm_equipment_armor_kit",
-	}
+	-- Remove armor bag
+	-- self.deployables.armor_kit = {
+	--	name_id = "bm_equipment_armor_kit",
+	-- }
 	self.deployables.first_aid_kit = {
 		name_id = "bm_equipment_first_aid_kit",
 	}
