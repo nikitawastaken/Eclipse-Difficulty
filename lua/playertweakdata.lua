@@ -208,13 +208,15 @@ Hooks:PostHook(PlayerTweakData, "init", "eclipse_init", function(self)
 	self.suppression.max_value = 5
 	self.suppression.receive_mul = 1
 	self.suppression.tolerance = 0
+	
+	self:_init_lmg_stances()
 end)
 
--- LMG Steelsights
-Hooks:PostHook(PlayerTweakData, "_init_new_stances", "eclipse_init_new_stances", function(self)
-	self.stances.hk21.steelsight.shoulders.translation = Vector3(-8.6, 6, 3.3)
-	self.stances.hk21.steelsight.shoulders.rotation = Rotation(-0.108, 0.0860001, -0.628)
+local has_cwa = BeardLib and BeardLib.Utils:ModLoaded("Classic Weapon Animations")
 
+-- Set LMG 'steelsight' stances.
+-- This is done in a separate function to avoid conflicts with mods that hook stance changes to _init_new_stances.
+function PlayerTweakData:_init_lmg_stances()
 	self.stances.m249.steelsight.shoulders.translation = Vector3(-10.75, 6.6, 0.42)
 	self.stances.m249.steelsight.shoulders.rotation = Rotation(-0.108, 0.086001, -0.628)
 
@@ -229,4 +231,12 @@ Hooks:PostHook(PlayerTweakData, "_init_new_stances", "eclipse_init_new_stances",
 
 	self.stances.m60.steelsight.shoulders.translation = Vector3(-10.75, -6.369, -0.1)
 	self.stances.m60.steelsight.shoulders.rotation = Rotation(-0.208001, 0.286, 5.21102e-011)
-end)
+
+	if not has_cwa then
+		self.stances.hk21.steelsight.shoulders.translation = Vector3(-8.6, 6, 3.3)
+		self.stances.hk21.steelsight.shoulders.rotation = Rotation(-0.108, 0.0860001, -0.628)
+	else
+		self.stances.hk21.steelsight.shoulders.translation = Vector3(-12.325, -2, 2.3)
+		self.stances.hk21.steelsight.shoulders.rotation = Rotation(0, 0, -0.95)
+	end
+end
