@@ -1214,6 +1214,13 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	self.peta.random_environments = {
 		["peta_01"] = 2,
 	}
+	self.peta2.random_environments = {
+		["peta2_01"] = 3,
+		["peta2_02"] = 3,
+		["peta2_03"] = 2,
+		["peta2_04"] = 2,
+		["peta2_05"] = 2,
+	}
 	self.kosugi.random_environments = {
 		["shadowraid_01"] = 3,
 		["shadowraid_02"] = 2,
