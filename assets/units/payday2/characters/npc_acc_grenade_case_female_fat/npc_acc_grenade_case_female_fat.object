@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<dynamic_object>
+	<diesel materials="units/payday2/characters/npc_acc_grenade_case_male_average/npc_acc_grenade_case_male_average" orientation_object="root_point"/>
+	<graphics>
+		<object enabled="true" name="g_bag"/>
+	</graphics>
+</dynamic_object>

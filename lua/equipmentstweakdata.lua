@@ -12,7 +12,7 @@ Hooks:PostHook(EquipmentsTweakData, "init", "eclipse_init", function(self)
 		text_id = "menu_equipment_grenade_case",
 		icon = "equipment_grenade_case",
 		description_id = "des_grenade_case",
-		visual_object = "g_toolbag",
+		visual_style = "grenade_case",
 		quantity = {
 			1,
 		},

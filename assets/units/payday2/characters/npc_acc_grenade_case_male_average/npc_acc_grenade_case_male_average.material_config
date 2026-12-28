@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<materials version="3">
+	<material render_template="generic:CONTOUR:DIFFUSE_TEXTURE:NORMALMAP:RL_PLAYERS:SKINNED_3WEIGHTS" unique="true" version="2" name="mtr_bag">
+		<diffuse_texture 		file="units/payday2/characters/shared_textures/equipment_bag_tools_df"/>
+		<bump_normal_texture 	file="units/payday2/characters/shared_textures/equipment_bag_nm"/>
+		<variable 				value="0 0 0" type="vector3" name="contour_color"/>
+		<variable 				value="0" type="scalar" name="contour_opacity"/>
+	</material>
+	<material render_template="generic:CONTOUR:DIFFUSE_TEXTURE:NORMALMAP:RL_PLAYERS:SKINNED_3WEIGHTS" unique="true" version="2" name="mtr_brief">
+		<diffuse_texture 		file="units/payday2/equipment/gen_equipment_grenade_crate/gen_equipment_grenade_crate_df"/>
+		<bump_normal_texture 	file="units/payday2/equipment/gen_equipment_grenade_crate/gen_equipment_grenade_crate_nm"/>
+		<variable 				value="0 0 0" type="vector3" name="contour_color"/>
+		<variable 				value="0" type="scalar" name="contour_opacity"/>
+	</material>
+</materials>

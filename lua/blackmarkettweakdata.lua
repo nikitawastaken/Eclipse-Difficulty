@@ -1,3 +1,46 @@
+-- Add a third person player model for the Grenade Case deployable
+Hooks:PostHook(BlackMarketTweakData, "_init_player_styles", "eclipse__init_player_styles", function(self)
+	local characters_female, characters_female_big, characters_male, characters_male_big = self:_get_character_groups()
+	
+	local function set_characters_data(player_style, characters, data)
+		self.player_styles[player_style].characters = self.player_styles[player_style].characters or {}
+
+		for _, key in ipairs(characters) do
+			self.player_styles[player_style].characters[key] = data
+		end
+	end
+	
+	self.player_styles.grenade_case = {}
+	self.player_styles.grenade_case.unavailable = true
+	self.player_styles.grenade_case.material_variations = {}
+	self.player_styles.grenade_case.material_variations.default = {}
+	self.player_styles.grenade_case.third_unit = "units/payday2/characters/npc_acc_grenade_case_male_average/npc_acc_grenade_case_male_average"
+	self.player_styles.grenade_case.characters = {}
+
+	do
+		local grenade_case_characters_male_big = {}
+
+		grenade_case_characters_male_big.third_unit = "units/payday2/characters/npc_acc_grenade_case_male_big/npc_acc_grenade_case_male_big"
+		set_characters_data("grenade_case", characters_male_big, grenade_case_characters_male_big)
+
+		local grenade_case_characters_female = {}
+
+		grenade_case_characters_female.third_unit = "units/payday2/characters/npc_acc_grenade_case_female_average/npc_acc_grenade_case_female_average"
+		set_characters_data("grenade_case", characters_female, grenade_case_characters_female)
+
+		local grenade_case_characters_female_big = {}
+		
+		grenade_case_characters_female_big.third_unit = "units/payday2/characters/npc_acc_grenade_case_female_fat/npc_acc_grenade_case_female_fat"
+		set_characters_data("grenade_case", characters_female_big, grenade_case_characters_female_big)
+
+		local grenade_case_characters_male_fat = {}
+
+		grenade_case_characters_male_fat.third_unit = "units/payday2/characters/npc_acc_grenade_case_male_fat/npc_acc_grenade_case_male_fat"
+		grenade_case_characters_male_fat.sequence = "set_ehtan"
+		self.player_styles.grenade_case.characters.ecp_male = grenade_case_characters_male_fat
+	end
+end)
+
 function BlackMarketTweakData:_init_deployables(tweak_data)
 	self.deployables = {
 		doctor_bag = {},

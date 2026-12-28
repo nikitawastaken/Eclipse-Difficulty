@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<unit slot="1" type="mxm">
+	<object file="units/payday2/characters/npc_acc_grenade_case_female_fat/npc_acc_grenade_case_female_fat"/>
+	<dependencies/>
+	<extensions>
+		<extension class="ScriptUnitData" name="unit_data"/>
+		<extension class="ContourExt" name="contour"/>
+	</extensions>
+</unit>

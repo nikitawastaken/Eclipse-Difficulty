@@ -2242,6 +2242,42 @@
 				<file :name="ene_bulldozer_5.unit" />
 				<file :name="ene_bulldozer_5_husk.unit" />
 			</group>
+
+			<group :name="npc_acc_grenade_case_male_average/">
+				<file :name="npc_acc_grenade_case_male_average.cooked_physics" />
+				<file :name="npc_acc_grenade_case_male_average.material_config" />
+				<file :name="npc_acc_grenade_case_male_average.model" />
+				<file :name="npc_acc_grenade_case_male_average.object" />
+				<file :name="npc_acc_grenade_case_male_average.unit" />
+			</group>
+
+			<group :name="npc_acc_grenade_case_male_big/">
+				<file :name="npc_acc_grenade_case_male_big.cooked_physics" />
+				<file :name="npc_acc_grenade_case_male_big.model" />
+				<file :name="npc_acc_grenade_case_male_big.object" />
+				<file :name="npc_acc_grenade_case_male_big.unit" />
+			</group>
+
+			<group :name="npc_acc_grenade_case_male_fat/">
+				<file :name="npc_acc_grenade_case_male_fat.cooked_physics" />
+				<file :name="npc_acc_grenade_case_male_fat.model" />
+				<file :name="npc_acc_grenade_case_male_fat.object" />
+				<file :name="npc_acc_grenade_case_male_fat.unit" />
+			</group>
+			
+			<group :name="npc_acc_grenade_case_female_average/">
+				<file :name="npc_acc_grenade_case_female_average.cooked_physics" />
+				<file :name="npc_acc_grenade_case_female_average.model" />
+				<file :name="npc_acc_grenade_case_female_average.object" />
+				<file :name="npc_acc_grenade_case_female_average.unit" />
+			</group>
+
+			<group :name="npc_acc_grenade_case_female_fat/">
+				<file :name="npc_acc_grenade_case_female_fat.cooked_physics" />
+				<file :name="npc_acc_grenade_case_female_fat.model" />
+				<file :name="npc_acc_grenade_case_female_fat.object" />
+				<file :name="npc_acc_grenade_case_female_fat.unit" />
+			</group>
 		</group>
 
 		<group name="units/pd2_dlc_army/characters/" dyn_package="false" from_type="custom_xml" to_type="binary">
