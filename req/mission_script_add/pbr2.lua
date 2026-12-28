@@ -173,7 +173,7 @@ M.elements = {
 
 	-- Scripted difficulty steps
 	Eclipse.mission_elements.gen_difficulty(400020, "pbr2_difficulty_addend01", Vector3(0, 0, 0), Rotation(0, 0, 0), optsDifficultyAddend01),
-	
+
 	-- alarm sfx for the plane
 	Eclipse.mission_elements.gen_play_sound(400021, "plane_alarm_sfx", Vector3(2039, 1833, -363.576), Rotation(0, 0, 0), optsPlaneAlarmSound),
 }
