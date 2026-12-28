@@ -141,6 +141,11 @@ local optsDifficultyAddend01 = {
 	enabled = true,
 }
 
+local optsPlaneAlarmSound = {
+	enabled = true,
+	sound_event = "alarm_mad_on_slow_fade",
+}
+
 M.elements = {
 	-- swat van 1
 	Eclipse.mission_elements.gen_dummy(400001, "cloaker_van_spawn_1", Vector3(-58, 3692, 7.500), Rotation(-90, 0, 0), optsCloakerEnemy_Van),
@@ -168,6 +173,9 @@ M.elements = {
 
 	-- Scripted difficulty steps
 	Eclipse.mission_elements.gen_difficulty(400020, "pbr2_difficulty_addend01", Vector3(0, 0, 0), Rotation(0, 0, 0), optsDifficultyAddend01),
+	
+	-- alarm sfx for the plane
+	Eclipse.mission_elements.gen_play_sound(400021, "plane_alarm_sfx", Vector3(2039, 1833, -363.576), Rotation(0, 0, 0), optsPlaneAlarmSound),
 }
 
 return M

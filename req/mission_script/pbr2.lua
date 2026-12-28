@@ -18,6 +18,12 @@ local sewer_spawn = {
 }
 
 return {
+	-- add alarm sfx for the plane
+	[101969] = { -- first_button_pressed
+		on_executed = {
+			{ id = 400021, delay = 0 },
+		},
+	},
 	[100980] = {
 		ponr = {
 			length = 60,

@@ -36,6 +36,12 @@ local scripted_heli_spawn = {
 }
 
 return {
+	-- change alarm sfx
+	[100015] = {
+		values = {
+			sound_event = "alarm_kosugi_on_slow_fade",
+		},
+	},
 	-- Add power cut SO delay
 	[102675] = {
 		values = {

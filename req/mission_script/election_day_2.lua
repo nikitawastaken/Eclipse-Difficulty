@@ -39,6 +39,12 @@ local scripted_swat_van_spawn = {
 	groups = preferred.no_cops_agents_hrt_cloakers_snipers,
 }
 return {
+	-- change alarm sfx
+	[101373] = {
+		values = {
+			sound_event = "alarm_the_bomb_on_slow_fade",
+		},
+	},
 	-- Combine some navigation areas
 	[101157] = {
 		ai_area = {
