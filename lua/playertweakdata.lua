@@ -208,7 +208,7 @@ Hooks:PostHook(PlayerTweakData, "init", "eclipse_init", function(self)
 	self.suppression.max_value = 5
 	self.suppression.receive_mul = 1
 	self.suppression.tolerance = 0
-	
+
 	self:_init_lmg_stances()
 end)
 
