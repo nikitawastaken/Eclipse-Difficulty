@@ -236,7 +236,7 @@ function PlayerTweakData:_init_lmg_stances()
 		self.stances.hk21.steelsight.shoulders.translation = Vector3(-8.6, 6, 3.3)
 		self.stances.hk21.steelsight.shoulders.rotation = Rotation(-0.108, 0.0860001, -0.628)
 	else
-		self.stances.hk21.steelsight.shoulders.translation = Vector3(-12.325, -2, 2.3)
-		self.stances.hk21.steelsight.shoulders.rotation = Rotation(0, 0, -0.95)
+		self.stances.hk21.steelsight.shoulders.translation = Vector3(-12.425, -3, 2.250)
+		self.stances.hk21.steelsight.shoulders.rotation = Rotation(-2.900, -0.775, -1.400)
 	end
 end
