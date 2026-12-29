@@ -20,6 +20,13 @@ local cloaker_spawn = {
 		interval = 90,
 	},
 }
+local dozer_so_interrupt = {
+	values = {
+		interruptible = true,
+		interrupt_dmg = 0.1,
+		interrupt_dis = 3,
+	},
+}
 return {
 	-- change alarm sfx
 	[101028] = {
@@ -45,7 +52,8 @@ return {
 			{ 199, 186 },
 		},
 	},
-	[100379] = {
+	-- FFO
+	[100524] = {
 		ponr = {
 			length = 240,
 			length_balance_mul = { 2, 1.25, 1, 1 },
@@ -57,11 +65,18 @@ return {
 		on_executed = {
 			{ id = 400034, delay = 30, delay_rand = 60 },
 			{ id = 400049, delay = 30, delay_rand = 60 },
-		},
-		on_executed = {
-			{ id = 400053, delay = 0 },
+			{ id = 400053, delay = 0 }, -- diff increase
 		},
 	},
+	-- the BFD has finished drilling, spawn ambush units inside the vault
+	[100379] = {
+		on_executed = {
+			{ id = 400075, delay = 1 },
+		},
+	},
+	-- Disable dozer's sniper objective on damage/low distance
+	[400072] = dozer_so_interrupt,
+	[400073] = dozer_so_interrupt,
 	-- Delay initial preferreds and add a new loot drop off point
 	[101907] = { -- start enemies delay end
 		on_executed = { -- wall spawns

@@ -3,6 +3,10 @@ local M = {}
 
 local get_difficulty_specific_value = Eclipse.utils.get_difficulty_specific_value
 
+local get_hiding_cloaker_so_opts = Eclipse.utils.get_hiding_cloaker_so_opts
+
+local normal_and_above, overkill_and_above = Eclipse.utils.diff_threshold()
+
 local scripted_enemy = Eclipse.scripted_enemy
 local diff_i = Eclipse.utils.difficulty_index()
 local diff_i_no_easy = Eclipse.utils.difficulty_index_no_easy()
@@ -13,6 +17,23 @@ local is_pro_job = Eclipse.utils.is_pro_job()
 local is_eclipse_pro = Eclipse.utils.is_eclipse_pro()
 local sniper_amount = normal and 2 or hard and 3 or 4
 local snipers_respawn = (is_eclipse and 120 or 180) - (is_pro_job and 30 or 0)
+
+local cloaker_vault_amount = 2
+local cloaker_vault_amount_random = is_pro_job and 1 or 0
+
+local cloakers_in_the_vault_chance = 0.4 + (is_pro_job and 0.2 or 0)
+if is_eclipse then
+    cloakers_in_the_vault_chance = 1
+end
+
+local cloakers_in_the_vault = math.random() <= cloakers_in_the_vault_chance
+
+local dozers_in_the_vault_chance = 0.75
+if is_eclipse_pro then
+    dozers_in_the_vault_chance = 1
+end
+
+local dozers_in_the_vault = math.random() <= dozers_in_the_vault_chance 
 
 local random_dozers = {
 	scripted_enemy.bulldozer_1,
@@ -30,6 +51,92 @@ local specials = {
 }
 
 local chopper_delay = 300 - (diff_i_no_easy * 15) - (is_pro_job and 45 or 0)
+
+local optsBesiegeDummyCloaker_1 = {
+	trigger_times = 0,
+	enemy = scripted_enemy.cloaker,
+	participate_to_group_ai = true,
+	spawn_action = "e_sp_clk_3_5m_dwn_vent_var2",
+	enabled = true,
+}
+local optsBesiegeDummyCloaker_2 = {
+	trigger_times = 0,
+	enemy = scripted_enemy.cloaker,
+	participate_to_group_ai = true,
+	spawn_action = "e_sp_clk_jump_dwn_5m_heli_l",
+	enabled = true,
+}
+local optsBesiegeDummyCloaker_3 = {
+	trigger_times = 0,
+	enemy = scripted_enemy.cloaker,
+	participate_to_group_ai = true,
+	spawn_action = "e_sp_fwd_5m_down_5m_swing",
+	enabled = true,
+}
+local optsBesiegeDummyCloaker_4 = {
+	trigger_times = 0,
+	enemy = scripted_enemy.cloaker,
+	participate_to_group_ai = true,
+	spawn_action = "e_sp_over_3m_fwd_2m_roll",
+	enabled = true,
+}
+local optsPreferedCloakerAdd1 = {
+	spawn_groups = { 500048, 500049, 500050, 500051, 500052, 500053, 500054, 500055, 500056, 500057, 500058, 500059, 500060, 500061, 500062, 500063 },
+	on_executed = {
+		{ id = 500065, delay = 0 },
+	},
+	enabled = true,
+}
+local optsAddCloakerHideGroup = {
+	enabled = true,
+	on_executed = {
+		{ id = 500064, delay = 0 },
+	},
+}
+local optsCloakerHideGroup = {
+	followup_elements = {
+		500000,
+		500001,
+		500002,
+		500003,
+		500004,
+		500005,
+		500006,
+		500007,
+		500008,
+		500009,
+		500010,
+		500011,
+		500012,
+		500013,
+		500014,
+		500015,
+		500016,
+		500017,
+		500018,
+		500019,
+		500020,
+		500021,
+		500022,
+		500023,
+		500024,
+		500025,
+		500026,
+		500027,
+		500028,
+		500029,
+		500030,
+		500031,
+	},
+}
+local optsAssaultStarted = {
+	enabled = true,
+	global_event = "start_assault",
+	trigger_times = 1,
+	on_executed = {
+		{ id = 500066, delay = 0 },
+	},
+}
 
 local optsHuntSO = {
 	SO_access = tostring(128 + 1024 + 2048 + 4096 + 8192),
@@ -433,6 +540,127 @@ local optsDifficultyAddend01 = {
 	enabled = true,
 }
 
+local optsCloaker_Hide_Vault_SO_1 = {
+	SO_access = "1024",
+	scan = true,
+	align_position = true,
+	needs_pos_rsrv = true,
+	align_rotation = true,
+	use_instigator = true,
+	interrupt_dis = 7,
+	interrupt_dmg = 0,
+	interval = 2,
+	so_action = "e_so_hide_ledge_enter",
+}
+local optsCloaker_Hide_Vault_SO_2 = {
+	SO_access = "1024",
+	scan = true,
+	align_position = true,
+	needs_pos_rsrv = true,
+	align_rotation = true,
+	use_instigator = true,
+	interrupt_dis = 7,
+	interrupt_dmg = 0,
+	interval = 2,
+	so_action = "e_so_hide_under_car_enter",
+}
+local optsCloaker_Hide_Vault_SO_3 = {
+	SO_access = "1024",
+	scan = true,
+	align_position = true,
+	needs_pos_rsrv = true,
+	align_rotation = true,
+	use_instigator = true,
+	interrupt_dis = 7,
+	interrupt_dmg = 0,
+	interval = 2,
+	so_action = "e_so_sneak_wait_crh_var3",
+}
+
+local optsCloaker_1 = {
+	enemy = scripted_enemy.cloaker,
+	participate_to_group_ai = true,
+	on_executed = { { id = 400064, delay = 0 } },
+	enabled = true,
+}
+local optsCloaker_2 = {
+	enemy = scripted_enemy.cloaker,
+	participate_to_group_ai = true,
+	on_executed = { { id = 400065, delay = 0 } },
+	enabled = true,
+}
+local optsCloaker_3 = {
+	enemy = scripted_enemy.cloaker,
+	participate_to_group_ai = true,
+	on_executed = { { id = 400066, delay = 0 } },
+	enabled = true,
+}
+local optsCloaker_4 = {
+	enemy = scripted_enemy.cloaker,
+	participate_to_group_ai = true,
+	on_executed = { { id = 400067, delay = 0 } },
+	enabled = true,
+}
+local optsSpawnVaultCloakers = {
+	on_executed = {
+		{ id = 400068, delay = 0 },
+	},
+	enabled = normal_and_above and cloakers_in_the_vault,
+}
+local spawn_random_cloakers = {
+	amount = cloaker_vault_amount,
+	amount_random = cloaker_vault_amount_random,
+	on_executed = {
+		{ id = 400060, delay = 0 },
+		{ id = 400061, delay = 0 },
+		{ id = 400062, delay = 0 },
+		{ id = 400063, delay = 0 },
+	},
+}
+
+local optsDozer_vault_1 = {
+	enemy_table = bulldozers,
+	on_executed = { { id = 400072, delay = 0 } },
+	enabled = true,
+}
+local optsDozer_vault_2 = {
+	enemy_table = bulldozers,
+	on_executed = { { id = 400073, delay = 0 } },
+	enabled = true,
+}
+local optsDozerSniper_SO = {
+	SO_access = "4096",
+	scan = true,
+	align_position = true,
+	needs_pos_rsrv = true,
+	align_rotation = true,
+	use_instigator = true,
+	interval = 2,
+	so_action = "AI_sniper",
+}
+
+local optsSpawnVaultDozers = {
+	on_executed = {
+		{ id = 400070, delay = 0 },
+		{ id = 400071, delay = 0 },
+	},
+	enabled = overkill_and_above and dozers_in_the_vault,
+}
+
+local optsSpawnVaultAmbush = {
+	on_executed = {
+		{ id = 400069, delay = 0 },
+		{ id = 400074, delay = 0 },
+	},
+	enabled = true,
+}
+
+-- Hiding Cloaker SOs are funny
+local hide_so_search_pos = Vector3(0, -712, -147.500)
+local optsCloaker_Hide_SpotSO_1 = get_hiding_cloaker_so_opts("e_so_hide_under_car_enter", hide_so_search_pos)
+local optsCloaker_Hide_SpotSO_2 = get_hiding_cloaker_so_opts("e_so_sneak_wait_stand", hide_so_search_pos)
+local optsCloaker_Hide_SpotSO_3 = get_hiding_cloaker_so_opts("e_so_sneak_wait_crh_var3", hide_so_search_pos)
+
 M.elements = {
 	-- snipers in the interior
 	Eclipse.mission_elements.gen_dummy(400000, "sniper_1", Vector3(1423, 2448, 598), Rotation(180, 0, 0), optsSniper_1),
@@ -476,7 +704,7 @@ M.elements = {
 	Eclipse.mission_elements.gen_missionscript(400034, "bfd_snipers_event_global", spawn_snipers_global),
 
 	-- swat chopper
-	Eclipse.mission_elements.gen_dummy(400040, "swat_heli_1", Vector3(-85, -2517, -147.500), Rotation(0, 0, 0), optsDozer_heli),
+	Eclipse.mission_elements.gen_dummy(400040, "swat_heli_1", Vector3(-85, -2517, -147.500), Rotation(0, 0, 0), optsSpecial_heli),
 	Eclipse.mission_elements.gen_dummy(400041, "swat_heli_2", Vector3(-10, -2517, -147.500), Rotation(0, 0, 0), optsSpecial_heli),
 	Eclipse.mission_elements.gen_dummy(400042, "swat_heli_3", Vector3(-89, -2345, -147.500), Rotation(-180, 0, 0), optsSWAT_heli),
 	Eclipse.mission_elements.gen_dummy(400043, "swat_heli_4", Vector3(-10, -2345, -147.500), Rotation(-180, 0, 0), optsSWAT_heli),
@@ -492,5 +720,105 @@ M.elements = {
 	Eclipse.mission_elements.gen_difficulty(400052, "kenaz_difficulty_addend01", Vector3(0, 0, 0), Rotation(0, 0, 0), optsDifficultyAddend01),
 	Eclipse.mission_elements.gen_difficulty(400053, "kenaz_difficulty_addend02", Vector3(0, 0, 0), Rotation(0, 0, 0), optsDifficultyAddend01),
 	Eclipse.mission_elements.gen_difficulty(400054, "kenaz_difficulty_addend03", Vector3(0, 0, 0), Rotation(0, 0, 0), optsDifficultyAddend01),
+	
+	-- New Cloakers and their hiding spots
+	-- hiding spots
+	Eclipse.mission_elements.gen_so(500000, "cloaker_hide_so_1", Vector3(1675, 302, 602.500), Rotation(90, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500001, "cloaker_hide_so_2", Vector3(1913, -1200, 0), Rotation(-90, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500002, "cloaker_hide_so_3", Vector3(-1923, -1229, 0), Rotation(90, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500003, "cloaker_hide_so_4", Vector3(-1518, 2156, 100), Rotation(0, 0, 0), optsCloaker_Hide_SpotSO_2),
+	Eclipse.mission_elements.gen_so(500004, "cloaker_hide_so_5", Vector3(-131.007, 2100.861, 100), Rotation(-151, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500005, "cloaker_hide_so_6", Vector3(1977, 952, 100), Rotation(0, 0, 0), optsCloaker_Hide_SpotSO_2),
+	Eclipse.mission_elements.gen_so(500006, "cloaker_hide_so_7", Vector3(1250.701, 1854.805, 100), Rotation(-90, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500007, "cloaker_hide_so_8", Vector3(-291.300, -1043.194, -897), Rotation(-90, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500008, "cloaker_hide_so_9", Vector3(-1256, 93, 0), Rotation(-90, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500009, "cloaker_hide_so_10", Vector3(-1924, 53, 0), Rotation(-90, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500010, "cloaker_hide_so_11", Vector3(-1724, 252, 602.500), Rotation(-90, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500011, "cloaker_hide_so_12", Vector3(-309, -3595, 312.499), Rotation(180, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500012, "cloaker_hide_so_13", Vector3(340, -3813, 312.499), Rotation(0, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500013, "cloaker_hide_so_14", Vector3(1670, -765, 602.500), Rotation(0, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500014, "cloaker_hide_so_15", Vector3(1649, -3451, 602.500), Rotation(0, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500015, "cloaker_hide_so_16", Vector3(-1145, -1288, 602.500), Rotation(180, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500016, "cloaker_hide_so_17", Vector3(1625, -3438, 2.500), Rotation(0, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500017, "cloaker_hide_so_18", Vector3(1662, -2096, 2.500), Rotation(0, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500018, "cloaker_hide_so_19", Vector3(-1596, -3390, 2.500), Rotation(180, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500019, "cloaker_hide_so_20", Vector3(-1596, -3370, 602.500), Rotation(180, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500020, "cloaker_hide_so_21", Vector3(239, -176, -708.500), Rotation(90, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500021, "cloaker_hide_so_22", Vector3(2870, -274, 302.500), Rotation(90, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500022, "cloaker_hide_so_23", Vector3(-2786, 530, 302.500), Rotation(-90, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500023, "cloaker_hide_so_24", Vector3(-1701.741, 995.667, 606.275), Rotation(-90, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500024, "cloaker_hide_so_25", Vector3(-298, 2135, 702.495), Rotation(180, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500025, "cloaker_hide_so_26", Vector3(360.994, -6518, 802.495), Rotation(0, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500026, "cloaker_hide_so_27", Vector3(1761.996, -5374, 705.495), Rotation(90, 0, 0), optsCloaker_Hide_SpotSO_3),
+	Eclipse.mission_elements.gen_so(500027, "cloaker_hide_so_28", Vector3(-1076.183, -2515.391, 9.499), Rotation(12, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500028, "cloaker_hide_so_29", Vector3(-224.631, -3004, -138.501), Rotation(90, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500029, "cloaker_hide_so_30", Vector3(-252.630, -2052, -138.501), Rotation(90, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500030, "cloaker_hide_so_31", Vector3(-424.628, 986, -138.501), Rotation(180, 0, 0), optsCloaker_Hide_SpotSO_1),
+	Eclipse.mission_elements.gen_so(500031, "cloaker_hide_so_32", Vector3(121, -3840, 2.500), Rotation(-20, 0, 0), optsCloaker_Hide_SpotSO_3),
+	-- cloakers
+	Eclipse.mission_elements.gen_dummy(500032, "cloaker_spawn_1", Vector3(3087, 196, 2), Rotation(90, 0, 0), optsBesiegeDummyCloaker_1),
+	Eclipse.mission_elements.gen_dummy(500033, "cloaker_spawn_2", Vector3(2882, 895, 101), Rotation(90, 0, 0), optsBesiegeDummyCloaker_1),
+	Eclipse.mission_elements.gen_dummy(500034, "cloaker_spawn_3", Vector3(2280, 1523, 101), Rotation(90, 0, 0), optsBesiegeDummyCloaker_1),
+	Eclipse.mission_elements.gen_dummy(500035, "cloaker_spawn_4", Vector3(-2237, 1522, 101), Rotation(-90, 0, 0), optsBesiegeDummyCloaker_1),
+	Eclipse.mission_elements.gen_dummy(500036, "cloaker_spawn_5", Vector3(-2816, 899, 101), Rotation(-90, 0, 0), optsBesiegeDummyCloaker_1),
+	Eclipse.mission_elements.gen_dummy(500037, "cloaker_spawn_6", Vector3(-3043, 200, 0), Rotation(-90, 0, 0), optsBesiegeDummyCloaker_1),
+	Eclipse.mission_elements.gen_dummy(500038, "cloaker_spawn_7", Vector3(1423, 2448, 598), Rotation(180, 0, 0), optsBesiegeDummyCloaker_1),
+	Eclipse.mission_elements.gen_dummy(500039, "cloaker_spawn_8", Vector3(-1383, 2448, 598), Rotation(180, 0, 0), optsBesiegeDummyCloaker_1),
+	Eclipse.mission_elements.gen_dummy(500040, "cloaker_spawn_9", Vector3(-1383.001, -6840, 699), Rotation(0, 0, 0), optsBesiegeDummyCloaker_1),
+	Eclipse.mission_elements.gen_dummy(500041, "cloaker_spawn_10", Vector3(1427.999, -6840, 699), Rotation(0, 0, 0), optsBesiegeDummyCloaker_1),
+	Eclipse.mission_elements.gen_dummy(500042, "cloaker_spawn_11", Vector3(3125, -1307, 602.500), Rotation(-180, 0, 0), optsBesiegeDummyCloaker_2),
+	Eclipse.mission_elements.gen_dummy(500043, "cloaker_spawn_12", Vector3(2350, -3845, 602.500), Rotation(90, 0, 0), optsBesiegeDummyCloaker_3),
+	Eclipse.mission_elements.gen_dummy(500044, "cloaker_spawn_13", Vector3(-2432.085, -1336.069, 602.500), Rotation(-90, 0, 0), optsBesiegeDummyCloaker_3),
+	Eclipse.mission_elements.gen_dummy(500045, "cloaker_spawn_14", Vector3(-4910, -1581, 0), Rotation(-180, 0, 0), optsBesiegeDummyCloaker_4),
+	Eclipse.mission_elements.gen_dummy(500046, "cloaker_spawn_15", Vector3(-4125, -5812, 0), Rotation(0, 0, 0), optsBesiegeDummyCloaker_4),
+	Eclipse.mission_elements.gen_dummy(500047, "cloaker_spawn_16", Vector3(3340, -4788, 0), Rotation(0, 0, 0), optsBesiegeDummyCloaker_4),
+	-- spawngroups
+	Eclipse.mission_elements.gen_spawngroup(500048, "kenaz_cloaker_spawngroup_01", { 500032 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500049, "kenaz_cloaker_spawngroup_02", { 500033 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500050, "kenaz_cloaker_spawngroup_03", { 500034 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500051, "kenaz_cloaker_spawngroup_04", { 500035 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500052, "kenaz_cloaker_spawngroup_05", { 500036 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500053, "kenaz_cloaker_spawngroup_06", { 500037 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500054, "kenaz_cloaker_spawngroup_07", { 500038 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500055, "kenaz_cloaker_spawngroup_08", { 500039 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500056, "kenaz_cloaker_spawngroup_09", { 500040 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500057, "kenaz_cloaker_spawngroup_10", { 500041 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500058, "kenaz_cloaker_spawngroup_11", { 500042 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500059, "kenaz_cloaker_spawngroup_12", { 500043 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500060, "kenaz_cloaker_spawngroup_13", { 500044 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500061, "kenaz_cloaker_spawngroup_14", { 500045 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500062, "kenaz_cloaker_spawngroup_15", { 500046 }, 0),
+	Eclipse.mission_elements.gen_spawngroup(500063, "kenaz_cloaker_spawngroup_16", { 500047 }, 0),
+	-- the whole system that does the thing
+	Eclipse.mission_elements.gen_preferedadd(500064, "kenaz_cloaker_spawns", optsPreferedCloakerAdd1),
+	Eclipse.mission_elements.gen_sogroup(500065, "kenaz_cloaker_hide_group", hide_so_search_pos, Rotation(0, 0, 0), optsCloakerHideGroup),
+	Eclipse.mission_elements.gen_missionscript(500066, "kenaz_cloaker_spawn_global", optsAddCloakerHideGroup),
+	Eclipse.mission_elements.gen_global_event(500067, "kenaz_assault_start", Vector3(0, 0, 0), Rotation(0, 0, 0), optsAssaultStarted),
+	
+	-- vault ambush
+	-- Cloakers
+	Eclipse.mission_elements.gen_dummy(400060, "vault_cloaker_1", Vector3(14, -3269, -500), Rotation(-180, 0, 0), optsCloaker_1),
+	Eclipse.mission_elements.gen_dummy(400061, "vault_cloaker_2", Vector3(278, -1721, -500), Rotation(-180, 0, 0), optsCloaker_2),
+	Eclipse.mission_elements.gen_dummy(400062, "vault_cloaker_3", Vector3(-373, -3347, -900), Rotation(-90, 0, 0), optsCloaker_3),
+	Eclipse.mission_elements.gen_dummy(400063, "vault_cloaker_4", Vector3(220, -2067, -900), Rotation(-180, 0, 0), optsCloaker_4),
+
+	Eclipse.mission_elements.gen_so(400064, "vault_cloaker_hide_so_1", Vector3(30, -3274, -500), Rotation(-180, 0, 0), optsCloaker_Hide_Vault_SO_1),
+	Eclipse.mission_elements.gen_so(400065, "vault_cloaker_hide_so_2", Vector3(280, -1763, -500), Rotation(-180, 0, 0), optsCloaker_Hide_Vault_SO_2),
+	Eclipse.mission_elements.gen_so(400066, "vault_cloaker_hide_so_3", Vector3(-260, -3349, -900), Rotation(-90, 0, 0), optsCloaker_Hide_Vault_SO_3),
+	Eclipse.mission_elements.gen_so(400067, "vault_cloaker_hide_so_4", Vector3(175, -2258, -900), Rotation(-90, 0, 0), optsCloaker_Hide_Vault_SO_3),
+
+	Eclipse.mission_elements.gen_element_random(400068, "random_vault_cloakers", spawn_random_cloakers),
+	Eclipse.mission_elements.gen_missionscript(400069, "spawn_vault_cloakers", optsSpawnVaultCloakers),
+	
+	-- bulldozers
+	Eclipse.mission_elements.gen_dummy(400070, "vault_dozer_1", Vector3(-193, -2071, -900), Rotation(-90, 0, 0), optsDozer_vault_1),
+	Eclipse.mission_elements.gen_dummy(400071, "vault_dozer_2", Vector3(-193, -1944, -900), Rotation(-90, 0, 0), optsDozer_vault_2),
+	
+	Eclipse.mission_elements.gen_so(400072, "vault_dozer_so_1", Vector3(-53, -2071, -900), Rotation(-90, 0, 0), optsDozerSniper_SO),
+	Eclipse.mission_elements.gen_so(400073, "vault_dozer_so_2", Vector3(-53, -1944, -900), Rotation(-90, 0, 0), optsDozerSniper_SO),
+	
+	Eclipse.mission_elements.gen_missionscript(400074, "spawn_vault_dozers", optsSpawnVaultDozers),
+	-- global
+	Eclipse.mission_elements.gen_missionscript(400075, "spawn_vault_ambush", optsSpawnVaultAmbush),
 }
 return M
