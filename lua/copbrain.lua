@@ -135,7 +135,7 @@ function CopBrain:convert_to_criminal(mastermind_criminal)
 	self._logic_data.group = nil
 	self._logic_data.minion_owner = mastermind_criminal or managers.player:local_player()
 	self._logic_data.combat_chatter_cooldown_t = self._logic_data.t + math.rand(30, 90)
-	
+
 	local mover_col_body = self._unit:body("mover_blocker")
 
 	mover_col_body:set_enabled(false)
