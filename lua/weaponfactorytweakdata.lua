@@ -384,7 +384,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 				translation = Vector3(0, 6, -1.65),
 			}
 			part_data.stance_mod.wpn_fps_lmg_m60 = {
-				translation = Vector3(0.1, 6, 0), 
+				translation = Vector3(0.1, 6, 0),
 			}
 		elseif is_canted_sight then
 			part_data.stance_mod.wpn_fps_lmg_rpk = {
@@ -451,7 +451,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 			stats = {
 				value = 1,
 			},
-		}	
+		}
 		self.parts.wpn_fps_lmg_m249_sight_dummy = {
 			a_obj = "a_upper",
 			type = "jerome_upper_reciever",
@@ -464,7 +464,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 				reload_not_empty = "reload_not_empty",
 				reload = "reload",
 			},
-		}		
+		}
 		self.parts.wpn_fps_lmg_mg42_sight_dummy = {
 			a_obj = "a_body",
 			type = "jerome_lower_reciever",
@@ -507,7 +507,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 
 		-- Change sight dummy units for compatibility with Classic Weapon Animations
 		if has_cwa then
-			self.parts.wpn_fps_lmg_mg42_sight_dummy.unit = "units/pd2_dlc_gage_historical/weapons/wpn_fps_lmg_mg42_pts/wpn_fps_lmg_mg42_sight_dummy_cwa"			
+			self.parts.wpn_fps_lmg_mg42_sight_dummy.unit = "units/pd2_dlc_gage_historical/weapons/wpn_fps_lmg_mg42_pts/wpn_fps_lmg_mg42_sight_dummy_cwa"
 
 			if is_magnifier then
 				part_data.stance_mod.wpn_fps_lmg_mg42 = {
@@ -524,7 +524,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 				}
 			end
 		end
-		
+
 		-- Additional weapon-specific overrides
 		self.wpn_fps_lmg_mg42.override.wpn_fps_snp_scout_o_rail = { a_obj = "a_o_parented", parent = "jerome_lower_reciever" }
 		self.wpn_fps_lmg_m60.override.wpn_fps_snp_scout_o_rail = { a_obj = "a_o_parented", parent = "jerome_upper_reciever" }
