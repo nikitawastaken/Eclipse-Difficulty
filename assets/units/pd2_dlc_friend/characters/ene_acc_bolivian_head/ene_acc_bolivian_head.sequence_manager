@@ -2,15 +2,14 @@
 <table>
 	<unit>	
 		<variables>
-			<material_var				value="0" />
 		</variables>
-
+		
 		<sequence editable_state="true" name="'head_init'" once="true" triggable="true"> 
 			<run_sequence	 	name="'random_body'" />
 		</sequence>
 
 		<sequence editable_state="true" name="'random_body'" once="true" triggable="true"> 
-			<run_sequence		name="'body_'..pick('a','b','c','d','e','f','g','h')..'_var1'" />
+			<run_sequence		name="'body_'..pick('a','b','c','d','e','f','g','h')" />
 		</sequence>
 		
 		<sequence editable_state="true" name="'disable_arms'" once="true" triggable="true">	
@@ -47,7 +46,7 @@
 			<object 		enabled="false" name="'g_head_h_lod1'"/>
 		</sequence>
 		
-		<sequence editable_state="true" name="'body_a_var1'" once="true" triggable="true">
+		<sequence editable_state="true" name="'body_a'" once="true" triggable="true">
 			<object 		enabled="true" name="'g_arms_a'"/>
 			<object 		enabled="true" name="'g_arms_a_lod1'"/>
 
@@ -55,7 +54,7 @@
 			<object 		enabled="true" name="'g_head_a_lod1'"/>
 		</sequence>
 
-		<sequence editable_state="true" name="'body_b_var1'" once="true" triggable="true">
+		<sequence editable_state="true" name="'body_b'" once="true" triggable="true">
 			<object 		enabled="true" name="'g_arms_a'"/>
 			<object 		enabled="true" name="'g_arms_a_lod1'"/>
 
@@ -63,7 +62,7 @@
 			<object 		enabled="true" name="'g_head_b_lod1'"/>
 		</sequence>
 
-		<sequence editable_state="true" name="'body_c_var1'" once="true" triggable="true">
+		<sequence editable_state="true" name="'body_c'" once="true" triggable="true">
 			<object 		enabled="true" name="'g_arms_a'"/>
 			<object 		enabled="true" name="'g_arms_a_lod1'"/>
 
@@ -71,7 +70,7 @@
 			<object 		enabled="true" name="'g_head_c_lod1'"/>
 		</sequence>
 
-		<sequence editable_state="true" name="'body_d_var1'" once="true" triggable="true">
+		<sequence editable_state="true" name="'body_d'" once="true" triggable="true">
 			<object 		enabled="true" name="'g_arms_b'"/>
 			<object 		enabled="true" name="'g_arms_b_lod1'"/>
 	
@@ -79,7 +78,7 @@
 			<object 		enabled="true" name="'g_head_d_lod1'"/>
 		</sequence>
 	
-		<sequence editable_state="true" name="'body_e_var1'" once="true" triggable="true">
+		<sequence editable_state="true" name="'body_e'" once="true" triggable="true">
 			<object 		enabled="true" name="'g_arms_a'"/>
 			<object 		enabled="true" name="'g_arms_a_lod1'"/>
 
@@ -87,7 +86,7 @@
 			<object 		enabled="true" name="'g_head_e_lod1'"/>
 		</sequence>
 
-		<sequence editable_state="true" name="'body_f_var1'" once="true" triggable="true">
+		<sequence editable_state="true" name="'body_f'" once="true" triggable="true">
 			<object 		enabled="true" name="'g_arms_a'"/>
 			<object 		enabled="true" name="'g_arms_a_lod1'"/>
 
@@ -95,7 +94,7 @@
 			<object 		enabled="true" name="'g_head_f_lod1'"/>
 		</sequence>
 
-		<sequence editable_state="true" name="'body_g_var1'" once="true" triggable="true">
+		<sequence editable_state="true" name="'body_g'" once="true" triggable="true">
 			<object 		enabled="true" name="'g_arms_b'"/>
 			<object 		enabled="true" name="'g_arms_b_lod1'"/>
 
@@ -103,7 +102,7 @@
 			<object 		enabled="true" name="'g_head_g_lod1'"/>
 		</sequence>
 
-		<sequence editable_state="true" name="'body_h_var1'" once="true" triggable="true">
+		<sequence editable_state="true" name="'body_h'" once="true" triggable="true">
 			<object 		enabled="true" name="'g_arms_b'"/>
 			<object 		enabled="true" name="'g_arms_b_lod1'"/>
 

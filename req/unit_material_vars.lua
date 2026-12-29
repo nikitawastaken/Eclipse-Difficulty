@@ -63,6 +63,7 @@ local M = {
 	"units/pd2_dlc_mad/characters/ene_akan_fbi_tank_r870/vars/ene_akan_fbi_tank_rpk_lmg",
 	"units/pd2_dlc_mad/characters/ene_akan_fbi_tank_r870/vars/ene_akan_fbi_tank_mini",
 	"units/pd2_dlc_mad/characters/ene_akan_fbi_tank_r870/vars/ene_akan_fbi_tank_medic",
+	"units/pd2_dlc_friend/characters/ene_acc_bolivian_head/ene_acc_bolivian_head",
 	"units/pd2_dlc_friend/characters/ene_bolivian_thug_outdoor_01/vars/ene_bolivian_thug_outdoor_02",
 	"units/pd2_dlc_friend/characters/ene_bolivian_thug_outdoor_01/vars/ene_security_manager",
 	"units/pd2_dlc_friend/characters/ene_bolivian_thug_outdoor_01/vars/ene_mex_thug_outdoor_01",
