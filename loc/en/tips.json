@@ -85,7 +85,7 @@
 	"loading_eclipse_gameplay_80": "The Maniac and Muscle perk decks give you a chance to induce panic in enemies when you shoot.",
 	"loading_eclipse_gameplay_81": "Armor regeneration time depends on the armor’s weight.",
 	"loading_eclipse_gameplay_82": "Grace period is shorter the higher the difficulty.",
-	"loading_eclipse_gameplay_83": "You must be at least level 30 and 60 to access OVERKILL and Death Wish difficulties, respectively.",
+	"loading_eclipse_gameplay_83": "Your Reputation Level must be 30 and 60 to access OVERKILL and Death Wish difficulties, respectively.",
 	"loading_eclipse_gameplay_84": "Eclipse Overhaul is BigLobby3-compatible!",
 	"loading_eclipse_gameplay_85": "Always stay close to your crewmates.",
 	"loading_eclipse_gameplay_86": "Sentry Guns last longer when used defensively rather than offensively.",
@@ -104,6 +104,7 @@
 	"loading_eclipse_gameplay_99": "The trajectory of thrown grenades or bags is influenced by your own velocity—forward motion increases force, backward reduces it, strafing shifts it sideways and jumping adds height.",
 	"loading_eclipse_gameplay_100": "Not all targets are treated equally. Heists in locations of political, economic, or strategic significance are met with a disproportionate law enforcement response.",
 	"loading_eclipse_gameplay_101": "Getting shot at repeatedly suppresses your armor, preventing it from regenerating for as long as you remain under fire.",
+	"loading_eclipse_gameplay_102": "Continental Coins are unlocked upon reaching Reputation Level 35.",
 
 	"loading_jerome_says_title": "Jerome says:",
 	"loading_jerome_says_1": "What would ever happen if Pinocchio said: 'My nose will grow'?",
