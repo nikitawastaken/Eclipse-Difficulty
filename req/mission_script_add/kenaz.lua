@@ -23,17 +23,17 @@ local cloaker_vault_amount_random = is_pro_job and 1 or 0
 
 local cloakers_in_the_vault_chance = 0.4 + (is_pro_job and 0.2 or 0)
 if is_eclipse then
-    cloakers_in_the_vault_chance = 1
+	cloakers_in_the_vault_chance = 1
 end
 
 local cloakers_in_the_vault = math.random() <= cloakers_in_the_vault_chance
 
 local dozers_in_the_vault_chance = 0.75
 if is_eclipse_pro then
-    dozers_in_the_vault_chance = 1
+	dozers_in_the_vault_chance = 1
 end
 
-local dozers_in_the_vault = math.random() <= dozers_in_the_vault_chance 
+local dozers_in_the_vault = math.random() <= dozers_in_the_vault_chance
 
 local random_dozers = {
 	scripted_enemy.bulldozer_1,
@@ -720,7 +720,7 @@ M.elements = {
 	Eclipse.mission_elements.gen_difficulty(400052, "kenaz_difficulty_addend01", Vector3(0, 0, 0), Rotation(0, 0, 0), optsDifficultyAddend01),
 	Eclipse.mission_elements.gen_difficulty(400053, "kenaz_difficulty_addend02", Vector3(0, 0, 0), Rotation(0, 0, 0), optsDifficultyAddend01),
 	Eclipse.mission_elements.gen_difficulty(400054, "kenaz_difficulty_addend03", Vector3(0, 0, 0), Rotation(0, 0, 0), optsDifficultyAddend01),
-	
+
 	-- New Cloakers and their hiding spots
 	-- hiding spots
 	Eclipse.mission_elements.gen_so(500000, "cloaker_hide_so_1", Vector3(1675, 302, 602.500), Rotation(90, 0, 0), optsCloaker_Hide_SpotSO_3),
@@ -794,7 +794,7 @@ M.elements = {
 	Eclipse.mission_elements.gen_sogroup(500065, "kenaz_cloaker_hide_group", hide_so_search_pos, Rotation(0, 0, 0), optsCloakerHideGroup),
 	Eclipse.mission_elements.gen_missionscript(500066, "kenaz_cloaker_spawn_global", optsAddCloakerHideGroup),
 	Eclipse.mission_elements.gen_global_event(500067, "kenaz_assault_start", Vector3(0, 0, 0), Rotation(0, 0, 0), optsAssaultStarted),
-	
+
 	-- vault ambush
 	-- Cloakers
 	Eclipse.mission_elements.gen_dummy(400060, "vault_cloaker_1", Vector3(14, -3269, -500), Rotation(-180, 0, 0), optsCloaker_1),
@@ -809,14 +809,14 @@ M.elements = {
 
 	Eclipse.mission_elements.gen_element_random(400068, "random_vault_cloakers", spawn_random_cloakers),
 	Eclipse.mission_elements.gen_missionscript(400069, "spawn_vault_cloakers", optsSpawnVaultCloakers),
-	
+
 	-- bulldozers
 	Eclipse.mission_elements.gen_dummy(400070, "vault_dozer_1", Vector3(-193, -2071, -900), Rotation(-90, 0, 0), optsDozer_vault_1),
 	Eclipse.mission_elements.gen_dummy(400071, "vault_dozer_2", Vector3(-193, -1944, -900), Rotation(-90, 0, 0), optsDozer_vault_2),
-	
+
 	Eclipse.mission_elements.gen_so(400072, "vault_dozer_so_1", Vector3(-53, -2071, -900), Rotation(-90, 0, 0), optsDozerSniper_SO),
 	Eclipse.mission_elements.gen_so(400073, "vault_dozer_so_2", Vector3(-53, -1944, -900), Rotation(-90, 0, 0), optsDozerSniper_SO),
-	
+
 	Eclipse.mission_elements.gen_missionscript(400074, "spawn_vault_dozers", optsSpawnVaultDozers),
 	-- global
 	Eclipse.mission_elements.gen_missionscript(400075, "spawn_vault_ambush", optsSpawnVaultAmbush),
