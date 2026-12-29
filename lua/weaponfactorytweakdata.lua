@@ -1966,7 +1966,7 @@ function WeaponFactoryTweakData:_balance_shotgun_ammo(tweak_data)
 	}
 
 	self.parts.wpn_fps_upg_a_explosive.stats = {
-		damage = 224,
+		damage = 164,
 		total_ammo_mod = -8,
 		recoil = -2,
 		spread = 1,
@@ -2095,19 +2095,19 @@ function WeaponFactoryTweakData:_balance_shotgun_ammo(tweak_data)
 		},
 		wpn_fps_upg_a_explosive = {
 			very_heavy = {
-				stats = { damage = 336 },
+				stats = { damage = 276 },
 			},
 			heavy = {
-				stats = { damage = 280 },
+				stats = { damage = 220 },
 			},
 			medium = {
-				stats = { damage = 224 },
+				stats = { damage = 164 },
 			},
 			light = {
-				stats = { damage = 168 },
+				stats = { damage = 108 },
 			},
 			very_light = {
-				stats = { damage = 110 },
+				stats = { damage = 86 },
 			},
 		},
 		wpn_fps_upg_a_slug = {
