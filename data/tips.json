@@ -207,6 +207,7 @@
 		{"cat_index": 99,  "image": "weapon_explosives",        "consoles": true, "category": "eclipse_gameplay"},
 		{"cat_index": 100, "image": "crimenet_heists",          "consoles": true, "category": "eclipse_gameplay"},
 		{"cat_index": 101, "image": "tactics_cover",            "consoles": true, "category": "eclipse_gameplay"},
+		{"cat_index": 102, "image": "general_wanted_poster",    "consoles": true, "category": "eclipse_gameplay"},
 		{"cat_index": 1,  	"image": "enemy_guards",            	"consoles": true,	"category": "jerome_says"},
 		{"cat_index": 2,  	"image": "enemy_guards",            	"consoles": true,	"category": "jerome_says"},
 		{"cat_index": 3,  	"image": "enemy_guards",            	"consoles": true,	"category": "jerome_says"},
