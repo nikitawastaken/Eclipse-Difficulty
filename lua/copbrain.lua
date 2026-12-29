@@ -64,12 +64,6 @@ function CopBrain:clbk_damage(my_unit, damage_info, ...)
 	end
 end
 
--- Set Joker owner to keep follow objective correct
-Hooks:PreHook(CopBrain, "convert_to_criminal", "sh_convert_to_criminal", function(self, mastermind_criminal)
-	self._logic_data.minion_owner = mastermind_criminal or managers.player:local_player()
-	self._logic_data.combat_chatter_cooldown_t = self._logic_data.t + math.rand(30, 90)
-end)
-
 -- Make surrender window slightly shorter and less random
 Hooks:OverrideFunction(CopBrain, "on_surrender_chance", function(self)
 	local t = TimerManager:game():time()
@@ -135,9 +129,13 @@ function CopBrain:on_trade(pos, rotation, is_custody_trade)
 end
 
 -- "Converted enemy has additional target priority" upgrade
+-- Set Joker owner to keep follow objective correct
 function CopBrain:convert_to_criminal(mastermind_criminal)
 	self._logic_data.is_converted = true
 	self._logic_data.group = nil
+	self._logic_data.minion_owner = mastermind_criminal or managers.player:local_player()
+	self._logic_data.combat_chatter_cooldown_t = self._logic_data.t + math.rand(30, 90)
+	
 	local mover_col_body = self._unit:body("mover_blocker")
 
 	mover_col_body:set_enabled(false)
