@@ -167,6 +167,8 @@ function WeaponFactoryTweakData:_wipe_stats(part_list)
 end
 -- Helper functions' end
 
+local has_cwa = BeardLib and BeardLib.Utils:ModLoaded("Classic Weapon Animations")
+
 Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 	for k, v in pairs(self.parts) do
 		if not v.stats then
@@ -331,7 +333,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 		"wpn_fps_lmg_rpk",
 		"wpn_fps_lmg_hk21",
 		"wpn_fps_lmg_m249",
-		--	"wpn_fps_lmg_mg42",
+		"wpn_fps_lmg_mg42",
 		"wpn_fps_lmg_par",
 		"wpn_fps_lmg_m60",
 	}
@@ -379,10 +381,10 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 				translation = Vector3(0, 6, -3.2),
 			}
 			part_data.stance_mod.wpn_fps_lmg_mg42 = {
-				translation = Vector3(0, 6, -1.75),
+				translation = Vector3(0, 6, -1.65),
 			}
 			part_data.stance_mod.wpn_fps_lmg_m60 = {
-				translation = Vector3(0.1, 6, 0), --
+				translation = Vector3(0.1, 6, 0), 
 			}
 		elseif is_canted_sight then
 			part_data.stance_mod.wpn_fps_lmg_rpk = {
@@ -423,7 +425,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 				translation = Vector3(0, 8, -3.2),
 			}
 			part_data.stance_mod.wpn_fps_lmg_mg42 = {
-				translation = Vector3(0, 12, -1.75),
+				translation = Vector3(0, 12, -1.65),
 			}
 			part_data.stance_mod.wpn_fps_lmg_m60 = {
 				translation = Vector3(0.1, 8, -1.25),
@@ -449,7 +451,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 			stats = {
 				value = 1,
 			},
-		}
+		}	
 		self.parts.wpn_fps_lmg_m249_sight_dummy = {
 			a_obj = "a_upper",
 			type = "jerome_upper_reciever",
@@ -462,7 +464,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 				reload_not_empty = "reload_not_empty",
 				reload = "reload",
 			},
-		}
+		}		
 		self.parts.wpn_fps_lmg_mg42_sight_dummy = {
 			a_obj = "a_body",
 			type = "jerome_lower_reciever",
@@ -503,9 +505,28 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 			},
 		}
 
-		-- Additional weapon-specific overrides
+		-- Change sight dummy units for compatibility with Classic Weapon Animations
+		if has_cwa then
+			self.parts.wpn_fps_lmg_mg42_sight_dummy.unit = "units/pd2_dlc_gage_historical/weapons/wpn_fps_lmg_mg42_pts/wpn_fps_lmg_mg42_sight_dummy_cwa"			
 
-		--		self.wpn_fps_lmg_mg42.override.wpn_fps_snp_scout_o_rail = { a_obj = "a_o_parented", parent = "jerome_lower_reciever" }
+			if is_magnifier then
+				part_data.stance_mod.wpn_fps_lmg_mg42 = {
+					translation = Vector3(0, 6, -0.9),
+				}
+			elseif is_canted_sight then
+				part_data.stance_mod.wpn_fps_lmg_mg42 = {
+					translation = Vector3(-0.675, 0, -10.5),
+					rotation = Rotation(0, 0, -45),
+				}
+			else
+				part_data.stance_mod.wpn_fps_lmg_mg42 = {
+					translation = Vector3(0, 12, -0.9),
+				}
+			end
+		end
+		
+		-- Additional weapon-specific overrides
+		self.wpn_fps_lmg_mg42.override.wpn_fps_snp_scout_o_rail = { a_obj = "a_o_parented", parent = "jerome_lower_reciever" }
 		self.wpn_fps_lmg_m60.override.wpn_fps_snp_scout_o_rail = { a_obj = "a_o_parented", parent = "jerome_upper_reciever" }
 
 		-- RPK
@@ -531,13 +552,12 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 			self.wpn_fps_lmg_m249.override[part_id].adds = self.parts[part_id].adds and deep_clone(self.parts[part_id].adds) or {}
 			table.insert(self.wpn_fps_lmg_m249.override[part_id].adds, "wpn_fps_lmg_m249_sight_dummy")
 
-			--[[Buzzsaw
+			-- Buzzsaw
 			self.wpn_fps_lmg_mg42.override[part_id] = self.wpn_fps_lmg_mg42.override[part_id] or {}
 			self.wpn_fps_lmg_mg42.override[part_id].a_obj = "a_o_parented"
 			self.wpn_fps_lmg_mg42.override[part_id].parent = "jerome_lower_reciever"
 			self.wpn_fps_lmg_mg42.override[part_id].adds = self.parts[part_id].adds and deep_clone(self.parts[part_id].adds) or {}
 			table.insert(self.wpn_fps_lmg_mg42.override[part_id].adds, "wpn_fps_lmg_mg42_sight_dummy")
-			]]
 
 			-- KSP 58
 			self.wpn_fps_lmg_par.override[part_id] = self.wpn_fps_lmg_par.override[part_id] or {}

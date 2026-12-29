@@ -1080,6 +1080,10 @@
 				<file :name="wpn_fps_lmg_mg42_sight_dummy.model"/>
 				<file :name="wpn_fps_lmg_mg42_sight_dummy.object"/>
 				<file :name="wpn_fps_lmg_mg42_sight_dummy.unit"/>
+				<file :name="wpn_fps_lmg_mg42_sight_dummy_cwa.cooked_physics"/>
+				<file :name="wpn_fps_lmg_mg42_sight_dummy_cwa.model"/>
+				<file :name="wpn_fps_lmg_mg42_sight_dummy_cwa.object"/>
+				<file :name="wpn_fps_lmg_mg42_sight_dummy_cwa.unit"/>
 			</group>
 		</group>
 
