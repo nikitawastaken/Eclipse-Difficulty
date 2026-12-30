@@ -90,7 +90,7 @@ function TeamAILogicAssault:_update_combat_movement(data, my_data)
 	if data.unit:character_damage():health_ratio() < 0.5 then
 		return
 	end
-	
+
 	if charge_path then
 		CopLogicAttack._chk_request_action_walk_to_cover_shoot_pos(data, my_data, charge_path)
 		return

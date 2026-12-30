@@ -361,7 +361,7 @@ function CopLogicAttack._chk_wants_to_take_cover(data, my_data)
 			return true
 		end
 	end
-	
+
 	if not data.attention_obj or data.attention_obj.reaction < AIAttentionObject.REACT_SHOOT then
 		return
 	end
