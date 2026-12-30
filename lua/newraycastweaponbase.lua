@@ -280,45 +280,40 @@ function NewRaycastWeaponBase:_get_spread(user_unit)
 	return spread_x, spread_y
 end
 
-function NewRaycastWeaponBase:fire(...)
-	local ray_res = NewRaycastWeaponBase.super.fire(self, ...)
-
-	if self._fire_mode == ids_burst and self._bullets_fired > 1 and not self:weapon_tweak_data().sounds.fire_single then
-		self:_fire_sound()
-	end
-
-	local is_player = self._setup.user_unit == managers.player:player_unit()
+Hooks:PostHook(NewRaycastWeaponBase, "fire", "eclipse_fire", function(self)
+	local user_unit = self._setup and self._setup.user_unit
+	local is_player = user_unit == managers.player:player_unit()
+	
 	if is_player then
 		self._shots_fired_consecutively = self._shots_fired_consecutively + 1
 		self._spray_grace_period = tweak_data.upgrades.spray_n_pray_values.grace_period
-		self._kick_pattern_shots_fired = self._kick_pattern_shots_fired + 1
-
-		local in_steelsight = user_unit and alive(user_unit) and user_unit:movement() and user_unit:movement()._current_state and user_unit:movement()._current_state:full_steelsight()
+		
+		local in_steelsight = alive(user_unit) and user_unit:movement() and user_unit:movement()._current_state and user_unit:movement()._current_state:full_steelsight()
 
 		if self._spread_bloom then
 			local spread_bloom_data = self._spread_bloom[self:fire_mode()] or self._spread_bloom
 			local spread_bloom_add = spread_bloom_data and (in_steelsight and spread_bloom_data.add_steelsight or spread_bloom_data.add)
 
 			self._spread_firing = math.min(self._spread_firing + spread_bloom_add, self._spread_bloom.max)
-			self._spread_last_shot_t = (self:weapon_tweak_data().fire_mode_data and self:weapon_tweak_data().fire_mode_data.fire_rate or 0)
-				/ self:fire_rate_multiplier()
-				* self._spread_bloom.recovery_wait_multiplier
+			self._spread_last_shot_t = (self:weapon_tweak_data().fire_mode_data and self:weapon_tweak_data().fire_mode_data.fire_rate or 0) / self:fire_rate_multiplier() * self._spread_bloom.recovery_wait_multiplier
 		end
 
-		local user_unit = self._setup and self._setup.user_unit
+		self._kick_pattern_shots_fired = self._kick_pattern_shots_fired + 1
+
+	--	Eclipse:log_chat("Shots Fired: " .. tostring(self._kick_pattern_shots_fired))
+			
 		local kick_pattern = self._kick_pattern and self._kick_pattern[self:fire_mode()] and self._kick_pattern[self:fire_mode()][in_steelsight and "steelsight" or "standing"]
-
-		--		Eclipse:log_chat("Shots Fired: " .. tostring(self._kick_pattern_shots_fired))
-		--		Eclipse:log_chat("Pattern Index: " .. tostring(self._kick_pattern_index))
-
+		
 		if kick_pattern and kick_pattern[self._kick_pattern_index] then
+		--	Eclipse:log_chat("Pattern Index: " .. tostring(self._kick_pattern_index))
+
 			if kick_pattern[self._kick_pattern_index][2] and kick_pattern[self._kick_pattern_index][2] <= self._kick_pattern_shots_fired then
 				self._kick_pattern_index = math.min(self._kick_pattern_index + 1, #kick_pattern)
 			elseif kick_pattern[self._kick_pattern_index].persist and not self._use_persist_pattern then
 				self._use_persist_pattern = true
 
 				if self._use_persist_pattern then
-					--				Eclipse:log_chat("Using persist pattern!")
+				--	Eclipse:log_chat("Using persist pattern!")
 				end
 			end
 		end
@@ -327,13 +322,11 @@ function NewRaycastWeaponBase:fire(...)
 			self._kick_pattern_reset_t = self:weapon_tweak_data().kick_pattern_reset_t
 
 			if self._kick_pattern_reset_t == self:weapon_tweak_data().kick_pattern_reset_t then
-				--	Eclipse:log_chat("Kick pattern reset time: " .. tostring(self._kick_pattern_reset_t))
+			--	Eclipse:log_chat("Kick pattern reset time: " .. tostring(self._kick_pattern_reset_t))
 			end
 		end
 	end
-
-	return ray_res
-end
+end)
 
 function NewRaycastWeaponBase:recoil_multiplier()
 	local is_moving = false
@@ -401,10 +394,6 @@ function NewRaycastWeaponBase:recoil_multiplier()
 	-- Burst fire
 	if self._shooting_count and self._shooting_count >= 1 then
 		multiplier = multiplier * 1 / (self._shooting_count + 1)
-	end
-
-	if self._shooting_count and self._shooting_count <= 0 and fire_mode_data.burst_recoil_final_mul then
-		multiplier = multiplier * fire_mode_data.burst_recoil_final_mul
 	end
 
 	return multiplier
