@@ -1,5 +1,5 @@
-local lorefriendly_team_ai_weapons = Eclipse.settings.team_ai_weapons == 2
-local classic_team_ai_weapons = Eclipse.settings.team_ai_weapons == 3
+local lorefriendly_team_ai_weapons = Eclipse.settings.team_ai.weapons_of_choice == 2
+local classic_team_ai_weapons = Eclipse.settings.team_ai.weapons_of_choice == 3
 
 local level_id = Eclipse.utils.clean_level_id()
 local diff_i = Eclipse.utils.difficulty_index()
@@ -1758,10 +1758,7 @@ CharacterTweakData.team_ai_weapons_mapped = {
 	},
 	-- Dragan
 	["dragan"] = {
-		primary = {
-			["wpn_fps_ass_vhs_npc"] = 9, -- Signature
-			["wpn_fps_ass_famas_npc"] = 1, -- Rainy with a chance of French (wrong slot, don't care)
-		},
+		primary = "wpn_fps_ass_vhs_npc",
 		secondary = "wpn_fps_pis_hs2000_npc", -- Released alongside
 		melee = {
 			["meat_cleaver"] = 1,
@@ -1924,16 +1921,13 @@ CharacterTweakData.team_ai_weapons_mapped = {
 	},
 	-- Hila
 	["ecp_female"] = {
-		primary = {
-			["wpn_fps_ass_galil_npc"] = 1,
-			--		["wpn_fps_ass_komodo_npc"] = 1,
-		},
+		primary = "wpn_fps_ass_galil_npc",
 		secondary = "wpn_fps_pis_sparrow_npc",
 		melee = "meter",
 	},
 	-- Ethan
 	["ecp_male"] = {
-		primary = "wpn_fps_ass_komodo_npc",
+		primary = "wpn_fps_ass_galil_npc",
 		secondary = {
 			["wpn_fps_pis_holt_npc"] = 1,
 			["wpn_fps_pis_maxim9_npc"] = 1,
@@ -1945,21 +1939,10 @@ CharacterTweakData.team_ai_weapons_mapped = {
 Hooks:PostHook(CharacterTweakData, "_init_team_ai", "eclipse__init_team_ai", function(self)
 	for tweak_name, mapping in pairs(self.team_ai_weapons_mapped) do
 		if self[tweak_name] then
-			if self[tweak_name].weapon then
-				local weapons_of_choice = self[tweak_name].weapon.weapons_of_choice
-
-				self[tweak_name].weapon.weapons_of_choice = {
-					primary = lorefriendly_team_ai_weapons and weighted_selector(mapping.primary):select()
-						or classic_team_ai_weapons and "wpn_fps_ass_amcar_npc"
-						or weapons_of_choice and weapons_of_choice.primary
-						or "wpn_fps_ass_m4_npc",
-					secondary = lorefriendly_team_ai_weapons and weighted_selector(mapping.secondary):select()
-						or classic_team_ai_weapons and "wpn_fps_pis_beretta_npc"
-						or weapons_of_choice and weapons_of_choice.secondary
-						or "wpn_fps_pis_g17_npc",
-				}
-			end
-
+			self[tweak_name].weapon = clone(self.presets.weapon.gang_member)
+			self[tweak_name].weapon.weapons_of_choice = {}
+			self[tweak_name].weapon.weapons_of_choice.primary = lorefriendly_team_ai_weapons and weighted_selector(mapping.primary):select() or classic_team_ai_weapons and "wpn_fps_ass_amcar_npc" or "wpn_fps_ass_m4_npc"
+			self[tweak_name].weapon.weapons_of_choice.secondary = lorefriendly_team_ai_weapons and weighted_selector(mapping.secondary):select() or classic_team_ai_weapons and "wpn_fps_pis_beretta_npc" or "wpn_fps_pis_g17_npc"
 			self[tweak_name].melee_weapon = lorefriendly_team_ai_weapons and weighted_selector(mapping.melee):select() or "weapon"
 		end
 	end

@@ -17,7 +17,7 @@ if not Eclipse then
 			early_control_music = true,
 			force_cg = true,
 			team_ai = {
-				team_ai_weapons = 1,
+				weapons_of_choice = 1,
 				no_crouch = false,
 				block_slow_vehicles = true,
 				stop_at_player = false,
@@ -401,23 +401,23 @@ if not Eclipse then
 		local menu_id_team_ai = "eclipse_menu_team_ai"
 		MenuHelper:NewMenu(menu_id_team_ai)
 
-		function MenuCallbackHandler:eclipse_team_ai_weapons_setting(item)
+		function MenuCallbackHandler:eclipse_team_ai_weapons_of_choice_setting(item)
 			local value = item:value()
 
-			Eclipse.settings.team_ai.team_ai_weapons = value
+			Eclipse.settings.team_ai.weapons_of_choice = value
 		end
 
 		MenuHelper:AddMultipleChoice({
-			id = "team_ai_weapons",
-			title = "eclipse_menu_team_ai_weapons",
-			desc = "eclipse_menu_team_ai_weapons_desc",
-			callback = "eclipse_team_ai_weapons_setting",
+			id = "team_ai_weapons_of_choice",
+			title = "eclipse_menu_team_ai_weapons_of_choice",
+			desc = "eclipse_menu_team_ai_weapons_of_choice_desc",
+			callback = "eclipse_team_ai_weapons_of_choice_setting",
 			items = {
-				"eclipse_menu_team_ai_weapons_vanilla",
-				"eclipse_menu_team_ai_weapons_lorefriendly",
-				"eclipse_menu_team_ai_weapons_classic",
+				"eclipse_menu_team_ai_weapons_of_choice_vanilla",
+				"eclipse_menu_team_ai_weapons_of_choice_lorefriendly",
+				"eclipse_menu_team_ai_weapons_of_choice_classic",
 			},
-			value = Eclipse.settings.team_ai.team_ai_weapons,
+			value = Eclipse.settings.team_ai.weapons_of_choice,
 			menu_id = menu_id_team_ai,
 			priority = 100,
 		})
