@@ -742,7 +742,7 @@ function MoneyTweakData:init(tweak_data)
 	if job_id == "arena" then
 		self.bag_values.money = 75000
 	end
-	if job_id == "tag" then
+	if job_id == "tag" or job_id == "tag_xmas" then
 		self.bag_values.coke = 90000
 		self.bag_values.money = 100000
 	end
