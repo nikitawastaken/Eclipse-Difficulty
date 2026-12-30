@@ -1941,8 +1941,12 @@ Hooks:PostHook(CharacterTweakData, "_init_team_ai", "eclipse__init_team_ai", fun
 		if self[tweak_name] then
 			self[tweak_name].weapon = clone(self.presets.weapon.gang_member)
 			self[tweak_name].weapon.weapons_of_choice = {}
-			self[tweak_name].weapon.weapons_of_choice.primary = lorefriendly_team_ai_weapons and weighted_selector(mapping.primary):select() or classic_team_ai_weapons and "wpn_fps_ass_amcar_npc" or "wpn_fps_ass_m4_npc"
-			self[tweak_name].weapon.weapons_of_choice.secondary = lorefriendly_team_ai_weapons and weighted_selector(mapping.secondary):select() or classic_team_ai_weapons and "wpn_fps_pis_beretta_npc" or "wpn_fps_pis_g17_npc"
+			self[tweak_name].weapon.weapons_of_choice.primary = lorefriendly_team_ai_weapons and weighted_selector(mapping.primary):select()
+				or classic_team_ai_weapons and "wpn_fps_ass_amcar_npc"
+				or "wpn_fps_ass_m4_npc"
+			self[tweak_name].weapon.weapons_of_choice.secondary = lorefriendly_team_ai_weapons and weighted_selector(mapping.secondary):select()
+				or classic_team_ai_weapons and "wpn_fps_pis_beretta_npc"
+				or "wpn_fps_pis_g17_npc"
 			self[tweak_name].melee_weapon = lorefriendly_team_ai_weapons and weighted_selector(mapping.melee):select() or "weapon"
 		end
 	end
