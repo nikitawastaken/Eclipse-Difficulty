@@ -1679,6 +1679,7 @@ Hooks:PreHook(GroupAIStateBesiege, "_upd_groups", "eclipse__upd_groups", functio
 					if shield_group then
 						self:_remove_group_member(group, u_key, false)
 						self:_add_group_member(shield_group, u_key)
+						self:set_enemy_assigned(shield_group.objective and shield_group.objective.area, u_key)
 					end
 				end
 			end

@@ -354,10 +354,14 @@ end
 
 -- Improve check for cover requirement and make cover verification more lenient
 function CopLogicAttack._chk_wants_to_take_cover(data, my_data)
-	if data.unit:movement()._should_stay then
-		return
+	if data.is_team_ai then
+		if data.unit:movement()._should_stay then
+			return false
+		elseif data.unit:character_damage():health_ratio() < 0.5 then
+			return true
+		end
 	end
-
+	
 	if not data.attention_obj or data.attention_obj.reaction < AIAttentionObject.REACT_SHOOT then
 		return
 	end
