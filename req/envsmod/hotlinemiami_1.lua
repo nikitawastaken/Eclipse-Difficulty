@@ -20,5 +20,15 @@ return {
 				rotation = Rotation(26, 3, -7),
 			},
 		},
+		["effects/envsmod/night_time/fog_very_faint_blue"] = {
+			{
+				position = Vector3(3817, -2321, 0),
+				rotation = Rotation(0, 0, 0),
+			},
+			{
+				position = Vector3(1705, -2860, 0),
+				rotation = Rotation(0, 0, 0),
+			},
+		},
 	},
 }

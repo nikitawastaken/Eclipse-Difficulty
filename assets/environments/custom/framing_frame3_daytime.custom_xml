@@ -6,13 +6,13 @@
 			<param key="rotation" value="0" />
 		</sky_orientation>
 		<others>
-			<param key="sky_texture" value="core/environments/skies/default/default"/>
+			<param key="sky_texture" value="core/environments/skies/sky_279_dusk/sky_279_dusk_df"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
-			<param key="underlay" value="core/environments/skies/sky_1313_cloudy_dark/sky_1313_cloudy_dark"/>
-			<param key="sun_ray_color_scale" value="2"/>
+			<param key="underlay" value="core/environments/skies/sky_279_dusk/sky_279_dusk"/>
+			<param key="sun_ray_color_scale" value="0"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="1 0.80392163991928 0.44313728809357"/>
-			<param key="global_texture" value="environments/cubemaps/cubemap_midday_lcm"/>
+			<param key="global_texture" value="units/payday2/cubemaps/cubemap_zero_df"/>
 		</others>
 		<post_effect>
 			<deferred>
@@ -24,12 +24,12 @@
 						<param key="effect_light_scale" value="1"/>
 						<param key="fog_far_low_color" value="0.35686275362968 0.39215689897537 0.50980395078659"/>
 						<param key="ambient_falloff_scale" value="0.10000000149012"/>
-						<param key="sky_bottom_color_scale" value="1"/>
-						<param key="ambient_color_scale" value="0.10000000149012"/>
+						<param key="sky_bottom_color_scale" value="0.64999997615814"/>
+						<param key="ambient_color_scale" value="0.050000000745058"/>
 						<param key="ambient_color" value="0.47058826684952 0.47058826684952 0.47058826684952"/>
 						<param key="fog_max_range" value="119427.109375"/>
 						<param key="bloom_threshold" value="0.64999997615814"/>
-						<param key="sky_top_color_scale" value="1"/>
+						<param key="sky_top_color_scale" value="0.64999997615814"/>
 						<param key="sky_top_color" value="0.78039222955704 0.81960791349411 1"/>
 						<param key="fog_min_range" value="502"/>
 						<param key="fog_max_density" value="0.20473679900169"/>
@@ -49,9 +49,9 @@
 				</shadow_rendering>
 			</shadow_processor>
 			<fog_processor>
-				<fog>
-				</fog>
 			</fog_processor>
+			<hdr_post_processor>
+			</hdr_post_processor>
 			<bloom_combine_post_processor>
 				<bloom_combine>
 					<bloom_lense>
@@ -61,10 +61,6 @@
 					</bloom_lense>
 				</bloom_combine>
 			</bloom_combine_post_processor>
-			<hdr_post_processor>
-				<default>
-				</default>
-			</hdr_post_processor>
 		</post_effect>
 		<underlay_effect>
 			<sky>

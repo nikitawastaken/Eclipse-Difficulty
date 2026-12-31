@@ -826,7 +826,6 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["framingframe3_02"] = 2,
 		["framingframe3_03"] = 2,
 		["framingframe3_04"] = 1,
-		["framingframe3_05"] = 1,
 		["default"] = 1,
 	}
 	self.rat.random_environments = {
@@ -901,6 +900,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["heat_street_3"] = 1,
 		["heat_street_4"] = 2,
 		["heat_street_5"] = 2,
+		["heat_street_6"] = 2,
 	}
 	self.des.random_environments = {
 		["des_cg"] = 69,
@@ -986,6 +986,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 		["counterfeit_3"] = 1,
 		["counterfeit_4"] = 2,
 		["counterfeit_5"] = 2,
+		["counterfeit_6"] = 3,
 	}
 	self.moon.random_environments = {
 		["stealingxmas_1"] = 3,
@@ -1157,6 +1158,7 @@ Hooks:PostHook(LevelsTweakData, "init", "eclipse_init", function(self)
 	}
 	self.glace.random_environments = {
 		["glace_1"] = 4,
+		["glace_2"] = 2,
 	}
 	self.mus.random_environments = {
 		["dadiamond_cg"] = 69,

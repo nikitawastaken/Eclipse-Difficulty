@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="core/environments/skies/sky_v2_030_sun_low/sky_v2_030_sun_low_df"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="units/pd2_dlc_rvd/environments/sky_rvd_la_afternoon/sky_rvd_la_afternoon"/>
-			<param key="sun_ray_color_scale" value="2.75"/>
+			<param key="sun_ray_color_scale" value="1.5"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="0.8705883026123 0.80392163991928 0.72156864404678"/>
 			<param key="global_texture" value="units/payday2/cubemaps/cubemap_lxy_int_01_df"/>

@@ -9,7 +9,7 @@
 			<param key="sky_texture" value="core/environments/skies/sky_v2_030_sun_low/sky_v2_030_sun_low_df"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
 			<param key="underlay" value="units/pd2_dlc_rvd/environments/sky_rvd_la_afternoon/sky_rvd_la_afternoon"/>
-			<param key="sun_ray_color_scale" value="0"/>
+			<param key="sun_ray_color_scale" value="1.5"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="0.8705883026123 0.80392163991928 0.72156864404678"/>
 			<param key="global_texture" value="units/payday2/cubemaps/cubemap_lxy_int_01_df"/>
@@ -25,10 +25,10 @@
 						<param key="fog_far_low_color" value="0.55686277151108 0.60392159223557 0.66274511814117"/>
 						<param key="ambient_falloff_scale" value="0.25"/>
 						<param key="sky_bottom_color_scale" value="0"/>
-						<param key="ambient_color_scale" value="0.30000001192093"/>
+						<param key="ambient_color_scale" value="0.60000002384186"/>
 						<param key="ambient_color" value="0.19607844948769 0.23137256503105 0.29019609093666"/>
 						<param key="fog_max_range" value="337778.9375"/>
-						<param key="bloom_threshold" value="0.65508759021759"/>
+						<param key="bloom_threshold" value="0.41626507043839"/>
 						<param key="sky_top_color_scale" value="0"/>
 						<param key="sky_top_color" value="0.23529413342476 0.14117647707462 0.27450981736183"/>
 						<param key="fog_min_range" value="6000"/>
@@ -52,8 +52,8 @@
 				<bloom_combine>
 					<bloom_lense>
 						<param key="lense_intensity" value="0.23203086853027"/>
-						<param key="bloom_blur_size" value="2.2283251285553"/>
-						<param key="bloom_intensity" value="1"/>
+						<param key="bloom_blur_size" value="4"/>
+						<param key="bloom_intensity" value="1.5"/>
 					</bloom_lense>
 				</bloom_combine>
 			</bloom_combine_post_processor>

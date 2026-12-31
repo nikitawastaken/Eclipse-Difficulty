@@ -6,10 +6,10 @@
 			<param key="rotation" value="0" />
 		</sky_orientation>
 		<others>
-			<param key="sky_texture" value="core/environments/skies/sky_v2_030_sun_low/sky_v2_030_sun_low_df"/>
+			<param key="sky_texture" value="core/environments/skies/sky_csgo_de_bank_cs15_daylight02/sky_csgo_de_bank_cs15_daylight02"/>
 			<param key="global_world_overlay_mask_texture" value=""/>
-			<param key="underlay" value="core/environments/skies/sky_v2_030_sun_low/sky_v2_030_sun_low"/>
-			<param key="sun_ray_color_scale" value="3.8214766979218"/>
+			<param key="underlay" value="core/environments/skies/sky_csgo_de_bank_cs15_daylight02/sky_csgo_de_bank_cs15_daylight02"/>
+			<param key="sun_ray_color_scale" value="0"/>
 			<param key="global_world_overlay_texture" value=""/>
 			<param key="sun_ray_color" value="0.82352948188782 0.53725492954254 0.21176472306252"/>
 			<param key="global_texture" value="units/payday2/cubemaps/cubemap_lxy_int_01_df"/>
@@ -60,7 +60,7 @@
 		</post_effect>
 		<underlay_effect>
 			<sky>
-				<param key="color0" value="0 0.074509806931019 0.13333334028721"/>
+				<param key="color0" value="0 0 0.13333334028721"/>
 				<param key="color2" value="0.27843138575554 0.17254902422428 0.04313725605607"/>
 				<param key="color2_scale" value="4"/>
 				<param key="color0_scale" value="3"/>

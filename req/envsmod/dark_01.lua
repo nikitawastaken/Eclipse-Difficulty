@@ -23,5 +23,27 @@ return {
 				rotation = Rotation(-47, 25, -15),
 			},
 		},
+		["effects/envsmod/godrays/cheap_godray_lamp"] = {
+			{
+				position = Vector3(396, 198, -67),
+				rotation = Rotation(0, 9.4, 0),
+			},
+			{
+				position = Vector3(-407, 198, -67),
+				rotation = Rotation(0, 9.4, 0),
+			},
+			{
+				position = Vector3(-1210, 198, -67),
+				rotation = Rotation(0, 9.4, 0),
+			},
+			{
+				position = Vector3(2541, 187, -67),
+				rotation = Rotation(0, 9.4, 0),
+			},
+			{
+				position = Vector3(-2838, 284, -53),
+				rotation = Rotation(-90, 9.4, 0),
+			},
+		},
 	},
 }
