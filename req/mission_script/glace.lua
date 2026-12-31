@@ -98,6 +98,9 @@ return {
 			length = 480,
 			length_balance_mul = { 1.5, 1.25, 1, 0.75 },
 		},
+		on_executed = {
+			{ id = 400035, delay = 0 }, -- diff increase
+		},
 	},
 	[100521] = disabled, -- disable hunt
 	[100121] = { -- obj_link_complete_005 (Prisoner taken away)
@@ -250,11 +253,6 @@ return {
 	[102633] = { -- obj_link_complete_002 (Found the Prisoner)
 		on_executed = {
 			{ id = 400034, delay = 0 },
-		},
-	},
-	[102295] = { -- at the top (Reached the top of the scaffolding with the Prisoner)
-		on_executed = {
-			{ id = 400035, delay = 0 },
 		},
 	},
 	-- Spawn group intervals
