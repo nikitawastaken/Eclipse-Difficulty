@@ -1,4 +1,5 @@
 local get_difficulty_group_specific_value = Eclipse.utils.get_difficulty_group_specific_value
+local normal_and_above, overkill_and_above = Eclipse.utils.diff_threshold()
 local scripted_enemy = Eclipse.scripted_enemy
 local preferred = Eclipse.preferred
 local is_eclipse = Eclipse.utils.is_eclipse()
@@ -125,6 +126,12 @@ return {
 	[100065] = {
 		on_executed = {
 			{ id = 100828, delay = 30, delay_rand = 60 },
+		},
+	},
+	-- deploy unused dozer chopper on ovk+
+	[100828] = {
+		on_executed = {
+			{ id = 102051, remove = not overkill_and_above and true or nil, delay = 120, delay_rand = 60 },
 		},
 	},
 	-- Enable enemies at the escape

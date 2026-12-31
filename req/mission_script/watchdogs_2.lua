@@ -64,6 +64,9 @@ local heli_enemy2 = {
 }
 local fbi_agent = {
 	enemy = fbi_agents,
+	values = {
+		participate_to_group_ai = false,
+	},
 }
 local standard_spawn = {
 	values = {
@@ -344,11 +347,6 @@ return {
 	[101212] = no_participate_to_group_ai,
 	[101214] = no_participate_to_group_ai,
 	[101216] = no_participate_to_group_ai,
-	[101218] = no_participate_to_group_ai,
-	[101412] = no_participate_to_group_ai,
-	[101413] = no_participate_to_group_ai,
-	[101222] = no_participate_to_group_ai,
-	[100344] = no_participate_to_group_ai,
 	-- Add cloakers
 	[103962] = cloaker_add(103961),
 	[103964] = cloaker_add(103963),
