@@ -2,6 +2,7 @@
 local M = {}
 
 local get_difficulty_specific_value = Eclipse.utils.get_difficulty_specific_value
+local normal_and_above, overkill_and_above = Eclipse.utils.diff_threshold()
 local scripted_enemy = Eclipse.scripted_enemy
 
 local get_hiding_cloaker_so_opts = Eclipse.utils.get_hiding_cloaker_so_opts
@@ -148,7 +149,7 @@ local Bain_sendsnipers = {
 	dialogue = "play_pln_gen_snip_06",
 }
 local optsSpawnSnipers = {
-	enabled = true,
+	enabled = overkill_and_above,
 	on_executed = {
 		{ id = 400029, delay = 0 },
 		{ id = 400010, delay = 0 },
