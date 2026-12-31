@@ -114,7 +114,7 @@ return {
 	-- enable hiding cloakers when entering the lab for the first time
 	[101583] = {
 		on_executed = {
-			{ id = 400060, delay = 0 },
+			{ id = 400062, delay = 0 },
 		},
 	},
 	-- disable single dozer mission scripts on Death Wish
