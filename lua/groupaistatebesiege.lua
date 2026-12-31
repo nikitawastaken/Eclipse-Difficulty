@@ -564,13 +564,12 @@ Hooks:OverrideFunction(GroupAIStateBesiege, "_set_assault_objective_to_group", f
 	local current_objective = group.objective
 	local approach, open_fire, pull_back
 	local obstructed_area = self:_chk_group_areas_tresspassed(group)
-	local group_leader_u_key, group_leader_u_data = self._determine_group_leader(group.units)
-	local tactics_map = group_leader_u_data and group_leader_u_data.tactics_map or {}
+	local leader_u_data, leader_tactics = self:_get_group_leader(group)
 	local in_place_duration = group.in_place_t and self._t - group.in_place_t or 0
 	local objective_area = current_objective.area
 
 	-- Clear objective tactic if it no longer fits
-	if current_objective.tactic and not tactics_map[current_objective.tactic] then
+	if current_objective.tactic and not leader_tactics[current_objective.tactic] then
 		current_objective.tactic = nil
 	end
 
@@ -580,13 +579,13 @@ Hooks:OverrideFunction(GroupAIStateBesiege, "_set_assault_objective_to_group", f
 	end
 
 	-- Check deathguard
-	if tactics_map.deathguard and not phase_is_anticipation then
+	if leader_tactics.deathguard and not phase_is_anticipation then
 		if current_objective.tactic == "deathguard" then
 			local u_data = alive(current_objective.follow_unit) and self._char_criminals[current_objective.follow_unit:key()]
 			if u_data and u_data.status and current_objective.area.nav_segs[u_data.seg] then
 				return
 			else
-				objective_area = self:get_area_from_nav_seg_id(group_leader_u_data.tracker:nav_segment())
+				objective_area = self:get_area_from_nav_seg_id(leader_tactics.tracker:nav_segment())
 				current_objective.moving_out = nil
 				current_objective.tactic = nil
 			end
@@ -607,7 +606,7 @@ Hooks:OverrideFunction(GroupAIStateBesiege, "_set_assault_objective_to_group", f
 		if closest_crim_u_data then
 			local coarse_path = managers.navigation:search_coarse({
 				id = "GroupAI_deathguard",
-				from_tracker = group_leader_u_data.tracker,
+				from_tracker = leader_tactics.tracker,
 				to_tracker = closest_crim_u_data.tracker,
 				access_pos = self._get_group_acces_mask(group),
 			})
@@ -630,13 +629,13 @@ Hooks:OverrideFunction(GroupAIStateBesiege, "_set_assault_objective_to_group", f
 	end
 
 	if current_objective.open_fire then
-		if not current_objective.moving_out and (tactics_map.charge or not tactics_map.ranged_fire or in_place_duration > 10) then
-			approach = not self:_can_group_see_target(group, nil, tactics_map.no_push and 5 or not tactics_map.charge and 1)
+		if not current_objective.moving_out and (leader_tactics.charge or not leader_tactics.ranged_fire or in_place_duration > 10) then
+			approach = not self:_can_group_see_target(group, nil, leader_tactics.no_push and 5 or not leader_tactics.charge and 1)
 		end
 	else
 		local spotter_u_data
-		if phase_is_anticipation or obstructed_area or tactics_map.ranged_fire then
-			spotter_u_data = self:_can_group_see_target(group, tactics_map.flank and "optimal" or "far")
+		if phase_is_anticipation or obstructed_area or leader_tactics.ranged_fire then
+			spotter_u_data = self:_can_group_see_target(group, leader_tactics.flank and "optimal" or "far")
 		end
 		if spotter_u_data then
 			if obstructed_area then
@@ -681,7 +680,7 @@ Hooks:OverrideFunction(GroupAIStateBesiege, "_set_assault_objective_to_group", f
 		repeat
 			local search_area = table.remove(to_search_areas, 1)
 			if not self:is_area_safe_assault(search_area) then
-				local flank = tactics_map.flank and found_areas[search_area] ~= objective_area
+				local flank = leader_tactics.flank and found_areas[search_area] ~= objective_area
 				if not flank or math.random() < flank_chance then
 					local target_area = flank and found_areas[search_area] or search_area
 					local new_assault_path = managers.navigation:search_coarse({
@@ -722,7 +721,7 @@ Hooks:OverrideFunction(GroupAIStateBesiege, "_set_assault_objective_to_group", f
 
 			if push then
 				-- disable enemy pushes if police comms are jammed with an ECM
-				if tactics_map.no_push or are_police_comms_ecm_jammed then
+				if leader_tactics.no_push or are_police_comms_ecm_jammed then
 					return
 				end
 
@@ -739,7 +738,7 @@ Hooks:OverrideFunction(GroupAIStateBesiege, "_set_assault_objective_to_group", f
 				end
 
 				local detonate_pos
-				local c_key = tactics_map.charge and table.random_key(assault_area.criminal.units)
+				local c_key = leader_tactics.charge and table.random_key(assault_area.criminal.units)
 				if c_key then
 					detonate_pos = mvec_cpy(assault_area.criminal.units[c_key].m_pos)
 				end
@@ -749,7 +748,7 @@ Hooks:OverrideFunction(GroupAIStateBesiege, "_set_assault_objective_to_group", f
 				if not self:_chk_group_use_grenade(assault_area, group, detonate_pos) then
 					if not group.ignore_grenade_check_t then
 						local push_delay = self:_get_difficulty_dependent_value(self._tweak_data.assault.push_delay)
-						local delay = push_delay * (assault_area.hostages and tweak_data.group_ai.hostage_push_delay_mul or 1) * (tactics_map.charge and 0.5 or 1)
+						local delay = push_delay * (assault_area.hostages and tweak_data.group_ai.hostage_push_delay_mul or 1) * (leader_tactics.charge and 0.5 or 1)
 						local num_criminals = table.size(assault_area.criminal.units)
 						group.ignore_grenade_check_t = self._t + math.map_range_clamped(num_criminals, 1, 4, delay, delay * 0.75)
 						return
@@ -785,8 +784,8 @@ Hooks:OverrideFunction(GroupAIStateBesiege, "_set_assault_objective_to_group", f
 				moving_in = push,
 				open_fire = push,
 				pushed = push,
-				charge = tactics_map.charge,
-				interrupt_dis = tactics_map.charge and 0,
+				charge = leader_tactics.charge,
+				interrupt_dis = leader_tactics.charge and 0,
 			})
 		elseif not current_objective.assigned_t and in_place_duration > 15 and not self:_can_group_see_target(group, nil, 5) then
 			-- Log and remove groups that get stuck
@@ -874,6 +873,16 @@ function GroupAIStateBesiege:_can_group_see_target(group, limit_range, verified_
 			return u_data
 		end
 	end
+end
+
+-- Custom group leader helper to also return tactics and fallback to first unit if none of them have ranks
+function GroupAIStateBesiege:_get_group_leader(group)
+	local leader_u_key, leader_u_data = self._determine_group_leader(group.units)
+	if not leader_u_key then
+		leader_u_key, leader_u_data = next(group.units)
+	end
+	local tactics = leader_u_data and leader_u_data.tactics_map or {}
+	return leader_u_data, tactics
 end
 
 -- Add custom grenade usage function
@@ -1787,10 +1796,9 @@ Hooks:OverrideFunction(GroupAIStateBesiege, "_set_reenforce_objective_to_group",
 	elseif next(target_area.criminal.units) then
 		-- disable enemy pushes if police comms are jammed with an ECM
 		local are_police_comms_ecm_jammed = self:_active_ecm_police_comms_jamm()
-		local u_key, u_data = self._determine_group_leader(group.units)
-		local tactics_map = u_data and u_data.tactics_map or {}
+		local leader_u_data, leader_tactics = self:_get_group_leader(group)
 		local in_place_duration = group.in_place_t and self._t - group.in_place_t or 0
-		if tactics_map.no_push or are_police_comms_ecm_jammed then
+		if leader_tactics.no_push or are_police_comms_ecm_jammed then
 			move_in = false
 		elseif self:_can_group_see_target(group, "close") then
 			move_in = false
@@ -1930,10 +1938,9 @@ Hooks:OverrideFunction(GroupAIStateBesiege, "_set_recon_objective_to_group", fun
 		table.remove(coarse_path)
 	elseif next(target_area.criminal.units) then
 		local are_police_comms_ecm_jammed = self:_active_ecm_police_comms_jamm()
-		local u_key, u_data = self._determine_group_leader(group.units)
-		local tactics_map = u_data and u_data.tactics_map or {}
+		local leader_u_data, leader_tactics = self:_get_group_leader(group)
 		local in_place_duration = group.in_place_t and self._t - group.in_place_t or 0
-		if tactics_map.no_push or are_police_comms_ecm_jammed then
+		if leader_u_data.no_push or are_police_comms_ecm_jammed then
 			move_in = false
 		elseif self:_can_group_see_target(group, "close") then
 			move_in = false
