@@ -24,6 +24,13 @@ local damage_calc_fix = {
 	},
 }
 return {
+	-- add alarm sfx when the heist goes loud
+	[300339] = {
+		on_executed = {
+			{ id = 400023, delay = 0 },
+			{ id = 300784, delay = 0 }, -- turn off the music instantly
+		},
+	},
 	-- Combine some navigation areas
 	[300000] = {
 		ai_area = {

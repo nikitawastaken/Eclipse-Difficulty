@@ -173,6 +173,11 @@ local optshidefloatinglight = {
 	},
 }
 
+local optsMallAlarmSound = {
+	enabled = true,
+	sound_event = "jewelry_alarm_on_slow_fade",
+}
+
 M.elements = {
 	-- snipers toggle stuff
 	Eclipse.mission_elements.gen_toggleelement(400001, "enable_sniper_1", optsenable_sniper_1),
@@ -201,5 +206,8 @@ M.elements = {
 
 	-- hide floating traffic light
 	Eclipse.mission_elements.gen_disable_unit(400022, "hide_floating_light", Vector3(0, 0, 0), Rotation(0, 0, 0), optshidefloatinglight),
+	
+	-- alarm sfx
+	Eclipse.mission_elements.gen_play_sound(400023, "mall_alarm_sfx", Vector3(0, 0, 0), Rotation(0, 0, 0), optsMallAlarmSound),
 }
 return M
