@@ -66,6 +66,37 @@ local optsPreferedAdd2 = {
 	spawn_groups = { 100007, 100019, 100132, 101470 },
 	enabled = true,
 }
+
+local optsMallAlarmSound = {
+	enabled = true,
+	sound_event = "jewelry_alarm_on_slow_fade",
+}
+local optsStoreAlarmSound = {
+	enabled = true,
+	sound_event = "alarm_fire",
+}
+
+local optsStolenPhonesTrigger = {
+	enabled = true,
+	sequence_list = {
+		{ guis_id = 1, sequence = "interact", unit_id = 101589 },
+		{ guis_id = 2, sequence = "interact", unit_id = 101596 },
+		{ guis_id = 3, sequence = "interact", unit_id = 101587 },
+		{ guis_id = 4, sequence = "interact", unit_id = 101598 },
+		{ guis_id = 5, sequence = "interact", unit_id = 100239 },
+		{ guis_id = 6, sequence = "interact", unit_id = 100111 },
+		{ guis_id = 7, sequence = "interact", unit_id = 100234 },
+		{ guis_id = 8, sequence = "interact", unit_id = 100531 },
+		{ guis_id = 9, sequence = "interact", unit_id = 102575 },
+		{ guis_id = 10, sequence = "interact", unit_id = 100556 },
+		{ guis_id = 11, sequence = "interact", unit_id = 100557 },
+		{ guis_id = 12, sequence = "interact", unit_id = 100110 },
+		{ guis_id = 13, sequence = "interact", unit_id = 100553 },
+		{ guis_id = 14, sequence = "interact", unit_id = 100523 },
+		{ guis_id = 15, sequence = "interact", unit_id = 100226 },
+	},
+}
+
 M.elements = {
 	Eclipse.mission_elements.gen_preferedadd(400001, "eclipse_street_preferredadd", optsPreferedAdd1),
 	Eclipse.mission_elements.gen_preferedadd(400002, "eclipse_roof_preferredadd", optsPreferedAdd2),
@@ -112,5 +143,13 @@ M.elements = {
 	Eclipse.mission_elements.gen_preferedadd(400037, "moon_cloaker_spawns", optsPreferedCloakerAdd1),
 	Eclipse.mission_elements.gen_sogroup(400038, "moon_cloaker_hide_group", hide_so_search_pos, Rotation(0, 0, 0), optsCloakerHideGroup),
 	Eclipse.mission_elements.gen_missionscript(400039, "moon_cloaker_spawn_global", optsAddCloakerHideGroup),
+	
+	-- alarm sfx
+	Eclipse.mission_elements.gen_play_sound(400040, "mall_alarm_sfx", Vector3(951, 200, 607), Rotation(0, 0, 0), optsMallAlarmSound),
+	
+	Eclipse.mission_elements.gen_play_sound(400041, "jewelry_store_alarm_sfx", Vector3(-732, 1426, 500), Rotation(0, 0, 0), optsStoreAlarmSound),
+	Eclipse.mission_elements.gen_play_sound(400042, "wine_store_alarm_sfx", Vector3(-954, -905, 500), Rotation(0, 0, 0), optsStoreAlarmSound),
+	
+	Eclipse.mission_elements.gen_object_editor_trigger(400043, "stolen_phones_alarm_trigger", optsStolenPhonesTrigger),
 }
 return M

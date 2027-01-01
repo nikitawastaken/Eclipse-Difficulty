@@ -33,7 +33,80 @@ local mall_guard_1 = {
 local mall_guard_2 = {
 	enemy = scripted_enemy.green_security_2,
 }
+local tech_store_alarm_sfx = {
+	on_executed = {
+		{ id = 100695, delay = 0 },
+	},
+}
+local toy_store_alarm_sfx = {
+	on_executed = {
+		{ id = 106192, delay = 0 },
+	},
+}
+local shoe_store_alarm_sfx = {
+	on_executed = {
+		{ id = 106190, delay = 0 },
+	},
+}
+local jewelry_store_alarm_sfx = {
+	on_executed = {
+		{ id = 400041, delay = 0 },
+	},
+}
+local wine_store_alarm_sfx = {
+	on_executed = {
+		{ id = 400042, delay = 0 },
+	},
+}
 return {
+	-- add alarm sfx
+	[100109] = {
+		on_executed = {
+			{ id = 400040, delay = 2 },
+		},
+	},
+	-- restore unused fire alarm sfxs and add missing ones to jewelry and wine stores
+	-- Tech store
+	-- triggered metal detector
+	[104582] = tech_store_alarm_sfx,
+	-- destroyed window glass
+	[102017] = tech_store_alarm_sfx,
+	[101769] = tech_store_alarm_sfx,
+	-- breached the shutter that blocks the access to the safe
+	[101803] = tech_store_alarm_sfx,
+	-- breached the back room
+	[103693] = tech_store_alarm_sfx,
+	-- stolen ipad/smarthphone
+	[400043] = tech_store_alarm_sfx,
+	-- Toy store
+	-- triggered metal detector
+	[104573] = toy_store_alarm_sfx,
+	[104576] = toy_store_alarm_sfx,
+	-- destroyed window glass
+	[103514] = tech_store_alarm_sfx,
+	[103516] = tech_store_alarm_sfx,
+	-- Shoe store
+	[104559] = shoe_store_alarm_sfx,
+	[104567] = shoe_store_alarm_sfx,
+	-- destroyed window glass
+	[103500] = shoe_store_alarm_sfx,
+	[103501] = shoe_store_alarm_sfx,
+	[103503] = shoe_store_alarm_sfx,
+	-- Jewelry store
+	-- breached the store
+	[105876] = jewelry_store_alarm_sfx,
+	-- Wine store
+	-- triggered metal detector
+	[100566] = wine_store_alarm_sfx,
+	-- destroyed window glass
+	[103518] = wine_store_alarm_sfx,
+	[103521] = wine_store_alarm_sfx,
+	[103529] = wine_store_alarm_sfx,
+	[103531] = wine_store_alarm_sfx,
+	[103533] = wine_store_alarm_sfx,
+	[103523] = wine_store_alarm_sfx,
+	[103525] = wine_store_alarm_sfx,
+	[103527] = wine_store_alarm_sfx,
 	-- Add new reinforce
 	[100768] = { -- Santa has been untied
 		reinforce = {
