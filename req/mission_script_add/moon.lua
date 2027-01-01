@@ -143,13 +143,13 @@ M.elements = {
 	Eclipse.mission_elements.gen_preferedadd(400037, "moon_cloaker_spawns", optsPreferedCloakerAdd1),
 	Eclipse.mission_elements.gen_sogroup(400038, "moon_cloaker_hide_group", hide_so_search_pos, Rotation(0, 0, 0), optsCloakerHideGroup),
 	Eclipse.mission_elements.gen_missionscript(400039, "moon_cloaker_spawn_global", optsAddCloakerHideGroup),
-	
+
 	-- alarm sfx
 	Eclipse.mission_elements.gen_play_sound(400040, "mall_alarm_sfx", Vector3(951, 200, 607), Rotation(0, 0, 0), optsMallAlarmSound),
-	
+
 	Eclipse.mission_elements.gen_play_sound(400041, "jewelry_store_alarm_sfx", Vector3(-732, 1426, 500), Rotation(0, 0, 0), optsStoreAlarmSound),
 	Eclipse.mission_elements.gen_play_sound(400042, "wine_store_alarm_sfx", Vector3(-954, -905, 500), Rotation(0, 0, 0), optsStoreAlarmSound),
-	
+
 	Eclipse.mission_elements.gen_object_editor_trigger(400043, "stolen_phones_alarm_trigger", optsStolenPhonesTrigger),
 }
 return M
