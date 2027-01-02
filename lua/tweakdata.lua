@@ -191,6 +191,7 @@ tweak_data.weapon_disable_crit_for_damage.frag_com = { explosion = false, fire =
 -- Molotov Cocktail
 tweak_data.projectiles.molotov.damage = 4
 tweak_data.projectiles.molotov.curve_pow = 1
+tweak_data.projectiles.molotov.launch_speed = 175
 
 -- Incendiary Grenade
 tweak_data.projectiles.fir_com.damage = 0.4

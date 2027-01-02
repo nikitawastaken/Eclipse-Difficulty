@@ -363,6 +363,9 @@ function WeaponTweakData:_init_weapons(overrides)
 				weap_data.kick.single.standing = { 1, 1.2, -0.5, 0.5 }
 				weap_data.kick.single.crouching = weap_data.kick.single.standing
 				weap_data.kick.single.steelsight = { 0.8, 1, -0.3, 0.3 }
+				weap_data.kick.single.moving_standing = { 1.2, 1.4, -0.5, 0.5 }
+				weap_data.kick.single.moving_crouching = weap_data.kick.single.moving_standing
+				weap_data.kick.single.moving_steelsight = { 1, 1.2, -0.3, 0.3 }
 				weap_data.fire_mode_data.single = { spread_mul = 0.8 }
 			elseif cat_map.pistol then
 				weap_data.steelsight_enter_time = 0.2
@@ -398,7 +401,15 @@ function WeaponTweakData:_init_weapons(overrides)
 					moving_crouching = { 1.4, 1.6, -0.5, 0.5 },
 					moving_steelsight = { 1, 1.2, -0.5, 0.5 },
 				}
-
+				weap_data.kick.auto = deep_clone(weap_data.kick)
+				weap_data.kick.auto.standing = { -0.3, 1.2, -0.6, 0.6 }
+				weap_data.kick.auto.crouching = weap_data.kick.standing
+				weap_data.kick.auto.steelsight = { -0.3, 0.9, -0.4, 0.4 }
+				weap_data.kick.auto.moving_standing = { -0.4, 1.4, -0.6, 0.6 }
+				weap_data.kick.auto.moving_crouching = weap_data.kick.moving_standing
+				weap_data.kick.auto.moving_steelsight = { -0.4, 1, -0.4, 0.4 }
+				weap_data.fire_mode_data.auto = { spread_mul = 1.2 }
+				
 				weap_data._pickup_mul = 4 / 3
 				weap_data._fire_rate_scale = {
 					{ 2, 4 },
@@ -488,6 +499,9 @@ function WeaponTweakData:_init_weapons(overrides)
 				weap_data.kick.single.standing = { 0.6, 0.8, -0.6, 0.6 }
 				weap_data.kick.single.crouching = weap_data.kick.single.standing
 				weap_data.kick.single.steelsight = { 0.5, 0.7, -0.4, 0.4 }
+				weap_data.kick.single.moving_standing = { 0.7, 0.9, -0.6, 0.6 }
+				weap_data.kick.single.moving_crouching = weap_data.kick.single.moving_standing
+				weap_data.kick.single.moving_steelsight = { 0.6, 0.8, -0.4, 0.4 }
 				weap_data.fire_mode_data.single = { spread_mul = 0.8 }
 
 				weap_data._total_ammo_mul = 1.15
@@ -516,7 +530,7 @@ function WeaponTweakData:_init_weapons(overrides)
 				weap_data.double_barrel = weap_data.CLIP_AMMO_MAX == 2
 
 				weap_data.damage_near = 2000
-				weap_data.damage_far = 2000
+				weap_data.damage_far = 3000
 
 				if weap_data.rays then
 					weap_data.rays = 8
@@ -550,7 +564,7 @@ function WeaponTweakData:_init_weapons(overrides)
 					moving_steelsight = { 0.3, 0.6, -0.8, 1 },
 				}
 
-				weap_data._total_ammo_mul = 3 / 2
+				weap_data._total_ammo_mul = 7 / 4
 				weap_data._pickup_mul = 5 / 4
 
 				weap_data.ammo_bag_consumption_mul = 1.5
@@ -722,7 +736,7 @@ function WeaponTweakData:_init_weapons(overrides)
 				weap_data.explosive_ammo = true
 
 				weap_data.damage_near = 2000
-				weap_data.damage_far = 2000
+				weap_data.damage_far = 3000
 
 				if weap_data.rays then
 					weap_data.rays = 8
@@ -940,7 +954,7 @@ function WeaponTweakData:_init_weapons(overrides)
 					weap_data.ammo_bag_consumption_mul = 1.5
 
 					-- Make sure the akimbo weapon's reload time is not shorter than the single counterpart's
-					weap_data.reload_speed_multiplier = (weap_data.timers.reload_empty / single_weapon_data.timers.reload_empty) * 0.75
+					weap_data.reload_speed_multiplier = (weap_data.timers.reload_empty / single_weapon_data.timers.reload_empty) * 0.8
 
 					-- Make sure the akimbo weapon's rate of fire matches the single counterpart
 					if weap_data.fire_mode_data and single_weapon_data.fire_mode_data then
@@ -958,12 +972,21 @@ function WeaponTweakData:_init_weapons(overrides)
 
 					-- Increase spread and set a standard 'steelsight' spread multiplier
 					for k, v in pairs(weap_data.spread) do
-						weap_data.spread[k] = v + 0.75
+						if k ~= "steelsight" then
+							weap_data.spread[k] = v + 0.75
+						end
 					end
 
 					weap_data.spread.steelsight = 1.5
 					weap_data.spread.moving_steelsight = weap_data.spread.steelsight
 
+					-- Reduce spread bloom to compensate for much higher base spread
+					if weap_data.spread_bloom then
+						weap_data.spread_bloom.add = math.max(weap_data.spread_bloom.add - 0.15, 0)
+						weap_data.spread_bloom.add_steelsight = weap_data.spread_bloom.add
+						weap_data.spread_bloom.max = math.max(weap_data.spread_bloom.max - 0.75, 0)
+					end
+				
 					-- Cosmetic flags
 					weap_data.shell_ejection = single_weapon_data.shell_ejection
 					weap_data.trail_effect = single_weapon_data.trail_effect
@@ -1134,25 +1157,13 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.g36.stats.damage = 20
 	self.g36.stats.spread = 15
 	self.g36.stats.recoil = 17
-	self.g36.stats.concealment = 24
+	self.g36.stats.concealment = 23
 	self.g36.stats.swap_speed = 9
 	self.g36.stats.steelsight_speed = 9
 	self.g36.stats.exit_run_speed = 9
 	self.g36.fire_mode_data.fire_rate = 60 / 750
 	self.g36.reload_not_empty_speed_multiplier = 1.15
 	self.g36.reload_empty_speed_multiplier = 1.25
-
-	-- Para
-	self.olympic.categories = { "assault_rifle" }
-	self.olympic.CLIP_AMMO_MAX = 30
-	self.olympic.stats.damage = 20
-	self.olympic.stats.spread = 13
-	self.olympic.stats.recoil = 16
-	self.olympic.stats.concealment = 25
-	self.olympic.stats.swap_speed = 9
-	self.olympic.stats.steelsight_speed = 9
-	self.olympic.stats.exit_run_speed = 9
-	self.olympic.fire_mode_data.fire_rate = 60 / 800
 
 	-- Akimbo Para
 	self.x_olympic.sounds.reload = {
@@ -1167,13 +1178,14 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	-- Commando 553
 	self.s552.CLIP_AMMO_MAX = 30
 	self.s552.stats.damage = 20
-	self.s552.stats.spread = 15
-	self.s552.stats.recoil = 17
-	self.s552.stats.concealment = 24
+	self.s552.stats.spread = 16
+	self.s552.stats.recoil = 16
+	self.s552.stats.concealment = 23
 	self.s552.stats.swap_speed = 9
 	self.s552.stats.steelsight_speed = 9
 	self.s552.stats.exit_run_speed = 9
-	self.s552.fire_mode_data.fire_rate = 60 / 700
+	self.s552.fire_mode_data.fire_rate = 60 / 725
+	self.s552.reload_speed_multiplier = 0.9
 
 	-- Clarion
 	self.famas.use_data.selection_index = 1
@@ -1181,24 +1193,36 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.famas.stats.damage = 20
 	self.famas.stats.spread = 14
 	self.famas.stats.recoil = 18
-	self.famas.stats.concealment = 25
+	self.famas.stats.concealment = 24
 	self.famas.stats.swap_speed = 9
 	self.famas.stats.steelsight_speed = 9
 	self.famas.stats.exit_run_speed = 9
-	self.famas.fire_mode_data.fire_rate = 60 / 1000
+	self.famas.fire_mode_data.fire_rate = 60 / 900
 
 	-- Union 5.56
 	self.corgi.CLIP_AMMO_MAX = 30
 	self.corgi.stats.damage = 20
 	self.corgi.stats.spread = 14
 	self.corgi.stats.recoil = 18
-	self.corgi.stats.concealment = 23
+	self.corgi.stats.concealment = 24
 	self.corgi.stats.swap_speed = 9
 	self.corgi.stats.steelsight_speed = 9
 	self.corgi.stats.exit_run_speed = 9
 	self.corgi.fire_mode_data.fire_rate = 60 / 900
 	self.corgi.reload_speed_multiplier = 0.9
 
+	-- Tempest-21
+	self.komodo.use_data.selection_index = 1
+	self.komodo.CLIP_AMMO_MAX = 30
+	self.komodo.stats.damage = 24
+	self.komodo.stats.spread = 14
+	self.komodo.stats.recoil = 14
+	self.komodo.stats.concealment = 25
+	self.komodo.stats.swap_speed = 9
+	self.komodo.stats.steelsight_speed = 9
+	self.komodo.stats.exit_run_speed = 9
+	self.komodo.fire_mode_data.fire_rate = 60 / 800
+	
 	-- CAR-4
 	self.new_m4.CLIP_AMMO_MAX = 30
 	self.new_m4.stats.damage = 24
@@ -1208,18 +1232,18 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.new_m4.stats.swap_speed = 9
 	self.new_m4.stats.steelsight_speed = 9
 	self.new_m4.stats.exit_run_speed = 9
-	self.new_m4.fire_mode_data.fire_rate = 60 / 725
+	self.new_m4.fire_mode_data.fire_rate = 60 / 700
 
 	-- AK5
 	self.ak5.CLIP_AMMO_MAX = 30
 	self.ak5.stats.damage = 24
-	self.ak5.stats.spread = 17
+	self.ak5.stats.spread = 16
 	self.ak5.stats.recoil = 16
 	self.ak5.stats.concealment = 22
 	self.ak5.stats.swap_speed = 9
 	self.ak5.stats.steelsight_speed = 9
 	self.ak5.stats.exit_run_speed = 9
-	self.ak5.fire_mode_data.fire_rate = 60 / 700
+	self.ak5.fire_mode_data.fire_rate = 60 / 650
 
 	-- AK Rifle
 	self.ak74.CLIP_AMMO_MAX = 30
@@ -1244,42 +1268,41 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.aug.stats.exit_run_speed = 9
 	self.aug.fire_mode_data.fire_rate = 60 / 750
 
+	-- Para
+	self.olympic.categories = { "assault_rifle" }
+	self.olympic.CLIP_AMMO_MAX = 30
+	self.olympic.stats.damage = 24
+	self.olympic.stats.spread = 13
+	self.olympic.stats.recoil = 16
+	self.olympic.stats.concealment = 24
+	self.olympic.stats.swap_speed = 9
+	self.olympic.stats.steelsight_speed = 9
+	self.olympic.stats.exit_run_speed = 9
+	self.olympic.fire_mode_data.fire_rate = 60 / 750
+
 	-- Lion's Roar
 	self.vhs.CLIP_AMMO_MAX = 30
 	self.vhs.stats.damage = 24
 	self.vhs.stats.spread = 15
 	self.vhs.stats.recoil = 17
-	self.vhs.stats.concealment = 25
+	self.vhs.stats.concealment = 23
 	self.vhs.stats.swap_speed = 9
 	self.vhs.stats.steelsight_speed = 9
 	self.vhs.stats.exit_run_speed = 9
 	self.vhs.fire_mode_data.fire_rate = 60 / 850
-	self.vhs.reload_empty_speed_multiplier = 1.15
 
 	-- CR805B
 	self.hajk.use_data.selection_index = 2
 	self.hajk.categories = { "assault_rifle" }
 	self.hajk.CLIP_AMMO_MAX = 30
 	self.hajk.stats.damage = 24
-	self.hajk.stats.spread = 15
-	self.hajk.stats.recoil = 17
-	self.hajk.stats.concealment = 20
+	self.hajk.stats.spread = 14
+	self.hajk.stats.recoil = 18
+	self.hajk.stats.concealment = 21
 	self.hajk.stats.swap_speed = 9
 	self.hajk.stats.steelsight_speed = 9
 	self.hajk.stats.exit_run_speed = 9
 	self.hajk.fire_mode_data.fire_rate = 60 / 750
-
-	-- Tempest-21
-	self.komodo.use_data.selection_index = 1
-	self.komodo.CLIP_AMMO_MAX = 30
-	self.komodo.stats.damage = 24
-	self.komodo.stats.spread = 15
-	self.komodo.stats.recoil = 13
-	self.komodo.stats.concealment = 26
-	self.komodo.stats.swap_speed = 9
-	self.komodo.stats.steelsight_speed = 9
-	self.komodo.stats.exit_run_speed = 9
-	self.komodo.fire_mode_data.fire_rate = 60 / 800
 
 	-- Rodion 3b
 	self.tkb.CLIP_AMMO_MAX = 45
@@ -1292,7 +1315,7 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.tkb.stats.exit_run_speed = 9
 	self.tkb.fire_mode_data.fire_rate = 60 / 800
 	self.tkb.fire_mode_data.toggable = nil
-	self.tkb.reload_speed_multiplier = 0.7
+	self.tkb.reload_speed_multiplier = 0.75
 
 	-- AMR-16
 	self.m16.CLIP_AMMO_MAX = 30
@@ -1303,7 +1326,7 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.m16.stats.swap_speed = 9
 	self.m16.stats.steelsight_speed = 9
 	self.m16.stats.exit_run_speed = 9
-	self.m16.fire_mode_data.fire_rate = 60 / 850
+	self.m16.fire_mode_data.fire_rate = 60 / 700
 
 	-- Queen's Wrath
 	self.l85a2.CLIP_AMMO_MAX = 30
@@ -1314,7 +1337,7 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.l85a2.stats.swap_speed = 9
 	self.l85a2.stats.steelsight_speed = 9
 	self.l85a2.stats.exit_run_speed = 9
-	self.l85a2.fire_mode_data.fire_rate = 60 / 725
+	self.l85a2.fire_mode_data.fire_rate = 60 / 750
 	self.l85a2.timers.reload_not_empty = 3
 	self.l85a2.timers.reload_empty = 4
 
@@ -1376,18 +1399,19 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.akmsu.stats.swap_speed = 9
 	self.akmsu.stats.steelsight_speed = 9
 	self.akmsu.stats.exit_run_speed = 9
-	self.akmsu.fire_mode_data.fire_rate = 60 / 825
+	self.akmsu.fire_mode_data.fire_rate = 60 / 650
 
 	-- AK17
 	self.flint.CLIP_AMMO_MAX = 30
 	self.flint.stats.damage = 36
 	self.flint.stats.spread = 15
-	self.flint.stats.recoil = 14
-	self.flint.stats.concealment = 21
+	self.flint.stats.recoil = 13
+	self.flint.stats.concealment = 20
 	self.flint.stats.swap_speed = 9
 	self.flint.stats.steelsight_speed = 9
 	self.flint.stats.exit_run_speed = 9
-	self.flint.fire_mode_data.fire_rate = 60 / 650
+	self.flint.fire_mode_data.fire_rate = 60 / 700
+	self.flint.reload_speed_multiplier = 0.9
 
 	-- Akimbo Krinkov
 	self.x_akmsu.timers.reload_not_empty = 2.75
@@ -1563,10 +1587,10 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.glock_18c.stats.swap_speed = 9
 	self.glock_18c.stats.steelsight_speed = 9
 	self.glock_18c.stats.exit_run_speed = 9
-	self.glock_18c.fire_mode_data.fire_rate = 60 / 1200
+	self.glock_18c.fire_mode_data.fire_rate = 60 / 900
 
 	-- Czech 92
-	self.czech.CLIP_AMMO_MAX = 18
+	self.czech.CLIP_AMMO_MAX = 19
 	self.czech.stats.damage = 16
 	self.czech.stats.spread = 15
 	self.czech.stats.recoil = 13
@@ -1579,8 +1603,8 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	-- Bernetti Auto
 	self.beer.CLIP_AMMO_MAX = 15
 	self.beer.stats.damage = 16
-	self.beer.stats.spread = 14
-	self.beer.stats.recoil = 14
+	self.beer.stats.spread = 13
+	self.beer.stats.recoil = 15
 	self.beer.stats.concealment = 28
 	self.beer.stats.swap_speed = 9
 	self.beer.stats.steelsight_speed = 9
@@ -2035,7 +2059,7 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	-- SMGs
 
 	-- CMP
-	self.mp9.CLIP_AMMO_MAX = 20
+	self.mp9.CLIP_AMMO_MAX = 30
 	self.mp9.stats.damage = 16
 	self.mp9.stats.spread = 11
 	self.mp9.stats.recoil = 20
@@ -2048,13 +2072,14 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	-- Blaster 9mm
 	self.tec9.CLIP_AMMO_MAX = 32
 	self.tec9.stats.damage = 16
-	self.tec9.stats.spread = 10
-	self.tec9.stats.recoil = 18
+	self.tec9.stats.spread = 12
+	self.tec9.stats.recoil = 16
 	self.tec9.stats.concealment = 28
 	self.tec9.stats.swap_speed = 9
 	self.tec9.stats.steelsight_speed = 9
 	self.tec9.stats.exit_run_speed = 9
-	self.tec9.fire_mode_data.fire_rate = 60 / 1100
+	self.tec9.fire_mode_data.fire_rate = 60 / 1000
+	self.tec9.reload_empty_speed_multiplier = 1.15
 
 	-- Micro Uzi
 	self.baka.CLIP_AMMO_MAX = 32
@@ -2099,7 +2124,7 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.fmg9.stats.swap_speed = 9
 	self.fmg9.stats.steelsight_speed = 9
 	self.fmg9.stats.exit_run_speed = 9
-	self.fmg9.fire_mode_data.fire_rate = 60 / 1000
+	self.fmg9.fire_mode_data.fire_rate = 60 / 900
 	self.fmg9.timers.unequip = 1.2
 
 	-- Compact-5
@@ -2223,6 +2248,7 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.polymer.stats.steelsight_speed = 9
 	self.polymer.stats.exit_run_speed = 9
 	self.polymer.fire_mode_data.fire_rate = 60 / 1200
+	self.polymer.reload_speed_multiplier = 0.85
 
 	-- Heather
 	self.sr2.CLIP_AMMO_MAX = 30
@@ -2492,8 +2518,8 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self._init_stat_overrides.judge = function()
 		self.judge._pickup_mul = (1 / self.judge.rays)
 		self.judge._total_ammo_mul = (1 / self.judge.rays)
-		self.judge.damage_near = 1000
-		self.judge.damage_far = 2000
+		self.judge.damage_near = 1500
+		self.judge.damage_far = 2500
 	end
 
     self.x_judge.weapon_hold = "x_chinchilla"
@@ -2510,8 +2536,8 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self._init_stat_overrides.x_judge = function()
 		self.x_judge._pickup_mul = (1 / self.x_judge.rays)
 		self.x_judge._total_ammo_mul = (1 / self.x_judge.rays)
-		self.x_judge.damage_near = 1000
-		self.x_judge.damage_far = 2000
+		self.x_judge.damage_near = 1500
+		self.x_judge.damage_far = 2500
 	end
 
 	-- Mosconi Tactical
@@ -2732,10 +2758,10 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.par.fire_mode_data.fire_rate = 60 / 700
 
 	-- M60
-	self.m60.CLIP_AMMO_MAX = 100
-	self.m60.stats.damage = 30
-	self.m60.stats.spread = 13
-	self.m60.stats.recoil = 8
+	self.m60.CLIP_AMMO_MAX = 75
+	self.m60.stats.damage = 36
+	self.m60.stats.spread = 15
+	self.m60.stats.recoil = 4
 	self.m60.stats.concealment = 10
 	self.m60.stats.swap_speed = 9
 	self.m60.stats.steelsight_speed = 9
@@ -2796,7 +2822,7 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.victor.stats_modifiers = nil
 
 	-- Lebensauger
-	self.wa2000.CLIP_AMMO_MAX = 5
+	self.wa2000.CLIP_AMMO_MAX = 6
 	self.wa2000.stats.damage = 80
 	self.wa2000.stats.spread = 22
 	self.wa2000.stats.recoil = 6
@@ -2805,8 +2831,9 @@ Hooks:PostHook(WeaponTweakData, "init", "eclipse_init", function(self, tweak_dat
 	self.wa2000.stats.steelsight_speed = 9
 	self.wa2000.stats.exit_run_speed = 9
 	self.wa2000.fire_mode_data.fire_rate = 60 / 120
+	self.wa2000.reload_speed_multiplier = 1.15
 	self.wa2000.stats_modifiers = nil
-
+	
 	-- Rangehitter
 	self.sbl.CLIP_AMMO_MAX = 6
 	self.sbl.stats.damage = 80

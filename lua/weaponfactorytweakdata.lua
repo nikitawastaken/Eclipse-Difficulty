@@ -764,7 +764,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 	self.parts.wpn_fps_pis_1911_b_long.stats.spread = 2
 	self.parts.wpn_fps_pis_1911_b_long.stats.recoil = -2
 
-	self.parts.wpn_fps_pis_1911_m_extended.stats.extra_ammo = 3
+	self.parts.wpn_fps_pis_1911_m_extended.stats.extra_ammo = 2
 
 	self.parts.wpn_fps_pis_1911_m_big.stats.extra_ammo = 5
 	self.parts.wpn_fps_pis_1911_m_big.stats.recoil = 0
@@ -926,6 +926,8 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 	self.parts.wpn_fps_pis_korth_b_railed.stats.concealment = 0
 
 	-- SMG Mods
+	self.parts.wpn_fps_smg_mp9_m_extended.stats.extra_ammo = 5
+	
 	self.parts.wpn_fps_smg_mp5_fg_m5k.stats.spread = -2
 	self.parts.wpn_fps_smg_mp5_fg_m5k.stats.concealment = 2
 
