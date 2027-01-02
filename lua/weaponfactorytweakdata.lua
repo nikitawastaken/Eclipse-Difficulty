@@ -927,7 +927,7 @@ Hooks:PostHook(WeaponFactoryTweakData, "init", "eclipse_init", function(self)
 
 	-- SMG Mods
 	self.parts.wpn_fps_smg_mp9_m_extended.stats.extra_ammo = 5
-	
+
 	self.parts.wpn_fps_smg_mp5_fg_m5k.stats.spread = -2
 	self.parts.wpn_fps_smg_mp5_fg_m5k.stats.concealment = 2
 
